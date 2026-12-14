@@ -44,7 +44,7 @@ export async function initializePaystackCheckout(params: {
       currency: 'NGN',
       reference,
       callback_url: `${params.appUrl}/referral?registration=${params.registrationId}`,
-      metadata: { registration_id: params.registrationId, full_name: params.fullName },
+      metadata: { type: 'registration', registration_id: params.registrationId, full_name: params.fullName },
     }),
   });
   const json = await res.json().catch(() => null);
@@ -54,14 +54,41 @@ export async function initializePaystackCheckout(params: {
   return { authorizationUrl: json.data.authorization_url as string, reference };
 }
 
+export async function initializeDonationCheckout(params: {
+  donationId: string;
+  email: string;
+  fullName: string;
+  amountKobo: number;
+  appUrl: string;
+}) {
+  const reference = `BBD-${params.donationId.replace(/-/g, '')}-${Date.now().toString(36)}`;
+  const res = await fetch('https://api.paystack.co/transaction/initialize', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${paystackSecret()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: params.email,
+      amount: params.amountKobo,
+      currency: 'NGN',
+      reference,
+      callback_url: `${params.appUrl}/donate/thank-you?donation=${params.donationId}`,
+      metadata: { type: 'donation', donation_id: params.donationId, full_name: params.fullName },
+    }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.status || !json?.data?.authorization_url) {
+    throw new Error(json?.message || 'Could not start donation payment.');
+  }
+  return { authorizationUrl: json.data.authorization_url as string, reference };
+}
+
 export type ConfirmResult =
-  | { ok: true; referralCode: string | null; alreadyConfirmed: boolean }
+  | { ok: true; kind: 'registration' | 'donation'; referralCode: string | null; alreadyConfirmed: boolean }
   | { ok: false; reason: string };
 
 /**
  * Asks Paystack (never trusts the browser) whether `reference` was paid, then
- * confirms the registration in Supabase. Idempotent: safe to call from the
- * redirect page AND the webhook, any number of times.
+ * confirms either the campaign registration or one-off donation in Supabase.
+ * Idempotent: safe to call from the redirect page AND the webhook.
  */
 export async function verifyAndConfirm(reference: string): Promise<ConfirmResult> {
   const res = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
@@ -74,8 +101,18 @@ export async function verifyAndConfirm(reference: string): Promise<ConfirmResult
   if (tx.status !== 'success') return { ok: false, reason: `Payment is ${tx.status}.` };
   if (tx.currency !== 'NGN') return { ok: false, reason: 'Unexpected currency.' };
 
+  if (tx.metadata?.type === 'donation' && typeof tx.metadata?.donation_id === 'string') {
+    const { data, error } = await serviceClient().rpc('confirm_donation_payment', {
+      p_donation_id: tx.metadata.donation_id,
+      p_reference: reference,
+      p_amount_kobo: Number(tx.amount),
+    });
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, kind: 'donation', referralCode: null, alreadyConfirmed: !!data?.already_confirmed };
+  }
+
   const registrationId = tx.metadata?.registration_id;
-  if (typeof registrationId !== 'string') return { ok: false, reason: 'Transaction is not linked to a registration.' };
+  if (typeof registrationId !== 'string') return { ok: false, reason: 'Transaction is not linked to a registration or donation.' };
 
   const { data, error } = await serviceClient().rpc('confirm_registration_payment', {
     p_registration_id: registrationId,
@@ -83,5 +120,5 @@ export async function verifyAndConfirm(reference: string): Promise<ConfirmResult
     p_amount_kobo: Number(tx.amount),
   });
   if (error) return { ok: false, reason: error.message };
-  return { ok: true, referralCode: data?.referral_code ?? null, alreadyConfirmed: !!data?.already_confirmed };
+  return { ok: true, kind: 'registration', referralCode: data?.referral_code ?? null, alreadyConfirmed: !!data?.already_confirmed };
 }

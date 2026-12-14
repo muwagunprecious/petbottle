@@ -6,7 +6,7 @@ import { JoinMovementModal } from './JoinMovementModal';
 
 const links: [string, string][] = [
   ['Story', '/story'], ['The Comic', '/comic'], ['Mission', '/mission'],
-  ['Movement', '/movement'], ['Impact', '/impact'],
+  ['Movement', '/movement'], ['Impact', '/impact'], ['Donate', '/donate'],
 ];
 
 export function SiteHeader() {
