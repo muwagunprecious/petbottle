@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { initializePaystackCheckout, serviceClient } from '@/lib/server-payments';
+import { initializePaystackCheckout, resolveAppUrl, serviceClient } from '@/lib/server-payments';
 
 const schema = z.object({ registrationId: z.uuid() });
 
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (reg.status === 'confirmed') return NextResponse.json({ error: 'This registration is already paid.' }, { status: 409 });
 
   try {
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
+    const appUrl = resolveAppUrl(request);
     const result = await initializePaystackCheckout({
       registrationId: reg.id,
       email: reg.email,

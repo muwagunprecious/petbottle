@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { initializeDonationCheckout, serviceClient } from '@/lib/server-payments';
+import { initializeDonationCheckout, resolveAppUrl, serviceClient } from '@/lib/server-payments';
 
 const donationSchema = z.object({
   fullName: z.string().trim().min(2, 'Enter your full name.').max(120),
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Could not save donation.', details: error?.message }, { status: 500 });
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
+    const appUrl = resolveAppUrl(request);
     const payment = await initializeDonationCheckout({
       donationId: donation.id,
       email,

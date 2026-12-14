@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
-import { initializePaystackCheckout } from '@/lib/server-payments';
+import { initializePaystackCheckout, resolveAppUrl } from '@/lib/server-payments';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Initialize Paystack in the same request — eliminates the second browser round-trip and DB SELECT.
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
+    const appUrl = resolveAppUrl(request);
     const payment = await initializePaystackCheckout({
       registrationId: String(registrationId),
       email: value.email,

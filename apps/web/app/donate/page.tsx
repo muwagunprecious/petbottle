@@ -1,6 +1,7 @@
 import QRCode from 'qrcode';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { resolveAppUrl } from '@/lib/server-payments';
 import { DonateClient } from './DonateClient';
 
 export const metadata = {
@@ -9,8 +10,7 @@ export const metadata = {
 };
 
 export default async function DonatePage() {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001').replace(/\/$/, '');
-  const defaultUrl = `${baseUrl}/donate`;
+  const defaultUrl = `${resolveAppUrl()}/donate`;
   const initialQrDataUrl = await QRCode.toDataURL(defaultUrl, {
     width: 512,
     margin: 2,

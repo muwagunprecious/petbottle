@@ -1,4 +1,4 @@
-import { serviceClient, verifyAndConfirm } from '@/lib/server-payments';
+import { resolveAppUrl, serviceClient, verifyAndConfirm } from '@/lib/server-payments';
 import { ReferralClient, type ReferralStatus } from './ReferralClient';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +22,6 @@ export default async function ReferralPage({
     if (data) initialStatus = data as ReferralStatus;
   }
 
-  const origin = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001';
+  const origin = resolveAppUrl();
   return <ReferralClient registrationId={registrationId} initialStatus={initialStatus} origin={origin} />;
 }

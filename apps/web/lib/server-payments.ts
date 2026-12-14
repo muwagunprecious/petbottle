@@ -13,6 +13,32 @@ export function serviceClient(): SupabaseClient {
   return cachedServiceClient;
 }
 
+const DEFAULT_PRODUCTION_URL = 'https://petbottle-4kn7.vercel.app';
+
+/**
+ * Resolves the canonical public app URL without a trailing slash.
+ * Ignores placeholder values like "your-vercel-domain.vercel.app" so Paystack
+ * callbacks and QR codes always point to the real live domain.
+ */
+export function resolveAppUrl(request?: Request): string {
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, '');
+  const isPlaceholder = !configured || /your-vercel-domain|your-domain|example\.com/i.test(configured);
+  if (!isPlaceholder && configured) return configured;
+
+  if (request) {
+    const reqOrigin = new URL(request.url).origin.replace(/\/+$/, '');
+    if (reqOrigin && !/localhost|127\.0\.0\.1/i.test(reqOrigin)) return reqOrigin;
+  }
+
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  }
+  return DEFAULT_PRODUCTION_URL;
+}
+
 export function paystackSecret() {
   const key = process.env.PAYSTACK_SECRET_KEY;
   if (!key) throw new Error('PAYSTACK_SECRET_KEY missing');
