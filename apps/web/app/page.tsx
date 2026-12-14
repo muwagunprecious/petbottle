@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { JoinMovementModal } from '@/components/JoinMovementModal';
+import { VehiclePointCloud } from '@/components/VehiclePointCloud';
 
 export default function Home() {
   return (
@@ -94,31 +95,9 @@ export default function Home() {
               <p className="eyebrow">360° campaign view</p>
               <h2 className="display mt-4 max-w-4xl text-[clamp(48px,7vw,88px)] leading-[.88]">EXPLORE THE<br /><span className="text-amber">MOVING VEHICLE.</span></h2>
             </div>
-            <Link href="/point-cloud" className="btn btn-dark">Open full 3D studio</Link>
+            <p className="max-w-md text-sm leading-6 text-muted">Drag to rotate the 3D point cloud of the PET-bottle campaign vehicle, scroll to zoom, or switch angles below.</p>
           </div>
-          <div className="grid items-stretch border border-ink bg-ink lg:grid-cols-[.75fr_1.25fr]">
-            <div className="relative min-h-[520px] overflow-hidden">
-              <Image
-                src="/campaign/WhatsApp Image 2026-12-13 at 8.52.58 PM.jpeg"
-                alt="The Sustainable Creative Education campaign vehicle"
-                fill
-                sizes="(max-width: 1024px) 100vw, 38vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-ink/85 p-6 text-white backdrop-blur-sm">
-                <p className="eyebrow text-amber">Rotatable point cloud</p>
-                <p className="mt-2 max-w-md text-sm leading-6 text-white/70">Drag the 3D view to rotate, scroll to zoom, and use the controls to adjust depth, point size and clean framing.</p>
-              </div>
-            </div>
-            <div className="min-h-[520px] overflow-hidden bg-[#F2EEE4]">
-              <iframe
-                src="/point-cloud?embed=1&auto=vehicle"
-                title="Interactive 360 degree point cloud of the campaign vehicle"
-                className="h-[520px] w-full border-0"
-                loading="lazy"
-              />
-            </div>
-          </div>
+          <VehiclePointCloud />
         </section>
       </main>
       <SiteFooter />
