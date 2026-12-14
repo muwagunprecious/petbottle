@@ -1,0 +1,52 @@
+{
+  "name": "bottle-and-book",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Bottle & The Book — Slum Art Foundation comic-book subscription and fundraising platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @bb/web",
+    "dev:workers": "npm run dev -w @bb/workers",
+    "build": "npm run build -w @bb/web",
+    "start": "npm run start -w @bb/web",
+    "start:workers": "npm run start -w @bb/workers",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:migrate": "tsx database/scripts/migrate.ts",
+    "db:seed": "tsx database/scripts/seed.ts",
+    "db:grant-admin": "tsx database/scripts/grant-admin.ts",
+    "storage:setup": "tsx database/scripts/setup-storage.ts",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:all": "vitest run",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "load:homepage": "k6 run tests/load/homepage.js",
+    "load:campaign": "k6 run tests/load/campaign-browsing.js",
+    "load:plans": "k6 run tests/load/plan-selection.js",
+    "load:register": "k6 run tests/load/registration.js",
+    "load:auth": "k6 run tests/load/authentication.js",
+    "load:dashboard": "k6 run tests/load/dashboard.js",
+    "load:payments": "k6 run tests/load/payment-initialization.js",
+    "load:api": "k6 run tests/load/campaign-api.js",
+    "load:launch": "k6 run tests/load/full-campaign-launch.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "dotenv": "^17.2.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "^8.16.0",
+    "@supabase/supabase-js": "^2.88.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

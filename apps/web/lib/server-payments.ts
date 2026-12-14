@@ -1,0 +1,87 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+let cachedServiceClient: SupabaseClient | null = null;
+
+/** Service-role client (cached per process). Server-only: bypasses RLS. */
+export function serviceClient(): SupabaseClient {
+  if (cachedServiceClient) return cachedServiceClient;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('SUPABASE_SERVICE_ROLE_KEY / NEXT_PUBLIC_SUPABASE_URL missing');
+  cachedServiceClient = createClient(url, key, { auth: { persistSession: false } });
+  return cachedServiceClient;
+}
+
+export function paystackSecret() {
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (!key) throw new Error('PAYSTACK_SECRET_KEY missing');
+  return key;
+}
+
+export function verifyPaystackSignature(rawBody: string, signature: string | null) {
+  if (!signature) return false;
+  const expected = createHmac('sha512', paystackSecret()).update(rawBody).digest('hex');
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signature.toLowerCase());
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export async function initializePaystackCheckout(params: {
+  registrationId: string;
+  email: string;
+  fullName: string;
+  amountKobo: number;
+  appUrl: string;
+}) {
+  const reference = `BB-${params.registrationId.replace(/-/g, '')}-${Date.now().toString(36)}`;
+  const res = await fetch('https://api.paystack.co/transaction/initialize', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${paystackSecret()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: params.email,
+      amount: params.amountKobo,
+      currency: 'NGN',
+      reference,
+      callback_url: `${params.appUrl}/referral?registration=${params.registrationId}`,
+      metadata: { registration_id: params.registrationId, full_name: params.fullName },
+    }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.status || !json?.data?.authorization_url) {
+    throw new Error(json?.message || 'Could not start payment.');
+  }
+  return { authorizationUrl: json.data.authorization_url as string, reference };
+}
+
+export type ConfirmResult =
+  | { ok: true; referralCode: string | null; alreadyConfirmed: boolean }
+  | { ok: false; reason: string };
+
+/**
+ * Asks Paystack (never trusts the browser) whether `reference` was paid, then
+ * confirms the registration in Supabase. Idempotent: safe to call from the
+ * redirect page AND the webhook, any number of times.
+ */
+export async function verifyAndConfirm(reference: string): Promise<ConfirmResult> {
+  const res = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
+    headers: { Authorization: `Bearer ${paystackSecret()}` },
+    cache: 'no-store',
+  });
+  const json = await res.json().catch(() => null);
+  const tx = json?.data;
+  if (!res.ok || !json?.status || !tx) return { ok: false, reason: 'Transaction not found at Paystack.' };
+  if (tx.status !== 'success') return { ok: false, reason: `Payment is ${tx.status}.` };
+  if (tx.currency !== 'NGN') return { ok: false, reason: 'Unexpected currency.' };
+
+  const registrationId = tx.metadata?.registration_id;
+  if (typeof registrationId !== 'string') return { ok: false, reason: 'Transaction is not linked to a registration.' };
+
+  const { data, error } = await serviceClient().rpc('confirm_registration_payment', {
+    p_registration_id: registrationId,
+    p_reference: reference,
+    p_amount_kobo: Number(tx.amount),
+  });
+  if (error) return { ok: false, reason: error.message };
+  return { ok: true, referralCode: data?.referral_code ?? null, alreadyConfirmed: !!data?.already_confirmed };
+}
