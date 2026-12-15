@@ -10,19 +10,33 @@ export default function Home() {
     <>
       <SiteHeader />
       <main>
-        <section className="container grid min-h-[660px] items-center gap-10 py-16 lg:grid-cols-[1.05fr_.95fr]">
-          <div>
-            <p className="eyebrow mb-6">Slum Art Foundation · Nigeria</p>
-            <h1 className="display max-w-[760px] text-[clamp(64px,9vw,126px)] leading-[.82]">A BOOK.<br />A BOTTLE.<br /><span className="text-amber">A WORLD RECORD.</span></h1>
-            <p className="mt-8 max-w-xl text-lg leading-8 text-muted">A Guinness World Records comic-book campaign where recycled PET bottles become classrooms, stories reach families, and creativity moves across Nigeria.</p>
+        <section className="relative flex min-h-[680px] items-center overflow-hidden bg-ink text-white lg:min-h-[760px]">
+          <Image
+            src="/campaign/WhatsApp Image 2026-12-13 at 8.53.39 PM.jpeg"
+            alt="Adetunwase Adenle standing beside the PET-bottle campaign vehicle artwork"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_22%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/25" />
+          <div className="container relative z-10 py-20">
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <p className="eyebrow text-amber">Slum Art Foundation · Nigeria</p>
+              <span className="border border-ink bg-amber px-3 py-1 text-xs font-black uppercase tracking-wider text-ink">36 STATES · 1 MOVEMENT</span>
+            </div>
+            <h1 className="display max-w-[780px] text-[clamp(58px,8.5vw,122px)] leading-[.84] text-white">
+              A BOOK.<br />A BOTTLE.<br /><span className="text-amber">A WORLD RECORD.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-white/85">
+              A Guinness World Records comic-book campaign where recycled PET bottles become classrooms, stories reach families, and creativity moves across Nigeria.
+            </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <JoinMovementModal label="Join the Guinness World Record" />
-              <Link href="/story" className="btn">Discover the story</Link>
+              <Link href="/story" className="btn border-white bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-ink">
+                Discover the story
+              </Link>
             </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -left-3 top-10 z-10 -rotate-6 border-2 border-ink bg-amber px-4 py-2 text-sm font-black">36 STATES · 1 MOVEMENT</div>
-            <Image src="/campaign/WhatsApp Image 2026-12-13 at 8.53.39 PM.jpeg" alt="A founder standing beside the PET-bottle campaign vehicle artwork" width={900} height={1100} priority className="image-mask aspect-[4/5] w-full object-cover" />
           </div>
         </section>
 
