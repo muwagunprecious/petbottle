@@ -1,6 +1,7 @@
 'use client';
 
 import { SlumArtLogo } from './SlumArtLogo';
+import { JoinMovementModal } from '@/components/JoinMovementModal';
 
 const BIRDS_TOP = [
   { x: '52%', y: '10%', s: 1.0, r: -8 },
@@ -124,6 +125,11 @@ export function BrandBanner() {
       </div>
 
       <div className="relative z-20 mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
+        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#111216]/15 bg-white/80 px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#111216] shadow-sm">
+          <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+          36 STATES · 1 MOVEMENT · A BOOK. A BOTTLE. A WORLD RECORD.
+        </span>
+
         <SlumArtLogo dark={false} size="lg" />
 
         <p className="mt-5 text-lg font-bold tracking-tight text-[#111216] sm:text-xl">
@@ -133,18 +139,30 @@ export function BrandBanner() {
           Through sustainable Creative Art &amp; Education
         </p>
 
-        <a
-          href="#guinness-record"
-          className="mt-12 inline-flex max-w-full items-center gap-2.5 rounded-full bg-[#11131A] py-2.5 pl-3 pr-2.5 text-xs font-semibold text-white shadow-[0_14px_34px_rgba(17,19,26,0.28)] transition-transform hover:scale-[1.02] sm:mt-16 sm:gap-3 sm:pl-3.5 sm:pr-3 sm:text-sm"
-        >
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-[9px] font-black text-white ring-2 ring-white/25 sm:h-7 sm:w-7 sm:text-[10px]">
-            GWR
-          </span>
-          <span className="truncate">Be a Part of Guinness World Record</span>
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#F59E0B] sm:h-7 sm:w-7">
-            ↓
-          </span>
-        </a>
+        <p className="mt-4 max-w-xl text-sm leading-6 text-[#111216]/75 sm:text-base sm:leading-7">
+          A Guinness World Records comic-book campaign where recycled PET bottles become classrooms,
+          stories reach families, and creativity moves across Nigeria. Support the 12-month movement
+          from <strong className="text-[#111216]">₦1,000/month</strong>.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
+          <JoinMovementModal
+            label="Join the Guinness World Record"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-7 py-3 text-sm font-extrabold text-[#111216] shadow-[0_14px_34px_rgba(234,88,12,0.32)] transition-transform hover:scale-[1.02]"
+          />
+          <a
+            href="#guinness-record"
+            className="inline-flex min-h-[48px] max-w-full items-center gap-2.5 rounded-full bg-[#11131A] py-2.5 pl-3 pr-3.5 text-xs font-semibold text-white shadow-[0_14px_34px_rgba(17,19,26,0.28)] transition-transform hover:scale-[1.02] sm:text-sm"
+          >
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-[9px] font-black text-white ring-2 ring-white/25 sm:h-7 sm:w-7 sm:text-[10px]">
+              GWR
+            </span>
+            <span className="truncate">Be a Part of Guinness World Record</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#F59E0B] sm:h-7 sm:w-7">
+              ↓
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* Curved dark horizon transition into the comic section */}
