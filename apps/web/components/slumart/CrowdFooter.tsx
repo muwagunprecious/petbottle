@@ -14,16 +14,16 @@ const RISING_BUBBLES = [
 ];
 
 const CROWD_MEMBERS = [
-  { src: '/slumart-ui/peeps/peep-1.svg', ml: '0px', bob: 'sa-bob-a', size: 'h-[155px] sm:h-[185px]' },
-  { src: '/slumart-ui/peeps/peep-2.svg', ml: '-36px', bob: 'sa-bob-b', size: 'h-[165px] sm:h-[195px]' },
-  { src: '/slumart-ui/peeps/peep-3.svg', ml: '-34px', bob: 'sa-bob-a', size: 'h-[158px] sm:h-[188px]' },
-  { src: '/slumart-ui/peeps/peep-4.svg', ml: '-32px', bob: 'sa-bob-b', size: 'h-[162px] sm:h-[192px]' },
-  { src: '/slumart-ui/peeps/peep-5.svg', ml: '36px', bob: 'sa-bob-a', size: 'h-[160px] sm:h-[190px]' },
-  { src: '/slumart-ui/peeps/peep-6.svg', ml: '-16px', bob: 'sa-bob-b', size: 'h-[164px] sm:h-[194px]' },
-  { src: '/slumart-ui/peeps/peep-7.svg', ml: '-10px', bob: 'sa-bob-a', size: 'h-[156px] sm:h-[186px]' },
-  { src: '/slumart-ui/peeps/peep-8.svg', ml: '44px', bob: 'sa-bob-b', size: 'h-[164px] sm:h-[194px]' },
-  { src: '/slumart-ui/peeps/peep-9.svg', ml: '-34px', bob: 'sa-bob-a', size: 'h-[158px] sm:h-[188px]' },
-  { src: '/slumart-ui/peeps/peep-10.svg', ml: '-30px', bob: 'sa-bob-b', size: 'h-[162px] sm:h-[192px]' },
+  { src: '/slumart-ui/peeps/peep-1.svg', ml: '0px', bob: 'sa-bob-a', size: 'h-[115px] sm:h-[185px]' },
+  { src: '/slumart-ui/peeps/peep-2.svg', ml: '-28px', bob: 'sa-bob-b', size: 'h-[122px] sm:h-[195px]' },
+  { src: '/slumart-ui/peeps/peep-3.svg', ml: '-26px', bob: 'sa-bob-a', size: 'h-[118px] sm:h-[188px]' },
+  { src: '/slumart-ui/peeps/peep-4.svg', ml: '-24px', bob: 'sa-bob-b', size: 'h-[120px] sm:h-[192px]' },
+  { src: '/slumart-ui/peeps/peep-5.svg', ml: '24px', bob: 'sa-bob-a', size: 'h-[118px] sm:h-[190px]' },
+  { src: '/slumart-ui/peeps/peep-6.svg', ml: '-14px', bob: 'sa-bob-b', size: 'h-[122px] sm:h-[194px]' },
+  { src: '/slumart-ui/peeps/peep-7.svg', ml: '-10px', bob: 'sa-bob-a', size: 'h-[116px] sm:h-[186px]' },
+  { src: '/slumart-ui/peeps/peep-8.svg', ml: '28px', bob: 'sa-bob-b', size: 'h-[122px] sm:h-[194px]' },
+  { src: '/slumart-ui/peeps/peep-9.svg', ml: '-26px', bob: 'sa-bob-a', size: 'h-[118px] sm:h-[188px]' },
+  { src: '/slumart-ui/peeps/peep-10.svg', ml: '-24px', bob: 'sa-bob-b', size: 'h-[120px] sm:h-[192px]' },
 ] as const;
 
 function CrowdStrip() {
@@ -147,8 +147,8 @@ export function CrowdFooter() {
 
       {/* Bottom footer bar */}
       <div className="border-t border-white/10 bg-[#07090E]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-6 text-center sm:flex-row sm:px-8 sm:py-5 sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-start">
             <SlumArtLogo dark size="sm" />
             <p className="text-xs text-white/55">© 2026 Slum Art Foundation • Lagos, Nigeria</p>
             <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ export function CrowdFooter() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-white/70">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-white/70 sm:gap-5">
             <Link href="/" className="hover:text-white">Home</Link>
             <a href="#about" className="hover:text-white">About</a>
             <a href="#collage" className="hover:text-white">Collage</a>

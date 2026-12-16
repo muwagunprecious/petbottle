@@ -158,8 +158,14 @@ export function GalleryWallSection() {
                 onDrop={() => handleDrop(idx)}
                 onClick={() => openBuyModal(art, idx)}
                 className={`relative flex shrink-0 cursor-pointer flex-col items-center transition-all duration-300 ${
-                  Math.abs(offset) === 3 ? 'hidden xl:flex opacity-75' : Math.abs(offset) === 2 ? 'hidden md:flex opacity-90' : 'flex'
-                } ${isCenter ? 'z-20 scale-105' : 'z-10 scale-95 hover:scale-100'}`}
+                  Math.abs(offset) === 3
+                    ? 'hidden xl:flex opacity-75'
+                    : Math.abs(offset) === 2
+                      ? 'hidden lg:flex opacity-90'
+                      : Math.abs(offset) === 1
+                        ? 'hidden sm:flex opacity-95'
+                        : 'flex'
+                } ${isCenter ? 'z-20 sm:scale-105' : 'z-10 scale-95 hover:scale-100'}`}
               >
                 {isCenter && (
                   <div

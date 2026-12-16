@@ -61,7 +61,7 @@ export function VehicleGallerySection() {
           </p>
         </div>
 
-        <div className="grid auto-rows-[240px] gap-4 md:grid-cols-12">
+        <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:auto-rows-[240px] sm:grid-cols-2 md:grid-cols-12">
           {CAMPAIGN_PHOTOS.map((photo) => (
             <button
               key={photo.src}

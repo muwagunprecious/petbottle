@@ -19,8 +19,10 @@ export function PetBottleSchool3D() {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#090B12');
 
-    const camera = new THREE.PerspectiveCamera(42, mount.clientWidth / Math.max(mount.clientHeight, 1), 0.1, 200);
-    camera.position.set(11.5, 5.2, 13.5);
+    const aspect = mount.clientWidth / Math.max(mount.clientHeight, 1);
+    const camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 200);
+    const distScale = aspect < 0.9 ? 1.45 : aspect < 1.2 ? 1.2 : 1;
+    camera.position.set(11.5 * distScale, 5.2 * distScale, 13.5 * distScale);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -177,10 +179,13 @@ export function PetBottleSchool3D() {
     controls.addEventListener('end', onEnd);
 
     const onResize = () => {
-      const w = Math.max(mount.clientWidth, 320);
-      const h = Math.max(mount.clientHeight, 440);
+      const w = Math.max(mount.clientWidth, 300);
+      const h = Math.max(mount.clientHeight, 340);
       renderer.setSize(w, h);
-      camera.aspect = w / h;
+      const nextAspect = w / h;
+      const nextScale = nextAspect < 0.9 ? 1.45 : nextAspect < 1.2 ? 1.2 : 1;
+      camera.aspect = nextAspect;
+      camera.position.set(11.5 * nextScale, 5.2 * nextScale, 13.5 * nextScale);
       camera.updateProjectionMatrix();
     };
     window.addEventListener('resize', onResize);
@@ -212,9 +217,9 @@ export function PetBottleSchool3D() {
   }, []);
 
   return (
-    <section className="relative h-[540px] w-full overflow-hidden bg-[#090B12] sm:h-[620px] lg:h-[680px]">
-      <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
-      <div className="pointer-events-none absolute bottom-5 right-6 rounded-full border border-white/15 bg-[#090B12]/70 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-white/65 backdrop-blur-sm">
+    <section className="relative h-[380px] w-full overflow-hidden bg-[#090B12] sm:h-[540px] lg:h-[660px]">
+      <div ref={mountRef} className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing" />
+      <div className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-white/15 bg-[#090B12]/75 px-3 py-1.5 text-[10px] font-medium tracking-wider text-white/70 backdrop-blur-sm sm:bottom-5 sm:right-6 sm:px-3.5 sm:text-[11px]">
         Drag to rotate 3D PET-Bottle School
       </div>
     </section>

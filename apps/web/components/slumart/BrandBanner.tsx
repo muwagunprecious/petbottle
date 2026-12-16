@@ -26,7 +26,7 @@ export function BrandBanner() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#F4F2EC] pb-24 pt-20 text-[#111216] sm:pb-28 sm:pt-24"
+      className="relative overflow-hidden bg-[#F4F2EC] pb-20 pt-14 text-[#111216] sm:pb-28 sm:pt-24"
       style={{
         backgroundImage:
           'radial-gradient(circle at 20% 25%, rgba(245,158,11,0.08), transparent 45%), radial-gradient(circle at 80% 70%, rgba(234,88,12,0.06), transparent 45%)',
@@ -64,13 +64,13 @@ export function BrandBanner() {
 
         <a
           href="#guinness-record"
-          className="mt-14 inline-flex items-center gap-3 rounded-full bg-[#11131A] py-2.5 pl-3.5 pr-3 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(17,19,26,0.28)] transition-transform hover:scale-[1.02]"
+          className="mt-10 inline-flex max-w-full items-center gap-2.5 rounded-full bg-[#11131A] py-2.5 pl-3 pr-2.5 text-xs font-semibold text-white shadow-[0_14px_34px_rgba(17,19,26,0.28)] transition-transform hover:scale-[1.02] sm:mt-14 sm:gap-3 sm:pl-3.5 sm:pr-3 sm:text-sm"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#1E3A8A] text-[10px] font-black text-white ring-2 ring-white/25">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-[9px] font-black text-white ring-2 ring-white/25 sm:h-7 sm:w-7 sm:text-[10px]">
             GWR
           </span>
-          <span>Be a Part of Guinness World Record</span>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#F59E0B]/20 text-[#F59E0B]">
+          <span className="truncate">Be a Part of Guinness World Record</span>
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#F59E0B] sm:h-7 sm:w-7">
             ↓
           </span>
         </a>

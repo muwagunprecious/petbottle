@@ -49,14 +49,14 @@ export function ComicRecordSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
         {/* Left: Copy + Patron Tier Selector */}
         <div>
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-white text-[9px] font-black text-[#0C0E14]">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-amber-300 sm:gap-2.5 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-[9px] font-black text-[#0C0E14]">
               GWR
             </span>
-            <span>OFFICIAL GUINNESS WORLD RECORDS™ ATTEMPT • NIGERIA • RC: 139169</span>
+            <span className="leading-snug">OFFICIAL GUINNESS WORLD RECORDS™ ATTEMPT • NIGERIA • RC: 139169</span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+          <h1 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-[56px]">
             The World&apos;s Largest
             <br />
             <span className="text-[#F59E0B]">Collaborative Comic Book</span>

@@ -10,7 +10,7 @@ import { CrowdFooter } from '@/components/slumart/CrowdFooter';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#090B12] text-white antialiased">
+    <div className="min-h-screen overflow-x-clip bg-[#090B12] text-white antialiased">
       <SlumArtNavbar />
       <main>
         <PetBottleSchool3D />
