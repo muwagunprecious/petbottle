@@ -1,6 +1,7 @@
 import { SlumArtNavbar } from '@/components/slumart/Navbar';
 import { BrandBanner } from '@/components/slumart/BrandBanner';
 import { ComicRecordSection } from '@/components/slumart/ComicRecordSection';
+import { MentorshipSupportSection } from '@/components/slumart/MentorshipSupportSection';
 import { ImpactBentoSection } from '@/components/slumart/ImpactBentoSection';
 import { VehicleGallerySection } from '@/components/slumart/VehicleGallerySection';
 import { GalleryWallSection } from '@/components/slumart/GalleryWallSection';
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <BrandBanner />
         <ComicRecordSection />
+        <MentorshipSupportSection />
         <ImpactBentoSection />
         <VehicleGallerySection />
         <GalleryWallSection />
