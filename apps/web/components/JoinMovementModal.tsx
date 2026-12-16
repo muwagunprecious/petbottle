@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, type FormEvent } from 'react';
 
 /** Remembers ?ref=CODE from an invite link so it survives navigation until the visitor pays. */
@@ -27,7 +28,7 @@ function warmPaystackConnection() {
 
 export function JoinMovementModal({ label = 'Join the Guinness World Record', className = 'btn btn-primary' }: { label?: string; className?: string }) {
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<'intro' | 'form'>('intro');
+  const [step, setStep] = useState<'intro' | 'about' | 'form'>('intro');
   const [delivery, setDelivery] = useState<'digital' | 'house'>('digital');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -138,10 +139,10 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => setStep('form')}
+                  onClick={() => setStep('about')}
                   className="btn btn-primary flex-1"
                 >
-                  I Understand · Continue to Join →
+                  Next →
                 </button>
                 <button
                   type="button"
@@ -149,6 +150,80 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
                   className="btn bg-white sm:w-auto"
                 >
                   Cancel
+                </button>
+              </div>
+            </div>
+          ) : step === 'about' ? (
+            <div className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto border-2 border-ink bg-canvas p-5 text-ink shadow-2xl sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="eyebrow text-amber">Who We Are · RC: 139169</p>
+                  <h2 id="join-title" className="display mt-2 text-2xl sm:text-4xl">
+                    SLUM ART FOUNDATION
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  className="h-11 w-11 shrink-0 border border-ink text-xl font-black hover:bg-black/5"
+                  onClick={() => setOpen(false)}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="mt-5 grid items-center gap-6 md:grid-cols-[0.82fr_1.18fr]">
+                {/* Left: Comic Book Cover */}
+                <div className="mx-auto w-full max-w-[230px] overflow-hidden rounded-xl border-2 border-ink bg-[#121520] shadow-lg md:max-w-none">
+                  <div className="bg-amber px-3 py-1.5 text-center text-[10px] font-black uppercase tracking-widest text-ink">
+                    Guinness World Record Comic
+                  </div>
+                  <div className="relative aspect-[3/4] w-full">
+                    <Image
+                      src="/slumart-ui/comic-cover.jpg"
+                      alt="The Pet Bottle School in Onigbongbo comic cover"
+                      fill
+                      sizes="(max-width: 768px) 230px, 280px"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* Right: Who We Are & 36-State PET Bottle Schools Mission */}
+                <div className="space-y-3.5 text-sm leading-6 text-ink/85 sm:text-[15px]">
+                  <p className="font-bold text-ink">
+                    Founded in 2017 in Ijora Badia, Lagos and co-founded by 4× Guinness World Records pioneer{' '}
+                    <span className="underline decoration-amber decoration-2">Adetunwase Adenle</span>, Slum Art Foundation
+                    uses creative art, literacy, mentorship, and welfare to empower underserved children in slum communities across Nigeria.
+                  </p>
+                  <p>
+                    Known globally for transformative youth art initiatives — from setting literacy and 3,130.55 m² collaborative painting records to honoring humanitarian journalism with 147 recycled portraits for CNN My Freedom Day — Slum Art turns creativity into real opportunity.
+                  </p>
+                  <div className="border-2 border-ink bg-white p-4">
+                    <p className="text-xs font-black uppercase tracking-wider text-amber">Our Mission With This Campaign</p>
+                    <p className="mt-1.5 font-semibold text-ink">
+                      We are raising money through this collaborative comic movement to build{' '}
+                      <strong className="font-black">36 sustainable PET-Bottle Schools across all 36 states in Nigeria</strong>,
+                      converting discarded plastic bottles into resilient classrooms, free creative education, and daily meals for vulnerable children.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setStep('form')}
+                  className="btn btn-primary flex-1"
+                >
+                  I Understand · Continue to Join →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep('intro')}
+                  className="btn bg-white sm:w-auto"
+                >
+                  ← Back
                 </button>
               </div>
             </div>
