@@ -13,117 +13,40 @@ const RISING_BUBBLES = [
   { label: '+$10', left: '86%', delay: '1.2s', duration: '4.0s' },
 ];
 
+const CROWD_MEMBERS = [
+  { src: '/slumart-ui/peeps/peep-1.svg', ml: '0px', bob: 'sa-bob-a', size: 'h-[155px] sm:h-[185px]' },
+  { src: '/slumart-ui/peeps/peep-2.svg', ml: '-36px', bob: 'sa-bob-b', size: 'h-[165px] sm:h-[195px]' },
+  { src: '/slumart-ui/peeps/peep-3.svg', ml: '-34px', bob: 'sa-bob-a', size: 'h-[158px] sm:h-[188px]' },
+  { src: '/slumart-ui/peeps/peep-4.svg', ml: '-32px', bob: 'sa-bob-b', size: 'h-[162px] sm:h-[192px]' },
+  { src: '/slumart-ui/peeps/peep-5.svg', ml: '36px', bob: 'sa-bob-a', size: 'h-[160px] sm:h-[190px]' },
+  { src: '/slumart-ui/peeps/peep-6.svg', ml: '-16px', bob: 'sa-bob-b', size: 'h-[164px] sm:h-[194px]' },
+  { src: '/slumart-ui/peeps/peep-7.svg', ml: '-10px', bob: 'sa-bob-a', size: 'h-[156px] sm:h-[186px]' },
+  { src: '/slumart-ui/peeps/peep-8.svg', ml: '44px', bob: 'sa-bob-b', size: 'h-[164px] sm:h-[194px]' },
+  { src: '/slumart-ui/peeps/peep-9.svg', ml: '-34px', bob: 'sa-bob-a', size: 'h-[158px] sm:h-[188px]' },
+  { src: '/slumart-ui/peeps/peep-10.svg', ml: '-30px', bob: 'sa-bob-b', size: 'h-[162px] sm:h-[192px]' },
+] as const;
+
 function CrowdStrip() {
   return (
-    <svg viewBox="0 0 1200 220" className="h-[150px] w-[1200px] shrink-0 sm:h-[195px]" aria-hidden="true">
-      <g fill="#FFFFFF" stroke="#090B12" strokeWidth="4" strokeLinejoin="round">
-        {/* Person 1 */}
-        <g className="sa-bob-a">
-          <path d="M55 220 L55 152 Q55 128 84 128 Q114 128 114 152 L114 220 Z" fill="#090B12" stroke="#FFFFFF" strokeWidth="3" />
-          <circle cx="84" cy="96" r="24" />
-          <path d="M62 86 Q84 60 108 86" fill="#090B12" />
-          <circle cx="77" cy="95" r="2.2" fill="#090B12" />
-          <circle cx="91" cy="95" r="2.2" fill="#090B12" />
-          <path d="M79 107 Q84 112 90 107" fill="none" stroke="#090B12" strokeWidth="2.5" />
-        </g>
-
-        {/* Person 2 (striped shirt + shades) */}
-        <g className="sa-bob-b">
-          <path d="M112 220 L118 142 Q120 126 156 126 Q192 126 196 142 L202 220 Z" />
-          <g stroke="#090B12" strokeWidth="3">
-            <line x1="120" y1="146" x2="194" y2="146" />
-            <line x1="118" y1="160" x2="196" y2="160" />
-            <line x1="116" y1="174" x2="198" y2="174" />
-            <line x1="115" y1="188" x2="199" y2="188" />
-            <line x1="114" y1="202" x2="200" y2="202" />
-          </g>
-          <circle cx="156" cy="94" r="26" />
-          <path d="M128 86 Q156 54 184 86" fill="#090B12" />
-          <rect x="136" y="88" width="17" height="11" rx="3" fill="#090B12" />
-          <rect x="158" y="88" width="17" height="11" rx="3" fill="#090B12" />
-          <rect x="145" y="105" width="22" height="8" rx="3" fill="#FFFFFF" stroke="#090B12" strokeWidth="2.5" />
-        </g>
-
-        {/* Person 3 (cardigan) */}
-        <g className="sa-bob-a">
-          <path d="M210 220 L218 144 Q224 128 262 128 Q300 128 306 144 L314 220 Z" />
-          <path d="M244 130 L280 130 L284 220 L240 220 Z" fill="#090B12" />
-          <circle cx="262" cy="96" r="26" />
-          <path d="M228 96 Q230 56 264 56 Q298 56 296 98" fill="#090B12" />
-          <circle cx="253" cy="94" r="5" fill="#FFFFFF" stroke="#090B12" strokeWidth="2.5" />
-          <circle cx="271" cy="94" r="5" fill="#FFFFFF" stroke="#090B12" strokeWidth="2.5" />
-          <circle cx="253" cy="94" r="1.8" fill="#090B12" />
-          <circle cx="271" cy="94" r="1.8" fill="#090B12" />
-        </g>
-
-        {/* Person 4 (tank top + shades) */}
-        <g className="sa-bob-b">
-          <path d="M322 220 L330 148 Q336 132 372 132 Q408 132 414 148 L422 220 Z" />
-          <path d="M342 134 L402 134 L412 220 L332 220 Z" fill="#090B12" />
-          <circle cx="372" cy="98" r="26" />
-          <path d="M340 124 Q338 62 372 62 Q406 62 404 124" fill="#090B12" />
-          <rect x="353" y="92" width="16" height="10" rx="4" fill="#090B12" />
-          <rect x="374" y="92" width="16" height="10" rx="4" fill="#090B12" />
-        </g>
-
-        {/* Person 5 (striped shirt) */}
-        <g className="sa-bob-a">
-          <path d="M510 220 L516 146 Q522 130 556 130 Q590 130 596 146 L602 220 Z" />
-          <g stroke="#090B12" strokeWidth="3">
-            <line x1="518" y1="150" x2="594" y2="150" />
-            <line x1="516" y1="166" x2="596" y2="166" />
-            <line x1="514" y1="182" x2="598" y2="182" />
-            <line x1="512" y1="198" x2="600" y2="198" />
-          </g>
-          <circle cx="556" cy="94" r="26" />
-          <circle cx="548" cy="92" r="2.2" fill="#090B12" />
-          <circle cx="564" cy="92" r="2.2" fill="#090B12" />
-          <path d="M546 105 Q556 100 566 105" fill="none" stroke="#090B12" strokeWidth="3" />
-        </g>
-
-        {/* Person 6 (glasses + phone) */}
-        <g className="sa-bob-b">
-          <path d="M622 220 L628 144 Q634 128 672 128 Q710 128 716 144 L722 220 Z" />
-          <circle cx="672" cy="94" r="25" />
-          <path d="M648 84 Q672 58 696 84" fill="#090B12" />
-          <circle cx="662" cy="94" r="6" fill="none" stroke="#090B12" strokeWidth="2.5" />
-          <circle cx="680" cy="94" r="6" fill="none" stroke="#090B12" strokeWidth="2.5" />
-          <rect x="630" y="146" width="20" height="32" rx="3" transform="rotate(-12 630 146)" />
-        </g>
-
-        {/* Person 7 (beanie + hoodie) */}
-        <g className="sa-bob-a">
-          <path d="M744 220 L752 146 Q760 132 798 132 Q836 132 844 146 L852 220 Z" />
-          <circle cx="798" cy="98" r="25" />
-          <path d="M772 90 Q798 56 824 90 Z" fill="#FFFFFF" stroke="#090B12" strokeWidth="3.5" />
-          <circle cx="790" cy="98" r="2.2" fill="#090B12" />
-          <circle cx="806" cy="98" r="2.2" fill="#090B12" />
-        </g>
-
-        {/* Person 8 (bearded + glasses) */}
-        <g className="sa-bob-b">
-          <path d="M960 220 L966 146 Q972 130 1010 130 Q1048 130 1054 146 L1060 220 Z" fill="#090B12" stroke="#FFFFFF" strokeWidth="3" />
-          <circle cx="1010" cy="96" r="26" />
-          <path d="M988 106 Q1010 128 1032 106" fill="#090B12" />
-          <circle cx="1001" cy="94" r="6" fill="none" stroke="#090B12" strokeWidth="2.5" />
-          <circle cx="1019" cy="94" r="6" fill="none" stroke="#090B12" strokeWidth="2.5" />
-        </g>
-
-        {/* Person 9 */}
-        <g className="sa-bob-a">
-          <path d="M1066 220 L1072 148 Q1078 132 1114 132 Q1150 132 1156 148 L1162 220 Z" fill="#090B12" stroke="#FFFFFF" strokeWidth="3" />
-          <circle cx="1114" cy="98" r="24" />
-          <circle cx="1106" cy="96" r="5" fill="none" stroke="#090B12" strokeWidth="2.5" />
-          <circle cx="1122" cy="96" r="5" fill="none" stroke="#090B12" strokeWidth="2.5" />
-        </g>
-      </g>
-    </svg>
+    <div className="flex shrink-0 items-end px-8">
+      {CROWD_MEMBERS.map((person, idx) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={idx}
+          src={person.src}
+          alt=""
+          aria-hidden="true"
+          style={{ marginLeft: person.ml }}
+          className={`${person.size} ${person.bob} w-auto shrink-0 select-none object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]`}
+        />
+      ))}
+    </div>
   );
 }
 
 export function CrowdFooter() {
   // Continuously fills the giant SLUM ART FOUNDATION text with yellow as +$2 / +$10 bubbles rise into it.
-  const [fillPercent, setFillPercent] = useState(22);
+  const [fillPercent, setFillPercent] = useState(24);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -137,11 +60,11 @@ export function CrowdFooter() {
       <style jsx global>{`
         @keyframes sa-crowd-walk {
           0% { transform: translateX(0); }
-          100% { transform: translateX(-1200px); }
+          100% { transform: translateX(-50%); }
         }
         @keyframes sa-bob {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-7px); }
+          50% { transform: translateY(-6px); }
         }
         @keyframes sa-bubble-rise {
           0% { transform: translateY(72px) scale(0.8); opacity: 0; }
@@ -151,8 +74,8 @@ export function CrowdFooter() {
         }
         .sa-crowd-track {
           display: flex;
-          width: 2400px;
-          animation: sa-crowd-walk 24s linear infinite;
+          width: max-content;
+          animation: sa-crowd-walk 28s linear infinite;
         }
         .sa-bob-a {
           animation: sa-bob 0.85s ease-in-out infinite;
@@ -179,7 +102,6 @@ export function CrowdFooter() {
       {/* Giant SLUM ART FOUNDATION text that fills up with glowing yellow as +$2 bubbles rise into it */}
       <div className="relative mt-6 select-none overflow-hidden border-b border-amber-500/40 py-3">
         <div className="relative mx-auto w-full overflow-hidden">
-          {/* Base outline text */}
           <p
             aria-hidden="true"
             className="whitespace-nowrap text-center text-[10.8vw] font-black uppercase leading-none tracking-tight text-transparent"
@@ -188,7 +110,6 @@ export function CrowdFooter() {
             SLUM ART FOUNDATION
           </p>
 
-          {/* Yellow liquid-fill text layer synced to fillPercent */}
           <p
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 whitespace-nowrap bg-gradient-to-t from-[#F59E0B] via-[#FACC15] to-[#FEF08A] bg-clip-text text-center text-[10.8vw] font-black uppercase leading-none tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(245,158,11,0.45)] transition-[clip-path] duration-700 ease-out"
@@ -216,8 +137,8 @@ export function CrowdFooter() {
         ))}
       </div>
 
-      {/* Continuously moving comic crowd along the bottom horizon */}
-      <div className="relative w-full overflow-hidden pt-4" role="img" aria-label="Animated community supporters walking together">
+      {/* Continuously moving Open Peeps human crowd along the bottom horizon */}
+      <div className="relative w-full overflow-hidden pt-5" role="img" aria-label="Animated community supporters walking together">
         <div className="sa-crowd-track">
           <CrowdStrip />
           <CrowdStrip />
