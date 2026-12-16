@@ -18,18 +18,18 @@ export function CnnCollageSection() {
   const visible = searchTerm || showAll ? filtered : filtered.slice(0, 8);
 
   return (
-    <section id="cnn-portraits" className="w-full border-t border-zinc-200 bg-white py-20 text-[#211812] sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="cnn-portraits" className="w-full border-t border-zinc-200 bg-white py-14 text-[#211812] sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Header */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 sm:gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#211812]/60">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#211812]/60 sm:mb-3">
               MY FREEDOM DAY 2026
             </p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#211812] sm:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#211812] sm:text-4xl">
               &ldquo;Thank You, CNN&rdquo; — 147 Portrait Collages
             </h2>
-            <p className="mt-3 text-base leading-7 text-[#211812]/80">
+            <p className="mt-3 text-sm leading-6 text-[#211812]/80 sm:text-base sm:leading-7">
               Collages created by children and volunteer artists at Slum Art using recycled materials,
               honoring CNN journalists in appreciation of their fight against modern-day slavery.
             </p>
@@ -42,7 +42,7 @@ export function CnnCollageSection() {
               placeholder="Search CNN reporter..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm text-[#211812] placeholder-zinc-400 outline-none focus:border-[#E86E4C]"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-base text-[#211812] placeholder-zinc-400 outline-none focus:border-[#E86E4C] sm:text-sm"
             />
           </div>
         </div>
@@ -126,7 +126,7 @@ export function CnnCollageSection() {
           className="fixed inset-0 z-[100] grid place-items-center bg-black/75 p-4 backdrop-blur-sm"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setSelectedReporter(null); }}
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 text-[#211812] shadow-2xl sm:p-8">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 text-[#211812] shadow-2xl sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#E86E4C]">My Freedom Day · Thank You Letter</p>

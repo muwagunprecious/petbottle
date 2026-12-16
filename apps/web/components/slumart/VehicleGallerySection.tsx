@@ -45,8 +45,8 @@ export function VehicleGallerySection() {
   const [lightbox, setLightbox] = useState<(typeof CAMPAIGN_PHOTOS)[number] | null>(null);
 
   return (
-    <section className="border-t border-white/10 bg-[#090B12] py-20 text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="border-t border-white/10 bg-[#090B12] py-14 text-white sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
@@ -99,7 +99,7 @@ export function VehicleGallerySection() {
             >
               ×
             </button>
-            <div className="relative h-[70vh] w-full">
+            <div className="relative h-[54vh] w-full sm:h-[70vh]">
               <Image src={lightbox.src} alt={lightbox.caption} fill className="object-contain" />
             </div>
             <p className="mt-3 text-center text-sm font-medium text-white/80">{lightbox.caption}</p>

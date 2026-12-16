@@ -20,9 +20,9 @@ export default async function DonatePage() {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <SiteHeader />
-      <main className="container py-12 md:py-16">
+      <main className="container py-8 sm:py-12 md:py-16">
         <p className="eyebrow text-amber">Slum Art Foundation</p>
-        <h1 className="display mt-3 text-5xl md:text-7xl">DONATE TO THE MOVEMENT.</h1>
+        <h1 className="display mt-2 text-4xl sm:mt-3 sm:text-5xl md:text-7xl">DONATE TO THE MOVEMENT.</h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
           Every contribution helps build sustainable PET-bottle classrooms across all 36 states of Nigeria. Give directly in seconds or share the QR code below.
         </p>

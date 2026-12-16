@@ -3,11 +3,11 @@ import Link from 'next/link';
 
 export function ImpactBentoSection() {
   return (
-    <section className="bg-[#090B12] py-16 text-white sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-5 lg:grid-cols-12">
+    <section className="bg-[#090B12] py-12 text-white sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Top-left large photo card */}
-          <div className="relative min-h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#121520] lg:col-span-8 lg:row-span-2">
+          <div className="relative min-h-[260px] overflow-hidden rounded-3xl border border-white/10 bg-[#121520] sm:min-h-[340px] lg:col-span-8 lg:row-span-2">
             <Image
               src="/slumart-ui/pet-school-unveiling.jpg"
               alt="Slum Art Bottle School unveiling in Lagos"

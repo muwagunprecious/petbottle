@@ -40,23 +40,23 @@ export function ComicRecordSection() {
   return (
     <section
       id="guinness-record"
-      className="relative overflow-hidden bg-[#0C0E14] py-20 text-white sm:py-24"
+      className="relative overflow-hidden bg-[#0C0E14] py-14 text-white sm:py-24"
       style={{
         backgroundImage:
           'radial-gradient(circle at 75% 45%, rgba(245,158,11,0.12), transparent 50%), radial-gradient(circle at 18% 20%, rgba(234,88,12,0.08), transparent 45%)',
       }}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
         {/* Left: Copy + Patron Tier Selector */}
         <div>
-          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-amber-300 sm:gap-2.5 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-amber-300 sm:gap-2.5 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">
             <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-[9px] font-black text-[#0C0E14]">
               GWR
             </span>
             <span className="leading-snug">OFFICIAL GUINNESS WORLD RECORDS™ ATTEMPT • NIGERIA • RC: 139169</span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-[56px]">
+          <h1 className="mt-4 text-[30px] font-extrabold leading-[1.08] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-[56px]">
             The World&apos;s Largest
             <br />
             <span className="text-[#F59E0B]">Collaborative Comic Book</span>
@@ -170,7 +170,7 @@ export function ComicRecordSection() {
           className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4 backdrop-blur-sm"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setPreviewOpen(false); }}
         >
-          <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#121520] p-6 text-white">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#121520] p-4 text-white sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-amber-400">1st Edition Monograph Preview</p>

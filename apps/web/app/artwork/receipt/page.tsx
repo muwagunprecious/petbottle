@@ -106,9 +106,9 @@ export default async function ArtworkReceiptPage({
                   <dt className="text-zinc-500">Receipt / Order ID</dt>
                   <dd className="font-mono text-xs font-bold">{order.id.slice(0, 8).toUpperCase()}</dd>
                 </div>
-                <div className="flex justify-between gap-4 border-b border-zinc-100 pb-3">
+                <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-100 pb-3 sm:gap-4">
                   <dt className="text-zinc-500">Payment Reference</dt>
-                  <dd className="font-mono text-xs font-bold">{order.payment_reference || reference || 'Pending'}</dd>
+                  <dd className="break-all font-mono text-xs font-bold">{order.payment_reference || reference || 'Pending'}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-zinc-100 pb-3">
                   <dt className="text-zinc-500">Status</dt>

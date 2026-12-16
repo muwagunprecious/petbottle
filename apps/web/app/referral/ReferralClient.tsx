@@ -107,28 +107,28 @@ export function ReferralClient({
 
       <div className="mt-6">
         <p className="text-xs font-black uppercase tracking-wider text-muted">Your unique referral link</p>
-        <div className="mt-2 flex border-2 border-ink bg-white">
+        <div className="mt-2 flex flex-col border-2 border-ink bg-white sm:flex-row">
           <input
             readOnly
             value={link}
             aria-label="Your unique referral link"
-            className="min-w-0 flex-1 px-4 py-4 text-sm font-medium outline-none"
+            className="min-w-0 flex-1 px-4 py-3.5 text-sm font-medium outline-none sm:py-4"
             onFocus={(e) => e.currentTarget.select()}
           />
-          <button type="button" className="btn btn-dark shrink-0" onClick={copyLink}>
+          <button type="button" className="btn btn-dark w-full shrink-0 sm:w-auto" onClick={copyLink}>
             {copied ? 'Copied!' : 'Copy link'}
           </button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-3">
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
-            className="btn btn-primary"
+            className="btn btn-primary w-full sm:w-auto"
             href={`https://wa.me/?text=${encodeURIComponent(`I just joined The Bottle & The Book Guinness World Record waitlist! Subscribe for 12 months with my link to help build PET-bottle schools across Nigeria: ${link}`)}`}
             target="_blank"
             rel="noopener noreferrer"
           >
             Share on WhatsApp
           </a>
-          <Link href="/" className="btn bg-white">Back to homepage</Link>
+          <Link href="/" className="btn w-full bg-white sm:w-auto">Back to homepage</Link>
         </div>
       </div>
 

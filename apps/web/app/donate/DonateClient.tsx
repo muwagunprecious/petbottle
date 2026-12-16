@@ -90,10 +90,10 @@ export function DonateClient({
   }
 
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-12">
-      <form onSubmit={handleSubmit} className="border-2 border-ink bg-white p-6 md:p-9 lg:col-span-7">
+    <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
+      <form onSubmit={handleSubmit} className="border-2 border-ink bg-white p-5 sm:p-6 md:p-9 lg:col-span-7">
         <p className="eyebrow text-amber">Direct donation</p>
-        <h2 className="display mt-2 text-3xl md:text-4xl">SUPPORT PET-BOTTLE SCHOOLS.</h2>
+        <h2 className="display mt-2 text-2xl sm:text-3xl md:text-4xl">SUPPORT PET-BOTTLE SCHOOLS.</h2>
         <p className="mt-3 text-sm leading-6 text-muted">
           Enter your name, email, and any amount you wish to give. No account required — you&apos;ll be taken straight to Paystack secure checkout.
         </p>
@@ -108,7 +108,7 @@ export function DonateClient({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Your full name"
-              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 outline-none focus:bg-white"
+              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 text-base outline-none focus:bg-white sm:text-sm"
             />
           </label>
 
@@ -121,13 +121,13 @@ export function DonateClient({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 outline-none focus:bg-white"
+              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 text-base outline-none focus:bg-white sm:text-sm"
             />
           </label>
 
           <div>
             <span className="block text-sm font-bold">Donation amount (₦)</span>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {PRESET_AMOUNTS.map((preset) => {
                 const active = Number(amount) === preset;
                 return (
@@ -135,7 +135,7 @@ export function DonateClient({
                     key={preset}
                     type="button"
                     onClick={() => setAmount(String(preset))}
-                    className={`h-11 border border-ink text-sm font-black transition-colors ${
+                    className={`h-11 border border-ink text-xs font-black transition-colors sm:text-sm ${
                       active ? 'bg-amber text-ink' : 'bg-canvas hover:bg-amber/30'
                     }`}
                   >

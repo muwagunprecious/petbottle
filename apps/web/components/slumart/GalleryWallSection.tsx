@@ -26,6 +26,7 @@ export function GalleryWallSection() {
   const [items, setItems] = useState<ArtworkItem[]>(GALLERY_ARTWORKS);
   const [activeIndex, setActiveIndex] = useState(3);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   // Selected portrait for the Buy Modal
   const [selectedArt, setSelectedArt] = useState<ArtworkItem | null>(null);
@@ -117,14 +118,27 @@ export function GalleryWallSection() {
       </div>
 
       {/* Museum gallery rail */}
-      <div className="relative mt-10">
+      <div
+        className="relative mt-8 sm:mt-10"
+        onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+        onTouchEnd={(e) => {
+          if (touchStartX === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+          const dx = endX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            if (dx > 0) prev();
+            else next();
+          }
+          setTouchStartX(null);
+        }}
+      >
         <div className="h-[3px] w-full bg-gradient-to-b from-zinc-300 to-zinc-100 shadow-sm" />
 
         <button
           type="button"
           onClick={prev}
           aria-label="Previous artwork"
-          className="absolute left-3 top-1/2 z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200 bg-white text-lg font-bold text-zinc-700 shadow-md transition-transform hover:scale-105 sm:left-6"
+          className="absolute left-1.5 top-1/2 z-30 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-zinc-200 bg-white text-lg font-bold text-zinc-700 shadow-md transition-transform hover:scale-105 sm:left-6 sm:h-11 sm:w-11"
         >
           ‹
         </button>
@@ -132,12 +146,12 @@ export function GalleryWallSection() {
           type="button"
           onClick={next}
           aria-label="Next artwork"
-          className="absolute right-3 top-1/2 z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200 bg-white text-lg font-bold text-zinc-700 shadow-md transition-transform hover:scale-105 sm:right-6"
+          className="absolute right-1.5 top-1/2 z-30 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-zinc-200 bg-white text-lg font-bold text-zinc-700 shadow-md transition-transform hover:scale-105 sm:right-6 sm:h-11 sm:w-11"
         >
           ›
         </button>
 
-        <div className="mx-auto flex max-w-[1440px] items-start justify-center gap-5 overflow-hidden px-6 pb-8 pt-0 sm:gap-7">
+        <div className="mx-auto flex max-w-[1440px] items-start justify-center gap-5 overflow-hidden px-12 pb-8 pt-0 sm:gap-7 sm:px-6">
           {windowOffsets.map((offset) => {
             const idx = (activeIndex + offset + items.length) % items.length;
             const art = items[idx]!;
@@ -192,13 +206,19 @@ export function GalleryWallSection() {
 
                 {/* Museum frame + artwork */}
                 <div
-                  className={`group relative bg-[#F5F3EE] p-3 shadow-[0_18px_36px_rgba(0,0,0,0.16)] ${frameBorder} ${
-                    isCenter ? 'w-[205px] sm:w-[235px]' : 'w-[170px] sm:w-[190px]'
+                  className={`group relative bg-[#F5F3EE] p-2.5 shadow-[0_18px_36px_rgba(0,0,0,0.16)] sm:p-3 ${frameBorder} ${
+                    isCenter ? 'w-[196px] sm:w-[235px]' : 'w-[164px] sm:w-[190px]'
                   }`}
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-200">
                     <Image src={art.image} alt={art.title} fill sizes="240px" className="object-cover" />
-                    <div className="absolute inset-0 flex items-end justify-center bg-black/0 p-3 opacity-0 transition-all group-hover:bg-black/35 group-hover:opacity-100">
+                    <div
+                      className={`absolute inset-0 flex items-end justify-center p-2.5 transition-all sm:p-3 ${
+                        isCenter
+                          ? 'bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-100 sm:bg-black/0 sm:bg-none sm:opacity-0 sm:group-hover:bg-black/35 sm:group-hover:opacity-100'
+                          : 'bg-black/0 opacity-0 group-hover:bg-black/35 group-hover:opacity-100'
+                      }`}
+                    >
                       <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#111216] shadow">
                         View &amp; Buy
                       </span>
@@ -250,27 +270,38 @@ export function GalleryWallSection() {
           aria-modal="true"
           onMouseDown={(e) => { if (e.target === e.currentTarget && !submitting) setSelectedArt(null); }}
         >
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border-2 border-[#111216] bg-[#FAF9F6] text-[#111216] shadow-2xl">
+          <div className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border-2 border-[#111216] bg-[#FAF9F6] text-[#111216] shadow-2xl">
             <div className="grid md:grid-cols-[0.88fr_1.12fr]">
               {/* Left: Portrait preview & price */}
-              <div className="flex flex-col justify-between bg-[#111216] p-6 text-white">
+              <div className="flex flex-col justify-between bg-[#111216] p-5 text-white sm:p-6">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400">
-                    Original Slum Art Portrait
-                  </p>
-                  <div className="mt-4 overflow-hidden rounded-xl border-4 border-[#C69C6D] bg-[#F5F3EE] p-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400">
+                      Original Slum Art Portrait
+                    </p>
+                    <button
+                      type="button"
+                      aria-label="Close"
+                      disabled={submitting}
+                      onClick={() => setSelectedArt(null)}
+                      className="grid h-9 w-9 place-items-center rounded-full border border-white/25 text-lg text-white hover:bg-white/10 md:hidden"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div className="mx-auto mt-4 max-w-[180px] overflow-hidden rounded-xl border-4 border-[#C69C6D] bg-[#F5F3EE] p-2 sm:max-w-[220px] md:max-w-none">
                     <div className="relative aspect-[3/4] w-full overflow-hidden">
                       <Image src={selectedArt.image} alt={selectedArt.title} fill className="object-cover" />
                     </div>
                   </div>
-                  <h3 className="mt-5 text-2xl font-extrabold">{selectedArt.title}</h3>
+                  <h3 className="mt-4 text-xl font-extrabold sm:mt-5 sm:text-2xl">{selectedArt.title}</h3>
                   <p className="mt-1 text-xs text-white/65">{selectedArt.medium}</p>
                   <p className="mt-0.5 text-xs text-white/55">{selectedArt.dimensions}</p>
                 </div>
 
-                <div className="mt-6 border-t border-white/15 pt-4">
+                <div className="mt-5 border-t border-white/15 pt-4 sm:mt-6">
                   <p className="text-xs uppercase tracking-wider text-white/55">Portrait Price</p>
-                  <p className="mt-1 text-3xl font-black text-amber-400">
+                  <p className="mt-1 text-2xl font-black text-amber-400 sm:text-3xl">
                     ₦{selectedArt.priceNaira.toLocaleString('en-NG')}
                   </p>
                   <p className="mt-1 text-[11px] text-white/60">
@@ -280,10 +311,10 @@ export function GalleryWallSection() {
               </div>
 
               {/* Right: Buyer & House Delivery Form */}
-              <form onSubmit={handleBuySubmit} className="p-6 sm:p-7">
+              <form onSubmit={handleBuySubmit} className="p-5 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h4 className="text-xl font-extrabold text-[#111216]">Buy This Portrait</h4>
+                    <h4 className="text-lg font-extrabold text-[#111216] sm:text-xl">Buy This Portrait</h4>
                     <p className="mt-1 text-xs text-zinc-500">
                       Enter your contact &amp; house address for delivery. You&apos;ll get an official receipt immediately after payment.
                     </p>
@@ -293,7 +324,7 @@ export function GalleryWallSection() {
                     aria-label="Close"
                     disabled={submitting}
                     onClick={() => setSelectedArt(null)}
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-zinc-300 text-lg hover:bg-zinc-200"
+                    className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-zinc-300 text-lg hover:bg-zinc-200 md:grid"
                   >
                     ×
                   </button>
@@ -309,7 +340,7 @@ export function GalleryWallSection() {
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                     />
                   </label>
 
@@ -323,7 +354,7 @@ export function GalleryWallSection() {
                         value={buyerEmail}
                         onChange={(e) => setBuyerEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                       />
                     </label>
                     <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
@@ -335,7 +366,7 @@ export function GalleryWallSection() {
                         value={buyerPhone}
                         onChange={(e) => setBuyerPhone(e.target.value)}
                         placeholder="+234..."
-                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                       />
                     </label>
                   </div>
@@ -348,7 +379,7 @@ export function GalleryWallSection() {
                       value={houseAddress}
                       onChange={(e) => setHouseAddress(e.target.value)}
                       placeholder="House number, street name, estate / area"
-                      className="mt-1.5 w-full resize-none rounded-lg border border-zinc-300 bg-white p-3 text-sm font-normal outline-none focus:border-[#111216]"
+                      className="mt-1.5 w-full resize-none rounded-lg border border-zinc-300 bg-white p-3 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                     />
                   </label>
 
@@ -361,7 +392,7 @@ export function GalleryWallSection() {
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="e.g. Lekki / Ikeja"
-                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                       />
                     </label>
                     <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
@@ -370,7 +401,7 @@ export function GalleryWallSection() {
                         required
                         value={stateName}
                         onChange={(e) => setStateName(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm font-normal outline-none focus:border-[#111216]"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base font-normal outline-none focus:border-[#111216] sm:text-sm"
                       >
                         {STATES.map((s) => (
                           <option key={s} value={s}>{s}</option>

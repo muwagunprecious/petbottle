@@ -97,38 +97,38 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
     <>
       <button type="button" className={className} onClick={openModal} onMouseEnter={warmPaystackConnection}>{label}</button>
       {open && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="join-title" onMouseDown={(event) => { if (event.target === event.currentTarget && !submitting) setOpen(false); }}>
-          <form onSubmit={submitRegistration} className="max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-canvas border-2 border-ink p-6 md:p-9">
-            <div className="flex items-start justify-between gap-6">
+        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="join-title" onMouseDown={(event) => { if (event.target === event.currentTarget && !submitting) setOpen(false); }}>
+          <form onSubmit={submitRegistration} className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto border-2 border-ink bg-canvas p-4 sm:p-6 md:p-9">
+            <div className="flex items-start justify-between gap-4 sm:gap-6">
               <div>
                 <p className="eyebrow text-amber">Join the Guinness World Record</p>
-                <h2 id="join-title" className="display mt-3 text-4xl md:text-5xl">YOUR ₦1,000 CAN HELP BUILD A SCHOOL.</h2>
+                <h2 id="join-title" className="display mt-2 text-2xl sm:mt-3 sm:text-4xl md:text-5xl">YOUR ₦1,000 CAN HELP BUILD A SCHOOL.</h2>
               </div>
-              <button type="button" aria-label="Close" className="h-10 w-10 border border-ink text-xl font-black" onClick={() => setOpen(false)} disabled={submitting}>×</button>
+              <button type="button" aria-label="Close" className="h-11 w-11 shrink-0 border border-ink text-xl font-black" onClick={() => setOpen(false)} disabled={submitting}>×</button>
             </div>
 
-            <p className="mt-5 max-w-xl leading-7 text-muted">Support the 12-month movement with a minimum monthly donation of <strong className="text-ink">₦1,000</strong>. No account required — pay, join the waitlist, and get your referral link immediately.</p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-muted sm:mt-5 sm:text-base sm:leading-7">Support the 12-month movement with a minimum monthly donation of <strong className="text-ink">₦1,000</strong>. No account required — pay, join the waitlist, and get your referral link immediately.</p>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <label className="text-sm font-bold">Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required autoComplete="name" placeholder="Your full name" className="mt-2 h-12 w-full border border-ink bg-white px-3 outline-none" /></label>
-              <label className="text-sm font-bold">Phone number<input value={phone} onChange={(event) => setPhone(event.target.value)} required autoComplete="tel" placeholder="+234..." className="mt-2 h-12 w-full border border-ink bg-white px-3 outline-none" /></label>
+            <div className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-2">
+              <label className="text-sm font-bold">Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required autoComplete="name" placeholder="Your full name" className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
+              <label className="text-sm font-bold">Phone number<input value={phone} onChange={(event) => setPhone(event.target.value)} required autoComplete="tel" placeholder="+234..." className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
             </div>
 
-            <label className="mt-4 block text-sm font-bold">Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" placeholder="you@example.com" className="mt-2 h-12 w-full border border-ink bg-white px-3 outline-none" /></label>
+            <label className="mt-4 block text-sm font-bold">Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" placeholder="you@example.com" className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
 
-            <label className="mt-6 block text-sm font-bold">Monthly contribution
-              <div className="mt-2 flex h-14 border border-ink bg-white"><span className="grid w-14 place-items-center border-r border-ink font-black">₦</span><input aria-label="Monthly contribution" type="number" min="1000" step="500" value={monthlyAmount} onChange={(event) => setMonthlyAmount(event.target.value)} className="min-w-0 flex-1 px-4 outline-none" /></div>
+            <label className="mt-5 block text-sm font-bold sm:mt-6">Monthly contribution
+              <div className="mt-2 flex h-14 border border-ink bg-white"><span className="grid w-14 place-items-center border-r border-ink font-black">₦</span><input aria-label="Monthly contribution" type="number" min="1000" step="500" value={monthlyAmount} onChange={(event) => setMonthlyAmount(event.target.value)} className="min-w-0 flex-1 px-4 text-base outline-none" /></div>
               <span className="mt-2 block text-xs font-normal text-muted">Minimum ₦1,000 per month · 12-month commitment</span>
             </label>
 
-            <fieldset className="mt-7">
+            <fieldset className="mt-6 sm:mt-7">
               <legend className="text-sm font-black">How should we deliver your comic?</legend>
               <div className="mt-3 grid gap-px border border-ink bg-ink md:grid-cols-2">
-                <label className={`cursor-pointer p-5 ${delivery === 'digital' ? 'bg-amber' : 'bg-white'}`}>
+                <label className={`cursor-pointer p-4 sm:p-5 ${delivery === 'digital' ? 'bg-amber' : 'bg-white'}`}>
                   <input type="radio" name="delivery" value="digital" checked={delivery === 'digital'} onChange={() => setDelivery('digital')} className="mr-2" />
                   <strong>Digital comic</strong><span className="mt-2 block text-sm text-muted">Delivered securely by email</span>
                 </label>
-                <label className={`cursor-pointer p-5 ${delivery === 'house' ? 'bg-amber' : 'bg-white'}`}>
+                <label className={`cursor-pointer p-4 sm:p-5 ${delivery === 'house' ? 'bg-amber' : 'bg-white'}`}>
                   <input type="radio" name="delivery" value="house" checked={delivery === 'house'} onChange={() => setDelivery('house')} className="mr-2" />
                   <strong>Comic at your house</strong><span className="mt-2 block text-sm text-muted">Delivered to your Nigerian address</span>
                 </label>
@@ -136,13 +136,13 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
             </fieldset>
 
             {delivery === 'house' ? (
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                <label className="text-sm font-bold md:col-span-2">House address<textarea value={houseAddress} onChange={(e) => setHouseAddress(e.target.value)} required rows={3} placeholder="Street, building, area" className="mt-2 w-full resize-none border border-ink bg-white p-3 outline-none" /></label>
-                <label className="text-sm font-bold">City<input value={city} onChange={(e) => setCity(e.target.value)} required placeholder="Lagos" className="mt-2 h-12 w-full border border-ink bg-white px-3 outline-none" /></label>
-                <label className="text-sm font-bold">State<select value={stateName} onChange={(e) => setStateName(e.target.value)} required className="mt-2 h-12 w-full border border-ink bg-white px-3"><option value="">Select state</option><option>Lagos</option><option>Abuja (FCT)</option><option>Oyo</option><option>Rivers</option><option>Enugu</option></select></label>
+              <div className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-2">
+                <label className="text-sm font-bold md:col-span-2">House address<textarea value={houseAddress} onChange={(e) => setHouseAddress(e.target.value)} required rows={3} placeholder="Street, building, area" className="mt-2 w-full resize-none border border-ink bg-white p-3 text-base outline-none sm:text-sm" /></label>
+                <label className="text-sm font-bold">City<input value={city} onChange={(e) => setCity(e.target.value)} required placeholder="Lagos" className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
+                <label className="text-sm font-bold">State<select value={stateName} onChange={(e) => setStateName(e.target.value)} required className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base sm:text-sm"><option value="">Select state</option><option>Lagos</option><option>Abuja (FCT)</option><option>Oyo</option><option>Rivers</option><option>Enugu</option></select></label>
               </div>
             ) : (
-              <label className="mt-6 block text-sm font-bold">Email for the digital comic<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="you@example.com" className="mt-2 h-12 w-full border border-ink bg-white px-3 outline-none" /></label>
+              <label className="mt-5 block text-sm font-bold sm:mt-6">Email for the digital comic<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="you@example.com" className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
             )}
 
             {error && <p className="mt-4 text-center text-sm text-red-600">{error}</p>}
