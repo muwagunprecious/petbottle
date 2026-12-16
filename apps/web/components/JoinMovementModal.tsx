@@ -27,6 +27,7 @@ function warmPaystackConnection() {
 
 export function JoinMovementModal({ label = 'Join the Guinness World Record', className = 'btn btn-primary' }: { label?: string; className?: string }) {
   const [open, setOpen] = useState(false);
+  const [step, setStep] = useState<'intro' | 'form'>('intro');
   const [delivery, setDelivery] = useState<'digital' | 'house'>('digital');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -41,6 +42,7 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
 
   function openModal() {
     warmPaystackConnection();
+    setStep('intro');
     setError('');
     setRedirecting(false);
     setOpen(true);
@@ -97,17 +99,70 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
     <>
       <button type="button" className={className} onClick={openModal} onMouseEnter={warmPaystackConnection}>{label}</button>
       {open && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="join-title" onMouseDown={(event) => { if (event.target === event.currentTarget && !submitting) setOpen(false); }}>
-          <form onSubmit={submitRegistration} className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto border-2 border-ink bg-canvas p-4 sm:p-6 md:p-9">
-            <div className="flex items-start justify-between gap-4 sm:gap-6">
-              <div>
-                <p className="eyebrow text-amber">Join the Guinness World Record</p>
-                <h2 id="join-title" className="display mt-2 text-2xl sm:mt-3 sm:text-4xl md:text-5xl">YOUR ₦1,000 CAN HELP BUILD A SCHOOL.</h2>
+        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/75 p-3 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-labelledby="join-title" onMouseDown={(event) => { if (event.target === event.currentTarget && !submitting) setOpen(false); }}>
+          {step === 'intro' ? (
+            <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto border-2 border-ink bg-canvas p-5 text-ink shadow-2xl sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="eyebrow text-amber">Join the Guinness World Record</p>
+                  <h2 id="join-title" className="display mt-2 text-2xl sm:text-4xl">
+                    BEFORE YOU CONTINUE
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  className="h-11 w-11 shrink-0 border border-ink text-xl font-black hover:bg-black/5"
+                  onClick={() => setOpen(false)}
+                >
+                  ×
+                </button>
               </div>
-              <button type="button" aria-label="Close" className="h-11 w-11 shrink-0 border border-ink text-xl font-black" onClick={() => setOpen(false)} disabled={submitting}>×</button>
-            </div>
 
-            <p className="mt-4 max-w-xl text-sm leading-6 text-muted sm:mt-5 sm:text-base sm:leading-7">Support the 12-month movement with a minimum monthly donation of <strong className="text-ink">₦1,000</strong>. No account required — pay, join the waitlist, and get your referral link immediately.</p>
+              <div className="mt-5 border-2 border-ink bg-white p-5 sm:p-6">
+                <p className="text-base font-semibold leading-7 text-ink sm:text-lg">
+                  Support the 12-month movement with a minimum monthly donation of{' '}
+                  <strong className="font-black text-amber">₦1,000</strong>. No account required — pay, join the
+                  waitlist, and get your referral link immediately to refer{' '}
+                  <strong className="font-black">3 people</strong> and get your access to the Guinness World Record,
+                  and you have to be an <strong className="font-black">active volunteer for 1 year</strong>.
+                </p>
+              </div>
+
+              <ul className="mt-4 grid gap-2.5 text-xs font-bold uppercase tracking-wider text-ink/80 sm:grid-cols-3">
+                <li className="border border-ink/20 bg-amber/20 px-3 py-2.5 text-center">Min. ₦1,000 / month</li>
+                <li className="border border-ink/20 bg-amber/20 px-3 py-2.5 text-center">Refer 3 People</li>
+                <li className="border border-ink/20 bg-amber/20 px-3 py-2.5 text-center">1-Year Active Volunteer</li>
+              </ul>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setStep('form')}
+                  className="btn btn-primary flex-1"
+                >
+                  I Understand · Continue to Join →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="btn bg-white sm:w-auto"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={submitRegistration} className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto border-2 border-ink bg-canvas p-4 sm:p-6 md:p-9">
+              <div className="flex items-start justify-between gap-4 sm:gap-6">
+                <div>
+                  <p className="eyebrow text-amber">Join the Guinness World Record</p>
+                  <h2 id="join-title" className="display mt-2 text-2xl sm:mt-3 sm:text-4xl md:text-5xl">YOUR ₦1,000 CAN HELP BUILD A SCHOOL.</h2>
+                </div>
+                <button type="button" aria-label="Close" className="h-11 w-11 shrink-0 border border-ink text-xl font-black" onClick={() => setOpen(false)} disabled={submitting}>×</button>
+              </div>
+
+              <p className="mt-4 max-w-xl text-sm leading-6 text-muted sm:mt-5 sm:text-base sm:leading-7">Support the 12-month movement with a minimum monthly donation of <strong className="text-ink">₦1,000</strong>. No account required — pay, join the waitlist, and get your referral link immediately.</p>
 
             <div className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-2">
               <label className="text-sm font-bold">Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required autoComplete="name" placeholder="Your full name" className="mt-2 h-12 w-full border border-ink bg-white px-3 text-base outline-none sm:text-sm" /></label>
@@ -151,8 +206,9 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
             <button type="submit" className="btn btn-dark mt-7 w-full" disabled={submitting || redirecting}>
               {redirecting ? 'Opening Paystack…' : submitting ? 'Starting checkout…' : 'Continue to secure checkout'}
             </button>
-            <p className="mt-3 text-center text-xs text-muted">No account needed · Refer 3 people to subscribe for 12 months after payment to unlock your Guinness World Record access email.</p>
-          </form>
+            <p className="mt-3 text-center text-xs text-muted">No account needed · Refer 3 people &amp; stay an active volunteer for 1 year to unlock your Guinness World Record access.</p>
+            </form>
+          )}
         </div>
       )}
     </>
