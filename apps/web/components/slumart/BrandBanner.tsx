@@ -10,39 +10,41 @@ type BirdSpec = {
   s: number;
   r: number;
   delay: string;
+  dur: string;
+  lane: 'a' | 'b';
   mobile?: boolean;
 };
 
 const BIRDS: BirdSpec[] = [
   // Upper-right soaring flock
-  { x: '48%', y: '10%', s: 0.95, r: -10, delay: '0s', mobile: true },
-  { x: '53%', y: '7%', s: 0.72, r: 8, delay: '0.4s' },
-  { x: '56%', y: '15%', s: 0.88, r: -6, delay: '0.8s', mobile: true },
-  { x: '61%', y: '11%', s: 0.8, r: 12, delay: '1.1s' },
-  { x: '64%', y: '19%', s: 1.08, r: 6, delay: '0.2s', mobile: true },
-  { x: '69%', y: '14%', s: 0.85, r: -8, delay: '1.5s' },
-  { x: '73%', y: '22%', s: 0.92, r: -12, delay: '0.7s', mobile: true },
-  { x: '77%', y: '16%', s: 0.78, r: 10, delay: '1.9s' },
-  { x: '81%', y: '24%', s: 0.96, r: -5, delay: '0.5s', mobile: true },
-  { x: '85%', y: '13%', s: 0.82, r: 14, delay: '1.3s' },
-  { x: '89%', y: '19%', s: 1.0, r: -8, delay: '0.9s', mobile: true },
-  { x: '93%', y: '11%', s: 0.76, r: 6, delay: '1.7s' },
+  { x: '42%', y: '13%', s: 0.95, r: -10, delay: '0s', dur: '11s', lane: 'a', mobile: true },
+  { x: '49%', y: '9%', s: 0.75, r: -6, delay: '-3.2s', dur: '13s', lane: 'b' },
+  { x: '54%', y: '18%', s: 0.88, r: -8, delay: '-1.5s', dur: '10.5s', lane: 'a', mobile: true },
+  { x: '60%', y: '12%', s: 0.82, r: 4, delay: '-5.4s', dur: '12s', lane: 'b' },
+  { x: '64%', y: '21%', s: 1.08, r: -4, delay: '-2.1s', dur: '9.8s', lane: 'a', mobile: true },
+  { x: '69%', y: '15%', s: 0.85, r: -9, delay: '-6.3s', dur: '11.5s', lane: 'b' },
+  { x: '73%', y: '24%', s: 0.92, r: -12, delay: '-4.0s', dur: '10.2s', lane: 'a', mobile: true },
+  { x: '78%', y: '17%', s: 0.78, r: 6, delay: '-7.1s', dur: '12.5s', lane: 'b' },
+  { x: '82%', y: '25%', s: 0.96, r: -5, delay: '-1.1s', dur: '9.5s', lane: 'a', mobile: true },
+  { x: '86%', y: '14%', s: 0.82, r: 10, delay: '-4.8s', dur: '11.8s', lane: 'b' },
+  { x: '90%', y: '20%', s: 1.0, r: -8, delay: '-2.7s', dur: '10.8s', lane: 'a', mobile: true },
+  { x: '16%', y: '26%', s: 0.76, r: -12, delay: '-5.5s', dur: '13.5s', lane: 'b' },
 
-  // Upper-left high birds
-  { x: '12%', y: '15%', s: 0.78, r: 14, delay: '0.6s', mobile: true },
-  { x: '19%', y: '12%', s: 0.9, r: -8, delay: '1.2s' },
-  { x: '26%', y: '18%', s: 0.72, r: 10, delay: '0.3s', mobile: true },
+  // Upper-left crossing birds
+  { x: '10%', y: '17%', s: 0.82, r: 8, delay: '-0.8s', dur: '12.2s', lane: 'a', mobile: true },
+  { x: '20%', y: '13%', s: 0.9, r: -8, delay: '-4.2s', dur: '10.6s', lane: 'b' },
+  { x: '28%', y: '20%', s: 0.74, r: 6, delay: '-2.9s', dur: '11.4s', lane: 'a', mobile: true },
 
-  // Lower-left to center rising flock
-  { x: '21%', y: '67%', s: 0.92, r: 10, delay: '0.5s' },
-  { x: '26%', y: '74%', s: 1.02, r: 14, delay: '1.0s', mobile: true },
-  { x: '31%', y: '63%', s: 0.85, r: -12, delay: '0.2s' },
-  { x: '36%', y: '69%', s: 0.95, r: 8, delay: '1.4s', mobile: true },
-  { x: '42%', y: '73%', s: 0.8, r: -6, delay: '0.8s' },
-  { x: '49%', y: '71%', s: 0.76, r: 5, delay: '1.6s' },
-  { x: '56%', y: '68%', s: 0.84, r: -10, delay: '0.4s', mobile: true },
-  { x: '62%', y: '74%', s: 0.9, r: 9, delay: '1.1s' },
-  { x: '69%', y: '66%', s: 0.78, r: -7, delay: '1.8s', mobile: true },
+  // Lower-left to center ascending flock
+  { x: '18%', y: '70%', s: 0.92, r: -10, delay: '-1.4s', dur: '10.4s', lane: 'a' },
+  { x: '24%', y: '76%', s: 1.02, r: -6, delay: '-3.6s', dur: '11.6s', lane: 'b', mobile: true },
+  { x: '31%', y: '66%', s: 0.85, r: -14, delay: '-0.3s', dur: '9.6s', lane: 'a' },
+  { x: '37%', y: '72%', s: 0.95, r: -8, delay: '-5.1s', dur: '12.0s', lane: 'b', mobile: true },
+  { x: '43%', y: '76%', s: 0.8, r: -6, delay: '-2.4s', dur: '10.8s', lane: 'a' },
+  { x: '50%', y: '74%', s: 0.76, r: -4, delay: '-6.0s', dur: '11.2s', lane: 'b' },
+  { x: '57%', y: '70%', s: 0.84, r: -11, delay: '-1.8s', dur: '10.0s', lane: 'a', mobile: true },
+  { x: '63%', y: '76%', s: 0.9, r: -5, delay: '-4.5s', dur: '11.8s', lane: 'b' },
+  { x: '70%', y: '68%', s: 0.78, r: -9, delay: '-3.1s', dur: '10.6s', lane: 'a', mobile: true },
 ];
 
 export function BrandBanner() {
@@ -55,18 +57,7 @@ export function BrandBanner() {
           'radial-gradient(circle at 20% 25%, rgba(245,158,11,0.09), transparent 45%), radial-gradient(circle at 80% 70%, rgba(234,88,12,0.07), transparent 45%)',
       }}
     >
-      <style jsx global>{`
-        @keyframes sa-bird-float {
-          0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
-          50% { transform: translateY(-6px) rotate(calc(var(--r, 0deg) + 4deg)); }
-        }
-        .sa-bird {
-          animation: sa-bird-float 5.2s ease-in-out infinite;
-          animation-delay: var(--d, 0s);
-        }
-      `}</style>
-
-      {/* Flying silhouette birds across the sky */}
+      {/* Moving silhouette birds soaring across the sky */}
       {BIRDS.map((b, i) => (
         <svg
           key={i}
@@ -81,9 +72,10 @@ export function BrandBanner() {
               top: b.y,
               '--r': `${b.r}deg`,
               '--d': b.delay,
+              '--dur': b.dur,
             } as React.CSSProperties
           }
-          className={`sa-bird pointer-events-none absolute opacity-85 ${
+          className={`${b.lane === 'a' ? 'sa-bird-a' : 'sa-bird-b'} pointer-events-none absolute ${
             b.mobile ? 'block' : 'hidden sm:block'
           }`}
         >
@@ -120,29 +112,17 @@ export function BrandBanner() {
         />
       </div>
 
-      {/* Central Slum Art emblem + Guinness World Record CTAs */}
+      {/* Central Slum Art emblem + Join the Guinness World Record CTA */}
       <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-6">
         <div className="scale-90 sm:scale-100">
           <SlumArtLogo dark={false} size="lg" />
         </div>
 
-        <div className="mt-8 flex w-full max-w-[330px] flex-col items-center justify-center gap-3 sm:mt-14 sm:max-w-none sm:flex-row sm:flex-wrap">
+        <div className="mt-8 flex w-full max-w-[320px] items-center justify-center sm:mt-14 sm:max-w-none">
           <JoinMovementModal
             label="Join the Guinness World Record"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-6 py-3 text-sm font-extrabold text-[#111216] shadow-[0_14px_34px_rgba(234,88,12,0.32)] transition-transform hover:scale-[1.02] sm:w-auto sm:px-7"
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-7 py-3 text-sm font-extrabold text-[#111216] shadow-[0_14px_34px_rgba(234,88,12,0.34)] transition-transform hover:scale-[1.02] sm:w-auto sm:px-9"
           />
-          <a
-            href="#guinness-record"
-            className="inline-flex min-h-[48px] w-full max-w-full items-center justify-center gap-2.5 rounded-full bg-[#11131A] py-2.5 pl-3 pr-3.5 text-xs font-semibold text-white shadow-[0_14px_34px_rgba(17,19,26,0.28)] transition-transform hover:scale-[1.02] sm:w-auto sm:text-sm"
-          >
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-[9px] font-black text-white ring-2 ring-white/25 sm:h-7 sm:w-7 sm:text-[10px]">
-              GWR
-            </span>
-            <span className="truncate">Be a Part of Guinness World Record</span>
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#F59E0B] sm:h-7 sm:w-7">
-              ↓
-            </span>
-          </a>
         </div>
       </div>
 
@@ -153,19 +133,16 @@ export function BrandBanner() {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-px left-0 z-20 h-20 w-full sm:h-28 md:h-32"
       >
-        {/* Back sea-spray translucent ocean swell */}
         <path
           d="M0,48 C180,96 340,10 540,46 C740,82 910,16 1120,52 C1280,78 1370,40 1440,34 L1440,130 L0,130 Z"
           fill="#1B2232"
           fillOpacity="0.28"
         />
-        {/* Mid-depth ocean wave crest */}
         <path
           d="M0,66 C200,24 390,106 620,66 C850,26 1040,102 1260,64 C1350,48 1405,54 1440,60 L1440,130 L0,130 Z"
           fill="#121621"
           fillOpacity="0.65"
         />
-        {/* Foreground deep navy crest merging seamlessly into ComicRecordSection (#0C0E14) */}
         <path
           d="M0,84 C160,118 320,52 500,82 C690,114 860,54 1060,86 C1220,112 1340,74 1440,82 L1440,130 L0,130 Z"
           fill="#0C0E14"

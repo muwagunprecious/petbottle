@@ -24,6 +24,11 @@ export function DonateClient({
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    const queryAmount = Number(new URLSearchParams(window.location.search).get('amount'));
+    if (Number.isFinite(queryAmount) && queryAmount >= 100) {
+      setAmount(String(Math.round(queryAmount)));
+    }
+
     // Warm up Paystack DNS/TLS immediately for instant checkout redirect.
     for (const rel of ['dns-prefetch', 'preconnect'] as const) {
       const link = document.createElement('link');

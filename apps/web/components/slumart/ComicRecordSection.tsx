@@ -3,39 +3,38 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { JoinMovementModal } from '@/components/JoinMovementModal';
 
-const TIERS = [
+const DONATION_TIERS = [
   {
     usd: '$1',
     naira: 1500,
-    title: 'Inscribed Patron',
-    desc: 'Name in Guinness history & digital monograph',
+    title: 'Donate $1',
+    desc: 'Donate toward Guinness history & classroom supplies',
   },
   {
     usd: '$5',
     naira: 7500,
-    title: 'Student Sponsor',
-    desc: 'Supplies 5 youth sketchbooks & pencils',
+    title: 'Donate $5',
+    desc: 'Donate 5 youth sketchbooks & drawing pencils',
   },
   {
     usd: '$10',
     naira: 15000,
-    title: 'Classroom Atelier',
-    desc: 'Archival paints, brushes & mentor sessions',
+    title: 'Donate $10',
+    desc: 'Donate archival paints, brushes & mentor sessions',
   },
   {
     usd: '$25',
     naira: 37500,
-    title: 'Collector Hardcover',
-    desc: 'Physical hardcover shipped worldwide',
+    title: 'Donate $25',
+    desc: 'Donate a full student kit & hardcover edition',
   },
 ] as const;
 
 export function ComicRecordSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const selected = TIERS[selectedIdx] ?? TIERS[0];
+  const selected = DONATION_TIERS[selectedIdx] ?? DONATION_TIERS[0];
 
   return (
     <section
@@ -74,15 +73,15 @@ export function ComicRecordSection() {
             This 28-page graphic novel celebrates Nigerian children&apos;s dreams and creativity. Every $1 contribution supports our mission to build 36 PET Bottle Schools, providing education, creative materials, and daily meals for underserved children.
           </p>
 
-          {/* Tier Card */}
+          {/* Donation Tier Card */}
           <div className="mt-7 rounded-2xl border border-white/10 bg-[#121520]/90 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
-              <span className="text-[#F59E0B]">CHOOSE YOUR INSCRIBED PATRON TIER</span>
-              <span className="text-emerald-400">100% Direct Non-Profit Allocation</span>
+              <span className="text-[#F59E0B]">CHOOSE YOUR DONATION TIER</span>
+              <span className="text-emerald-400">100% Direct Non-Profit Donation</span>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {TIERS.map((tier, idx) => {
+              {DONATION_TIERS.map((tier, idx) => {
                 const active = idx === selectedIdx;
                 return (
                   <button
@@ -104,23 +103,23 @@ export function ComicRecordSection() {
             </div>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <div className="flex-1">
-                <JoinMovementModal
-                  label={`Pledge ${selected.usd} & Inscribe Your Name`}
-                  className="flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-6 text-sm font-extrabold text-[#111216] shadow-[0_8px_28px_rgba(245,158,11,0.35)] transition-transform hover:scale-[1.01]"
-                />
-              </div>
+              <Link
+                href={`/donate?amount=${selected.naira}`}
+                className="flex h-12 flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-6 text-sm font-extrabold text-[#111216] shadow-[0_8px_28px_rgba(245,158,11,0.35)] transition-transform hover:scale-[1.01]"
+              >
+                Donate {selected.usd} Now (₦{selected.naira.toLocaleString('en-NG')})
+              </Link>
               <Link
                 href="/donate"
                 className="flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:bg-white/10"
               >
-                Volunteer With Us
+                Open Donation Page
               </Link>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-[11px] text-white/50">
               <span>Slum Art Foundation • RC: 139169</span>
-              <span>100% Direct Allocation to Pet Bottle Schools</span>
+              <span>100% Direct Donation to Pet Bottle Schools</span>
               <span>Secure Paystack Global Checkout</span>
             </div>
           </div>
