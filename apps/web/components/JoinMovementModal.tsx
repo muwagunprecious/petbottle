@@ -1,7 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+
+const DECK_PAGES = [1, 2, 3, 4, 5, 6, 7] as const;
 
 /** Remembers ?ref=CODE from an invite link so it survives navigation until the visitor pays. */
 function getStoredReferral(): string | undefined {
@@ -28,7 +30,10 @@ function warmPaystackConnection() {
 
 export function JoinMovementModal({ label = 'Join the Guinness World Record', className = 'btn btn-primary' }: { label?: string; className?: string }) {
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<'intro' | 'about' | 'form'>('intro');
+  const [step, setStep] = useState<'intro' | 'about' | 'document' | 'form'>('intro');
+  const [reachedDocEnd, setReachedDocEnd] = useState(false);
+  const docScrollRef = useRef<HTMLDivElement>(null);
+  const lastPageRef = useRef<HTMLDivElement>(null);
   const [delivery, setDelivery] = useState<'digital' | 'house'>('digital');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -44,10 +49,37 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
   function openModal() {
     warmPaystackConnection();
     setStep('intro');
+    setReachedDocEnd(false);
     setError('');
     setRedirecting(false);
     setOpen(true);
   }
+
+  function handleDocScroll() {
+    const el = docScrollRef.current;
+    if (!el || reachedDocEnd) return;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 48) {
+      setReachedDocEnd(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!open || step !== 'document') return;
+    const root = docScrollRef.current;
+    const target = lastPageRef.current;
+    if (!root || !target || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setReachedDocEnd(true);
+        }
+      },
+      { root, threshold: 0.35 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [open, step]);
 
   async function submitRegistration(event?: FormEvent) {
     event?.preventDefault();
@@ -213,10 +245,13 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => setStep('form')}
+                  onClick={() => {
+                    setReachedDocEnd(false);
+                    setStep('document');
+                  }}
                   className="btn btn-primary flex-1"
                 >
-                  I Understand · Continue to Join →
+                  Next →
                 </button>
                 <button
                   type="button"
@@ -225,6 +260,78 @@ export function JoinMovementModal({ label = 'Join the Guinness World Record', cl
                 >
                   ← Back
                 </button>
+              </div>
+            </div>
+          ) : step === 'document' ? (
+            <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden border-2 border-ink bg-canvas p-4 text-ink shadow-2xl sm:p-6">
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink/15 pb-3">
+                <div>
+                  <p className="eyebrow text-amber">Official Campaign Deck · Pages 1–7</p>
+                  <h2 id="join-title" className="display mt-1 text-xl sm:text-3xl">
+                    READ &amp; SCROLL TO THE LAST PAGE TO CONTINUE
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  className="h-11 w-11 shrink-0 border border-ink text-xl font-black hover:bg-black/5"
+                  onClick={() => setOpen(false)}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div
+                ref={docScrollRef}
+                onScroll={handleDocScroll}
+                className="mt-3 h-[52dvh] space-y-5 overflow-y-auto overscroll-contain border border-ink/20 bg-zinc-900 p-3 sm:mt-4 sm:h-[58dvh] sm:p-5"
+              >
+                {DECK_PAGES.map((pageNum) => (
+                  <figure
+                    key={pageNum}
+                    ref={pageNum === DECK_PAGES[DECK_PAGES.length - 1] ? lastPageRef : undefined}
+                    className="overflow-hidden rounded-lg border border-white/15 bg-white shadow-lg"
+                  >
+                    <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+                      <span>Largest Collaborative Comic Book</span>
+                      <span>Page {pageNum} of {DECK_PAGES.length}</span>
+                    </div>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/slumart-ui/deck/page-${pageNum}.jpg`}
+                      alt={`Guinness World Records Comic Book Campaign Deck Page ${pageNum}`}
+                      width={2048}
+                      height={1536}
+                      loading="eager"
+                      className="block h-auto w-full bg-white"
+                    />
+                  </figure>
+                ))}
+              </div>
+
+              <div className="mt-4 shrink-0">
+                <p className={`mb-2.5 text-center text-xs font-bold uppercase tracking-wider ${reachedDocEnd ? 'text-emerald-700' : 'text-amber'}`}>
+                  {reachedDocEnd
+                    ? '✓ Reached last page (Page 7 of 7) — you can continue below'
+                    : '↓ Scroll down to the last page (Page 7) to unlock I Understand'}
+                </p>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    disabled={!reachedDocEnd}
+                    onClick={() => setStep('form')}
+                    className={`btn flex-1 ${reachedDocEnd ? 'btn-primary' : 'cursor-not-allowed border-zinc-300 bg-zinc-200 text-zinc-500'}`}
+                  >
+                    {reachedDocEnd ? 'I Understand · Continue to Join →' : 'Scroll to Last Page to Continue'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep('about')}
+                    className="btn bg-white sm:w-auto"
+                  >
+                    ← Back
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
