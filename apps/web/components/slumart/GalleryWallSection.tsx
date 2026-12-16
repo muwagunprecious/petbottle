@@ -1,39 +1,54 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { GALLERY_ARTWORKS, type ArtworkItem } from './artworks';
 
-interface Artwork {
-  id: string;
-  title: string;
-  price: number;
-  image: string;
-  frame: 'wood' | 'black' | 'silver';
-}
-
-const INITIAL_ARTWORKS: Artwork[] = [
-  { id: 'art-1', title: 'Lagos Crown I', price: 25000, image: '/slumart-ui/gallery/art-1.jpg', frame: 'wood' },
-  { id: 'art-2', title: 'Azure Majesty', price: 30000, image: '/slumart-ui/gallery/art-2.jpg', frame: 'black' },
-  { id: 'art-3', title: 'Emerald Gaze', price: 35000, image: '/slumart-ui/gallery/art-3.jpg', frame: 'silver' },
-  { id: 'art-4', title: 'Ijora Muse', price: 40000, image: '/slumart-ui/gallery/art-4.jpg', frame: 'wood' },
-  { id: 'art-5', title: 'Golden Horizon', price: 50000, image: '/slumart-ui/gallery/art-5.jpg', frame: 'black' },
-  { id: 'art-6', title: 'Botanical Spirit', price: 65000, image: '/slumart-ui/gallery/art-6.jpg', frame: 'silver' },
-  { id: 'art-7', title: 'Amber Silhouette', price: 75000, image: '/slumart-ui/gallery/art-7.jpg', frame: 'black' },
-  { id: 'art-8', title: 'Lagoon Dreamer', price: 45000, image: '/slumart-ui/gallery/art-8.jpg', frame: 'wood' },
-  { id: 'art-9', title: 'Resilience Study', price: 55000, image: '/slumart-ui/gallery/art-9.jpg', frame: 'black' },
-  { id: 'art-10', title: 'Sunlit Paper', price: 60000, image: '/slumart-ui/gallery/art-10.jpg', frame: 'silver' },
-  { id: 'art-11', title: 'Youth Portrait', price: 40000, image: '/slumart-ui/gallery/art-11.jpg', frame: 'wood' },
-  { id: 'art-12', title: 'Onigbongbo Light', price: 70000, image: '/slumart-ui/gallery/art-12.jpg', frame: 'black' },
+const STATES = [
+  'Lagos', 'Abuja (FCT)', 'Ogun', 'Oyo', 'Rivers', 'Enugu', 'Anambra', 'Delta',
+  'Edo', 'Kaduna', 'Kano', 'Kwara', 'Ondo', 'Osun', 'Akwa Ibom', 'Cross River',
+  'Abia', 'Imo', 'Plateau', 'Benue', 'Other / International',
 ];
 
+let paystackWarmed = false;
+function warmPaystack() {
+  if (paystackWarmed || typeof document === 'undefined') return;
+  paystackWarmed = true;
+  for (const rel of ['dns-prefetch', 'preconnect'] as const) {
+    const link = document.createElement('link');
+    link.rel = rel;
+    link.href = 'https://checkout.paystack.com';
+    document.head.appendChild(link);
+  }
+}
+
 export function GalleryWallSection() {
-  const [items, setItems] = useState<Artwork[]>(INITIAL_ARTWORKS);
+  const [items, setItems] = useState<ArtworkItem[]>(GALLERY_ARTWORKS);
   const [activeIndex, setActiveIndex] = useState(3);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
 
+  // Selected portrait for the Buy Modal
+  const [selectedArt, setSelectedArt] = useState<ArtworkItem | null>(null);
+  const [buyerName, setBuyerName] = useState('');
+  const [buyerEmail, setBuyerEmail] = useState('');
+  const [buyerPhone, setBuyerPhone] = useState('');
+  const [houseAddress, setHouseAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [stateName, setStateName] = useState('Lagos');
+  const [submitting, setSubmitting] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
+  const [error, setError] = useState('');
+
   const prev = () => setActiveIndex((i) => (i - 1 + items.length) % items.length);
   const next = () => setActiveIndex((i) => (i + 1) % items.length);
+
+  function openBuyModal(art: ArtworkItem, idx: number) {
+    warmPaystack();
+    setActiveIndex(idx);
+    setSelectedArt(art);
+    setError('');
+    setRedirecting(false);
+  }
 
   function handleDrop(targetIdx: number) {
     if (dragIdx === null || dragIdx === targetIdx) return;
@@ -50,7 +65,44 @@ export function GalleryWallSection() {
     setDragIdx(null);
   }
 
-  // Show a 7-frame window centered around activeIndex so the spotlighted work is always center stage.
+  async function handleBuySubmit(event: FormEvent) {
+    event.preventDefault();
+    if (!selectedArt || submitting || redirecting) return;
+    setError('');
+
+    if (buyerName.trim().length < 2) return setError('Enter your full name.');
+    if (!buyerEmail.trim()) return setError('Enter your email address.');
+    if (buyerPhone.trim().length < 7) return setError('Enter a valid phone number.');
+    if (houseAddress.trim().length < 5) return setError('Enter your full house delivery address.');
+    if (city.trim().length < 2) return setError('Enter your city.');
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/artwork-orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          artworkId: selectedArt.id,
+          buyerName: buyerName.trim(),
+          buyerEmail: buyerEmail.trim(),
+          buyerPhone: buyerPhone.trim(),
+          houseAddress: houseAddress.trim(),
+          city: city.trim(),
+          state: stateName,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.authorizationUrl) {
+        throw new Error(data?.error || 'Could not start portrait checkout.');
+      }
+      setRedirecting(true);
+      window.location.assign(data.authorizationUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not start portrait checkout.');
+      setSubmitting(false);
+    }
+  }
+
   const windowOffsets = [-3, -2, -1, 0, 1, 2, 3];
 
   return (
@@ -60,7 +112,7 @@ export function GalleryWallSection() {
           A gallery wall you can rearrange, right on the page.
         </p>
         <p className="mt-1 text-xs text-zinc-500">
-          Drag any framed collage onto another to swap positions, or click a frame to spotlight and support.
+          Click any portrait to view details, enter your house delivery address, and buy with instant receipt — or drag frames to rearrange.
         </p>
       </div>
 
@@ -68,7 +120,6 @@ export function GalleryWallSection() {
       <div className="relative mt-10">
         <div className="h-[3px] w-full bg-gradient-to-b from-zinc-300 to-zinc-100 shadow-sm" />
 
-        {/* Left / Right arrows */}
         <button
           type="button"
           onClick={prev}
@@ -105,12 +156,11 @@ export function GalleryWallSection() {
                 onDragStart={() => setDragIdx(idx)}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => handleDrop(idx)}
-                onClick={() => setActiveIndex(idx)}
-                className={`relative flex shrink-0 cursor-grab flex-col items-center transition-all duration-300 active:cursor-grabbing ${
+                onClick={() => openBuyModal(art, idx)}
+                className={`relative flex shrink-0 cursor-pointer flex-col items-center transition-all duration-300 ${
                   Math.abs(offset) === 3 ? 'hidden xl:flex opacity-75' : Math.abs(offset) === 2 ? 'hidden md:flex opacity-90' : 'flex'
                 } ${isCenter ? 'z-20 scale-105' : 'z-10 scale-95 hover:scale-100'}`}
               >
-                {/* Warm spotlight behind the center frame */}
                 {isCenter && (
                   <div
                     aria-hidden="true"
@@ -134,27 +184,26 @@ export function GalleryWallSection() {
                   />
                 </div>
 
-                {/* Museum frame + matte border + artwork */}
+                {/* Museum frame + artwork */}
                 <div
-                  className={`relative bg-[#F5F3EE] p-3 shadow-[0_18px_36px_rgba(0,0,0,0.16)] ${frameBorder} ${
+                  className={`group relative bg-[#F5F3EE] p-3 shadow-[0_18px_36px_rgba(0,0,0,0.16)] ${frameBorder} ${
                     isCenter ? 'w-[205px] sm:w-[235px]' : 'w-[170px] sm:w-[190px]'
                   }`}
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-200">
-                    <Image
-                      src={art.image}
-                      alt={art.title}
-                      fill
-                      sizes="240px"
-                      className="object-cover"
-                    />
+                    <Image src={art.image} alt={art.title} fill sizes="240px" className="object-cover" />
+                    <div className="absolute inset-0 flex items-end justify-center bg-black/0 p-3 opacity-0 transition-all group-hover:bg-black/35 group-hover:opacity-100">
+                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#111216] shadow">
+                        View &amp; Buy
+                      </span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Price pill */}
-                <Link
-                  href="/donate"
-                  onClick={(e) => e.stopPropagation()}
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); openBuyModal(art, idx); }}
                   className={`mt-4 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold shadow-sm transition-colors ${
                     isCenter
                       ? 'border-zinc-200 bg-white text-zinc-900 hover:border-amber-500'
@@ -162,8 +211,8 @@ export function GalleryWallSection() {
                   }`}
                 >
                   {isCenter && <span className="h-2 w-2 rounded-full bg-teal-500" />}
-                  <span>₦{art.price.toLocaleString('en-NG')}</span>
-                </Link>
+                  <span>₦{art.priceNaira.toLocaleString('en-NG')}</span>
+                </button>
               </div>
             );
           })}
@@ -186,6 +235,167 @@ export function GalleryWallSection() {
           </div>
         </div>
       </div>
+
+      {/* View & Buy Portrait Modal with House Delivery Address */}
+      {selectedArt && (
+        <div
+          className="fixed inset-0 z-[100] grid place-items-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          onMouseDown={(e) => { if (e.target === e.currentTarget && !submitting) setSelectedArt(null); }}
+        >
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border-2 border-[#111216] bg-[#FAF9F6] text-[#111216] shadow-2xl">
+            <div className="grid md:grid-cols-[0.88fr_1.12fr]">
+              {/* Left: Portrait preview & price */}
+              <div className="flex flex-col justify-between bg-[#111216] p-6 text-white">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400">
+                    Original Slum Art Portrait
+                  </p>
+                  <div className="mt-4 overflow-hidden rounded-xl border-4 border-[#C69C6D] bg-[#F5F3EE] p-2">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden">
+                      <Image src={selectedArt.image} alt={selectedArt.title} fill className="object-cover" />
+                    </div>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-extrabold">{selectedArt.title}</h3>
+                  <p className="mt-1 text-xs text-white/65">{selectedArt.medium}</p>
+                  <p className="mt-0.5 text-xs text-white/55">{selectedArt.dimensions}</p>
+                </div>
+
+                <div className="mt-6 border-t border-white/15 pt-4">
+                  <p className="text-xs uppercase tracking-wider text-white/55">Portrait Price</p>
+                  <p className="mt-1 text-3xl font-black text-amber-400">
+                    ₦{selectedArt.priceNaira.toLocaleString('en-NG')}
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/60">
+                    Includes official receipt &amp; doorstep delivery to your house address.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Buyer & House Delivery Form */}
+              <form onSubmit={handleBuySubmit} className="p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h4 className="text-xl font-extrabold text-[#111216]">Buy This Portrait</h4>
+                    <p className="mt-1 text-xs text-zinc-500">
+                      Enter your contact &amp; house address for delivery. You&apos;ll get an official receipt immediately after payment.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Close"
+                    disabled={submitting}
+                    onClick={() => setSelectedArt(null)}
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-zinc-300 text-lg hover:bg-zinc-200"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="mt-5 space-y-3.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                    Full Name
+                    <input
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={buyerName}
+                      onChange={(e) => setBuyerName(e.target.value)}
+                      placeholder="Your full name"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                    />
+                  </label>
+
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                      Email (for receipt)
+                      <input
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={buyerEmail}
+                        onChange={(e) => setBuyerEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                      />
+                    </label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                      Phone Number
+                      <input
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        value={buyerPhone}
+                        onChange={(e) => setBuyerPhone(e.target.value)}
+                        placeholder="+234..."
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                      />
+                    </label>
+                  </div>
+
+                  <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                    House Delivery Address
+                    <textarea
+                      required
+                      rows={2}
+                      value={houseAddress}
+                      onChange={(e) => setHouseAddress(e.target.value)}
+                      placeholder="House number, street name, estate / area"
+                      className="mt-1.5 w-full resize-none rounded-lg border border-zinc-300 bg-white p-3 text-sm font-normal outline-none focus:border-[#111216]"
+                    />
+                  </label>
+
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                      City
+                      <input
+                        type="text"
+                        required
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        placeholder="e.g. Lekki / Ikeja"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-normal outline-none focus:border-[#111216]"
+                      />
+                    </label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+                      State
+                      <select
+                        required
+                        value={stateName}
+                        onChange={(e) => setStateName(e.target.value)}
+                        className="mt-1.5 h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm font-normal outline-none focus:border-[#111216]"
+                      >
+                        {STATES.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                {error && <p className="mt-3 text-xs font-semibold text-red-600">{error}</p>}
+                {redirecting && <p className="mt-3 text-xs font-bold text-[#111216]">Opening Paystack checkout…</p>}
+
+                <button
+                  type="submit"
+                  disabled={submitting || redirecting}
+                  className="mt-5 flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-6 text-sm font-extrabold text-[#111216] shadow-md transition-transform hover:scale-[1.01] disabled:opacity-60"
+                >
+                  {redirecting
+                    ? 'Opening Paystack…'
+                    : submitting
+                      ? 'Preparing checkout…'
+                      : `Buy Portrait — ₦${selectedArt.priceNaira.toLocaleString('en-NG')}`}
+                </button>
+                <p className="mt-2.5 text-center text-[11px] text-zinc-500">
+                  Secured by Paystack · Order &amp; delivery address saved in Supabase.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

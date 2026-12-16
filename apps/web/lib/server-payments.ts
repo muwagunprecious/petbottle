@@ -107,8 +107,41 @@ export async function initializeDonationCheckout(params: {
   return { authorizationUrl: json.data.authorization_url as string, reference };
 }
 
+export async function initializeArtworkCheckout(params: {
+  orderId: string;
+  email: string;
+  fullName: string;
+  artworkTitle: string;
+  amountKobo: number;
+  appUrl: string;
+}) {
+  const reference = `BBA-${params.orderId.replace(/-/g, '')}-${Date.now().toString(36)}`;
+  const res = await fetch('https://api.paystack.co/transaction/initialize', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${paystackSecret()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: params.email,
+      amount: params.amountKobo,
+      currency: 'NGN',
+      reference,
+      callback_url: `${params.appUrl}/artwork/receipt?order=${params.orderId}`,
+      metadata: {
+        type: 'artwork',
+        order_id: params.orderId,
+        artwork_title: params.artworkTitle,
+        full_name: params.fullName,
+      },
+    }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.status || !json?.data?.authorization_url) {
+    throw new Error(json?.message || 'Could not start portrait payment.');
+  }
+  return { authorizationUrl: json.data.authorization_url as string, reference };
+}
+
 export type ConfirmResult =
-  | { ok: true; kind: 'registration' | 'donation'; referralCode: string | null; alreadyConfirmed: boolean }
+  | { ok: true; kind: 'registration' | 'donation' | 'artwork'; referralCode: string | null; alreadyConfirmed: boolean }
   | { ok: false; reason: string };
 
 /**
@@ -126,6 +159,16 @@ export async function verifyAndConfirm(reference: string): Promise<ConfirmResult
   if (!res.ok || !json?.status || !tx) return { ok: false, reason: 'Transaction not found at Paystack.' };
   if (tx.status !== 'success') return { ok: false, reason: `Payment is ${tx.status}.` };
   if (tx.currency !== 'NGN') return { ok: false, reason: 'Unexpected currency.' };
+
+  if (tx.metadata?.type === 'artwork' && typeof tx.metadata?.order_id === 'string') {
+    const { data, error } = await serviceClient().rpc('confirm_artwork_order', {
+      p_order_id: tx.metadata.order_id,
+      p_reference: reference,
+      p_amount_kobo: Number(tx.amount),
+    });
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, kind: 'artwork', referralCode: null, alreadyConfirmed: !!data?.already_confirmed };
+  }
 
   if (tx.metadata?.type === 'donation' && typeof tx.metadata?.donation_id === 'string') {
     const { data, error } = await serviceClient().rpc('confirm_donation_payment', {
