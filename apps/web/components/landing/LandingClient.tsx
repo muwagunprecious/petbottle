@@ -290,68 +290,44 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 7: SLUM ART FOUNDATION MISSION & PROGRAMS */}
+      {/* SECTION 7: SLUM ART FOUNDATION MISSION */}
       <section className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
               <img
                 src="/slumart-ui/foundation/pet-bottle-wall-team.jpg"
                 alt="Slum Art Foundation team at the PET-bottle school in Lagos"
-                className="aspect-[16/10] w-full object-cover object-top"
+                className="aspect-[4/3] w-full object-cover object-top"
               />
             </div>
-            <h2 className="pt-2 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+          </div>
+
+          <div className="lg:col-span-6">
+            <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+              Adetunwase Adenle · Founder
+            </span>
+            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               Slum Art turns neglected streets into places of pride.
             </h2>
-            <p className="text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
+            <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
               Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
               technology, mentorship, and warm community support.
             </p>
-          </div>
-
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
-              <span className="text-sm font-semibold text-[#111111]">How Slum Art Works On The Ground</span>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/join-movement"
+                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+              >
+                Donate to Join
+              </Link>
               <Link
                 href="/about"
-                className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-[#CBD5E1] px-4 text-xs font-semibold text-[#111111] transition hover:border-[#111111]"
+                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
               >
-                Read more →
+                Our Story →
               </Link>
-            </div>
-
-            <div className="mt-4 space-y-3">
-              {[
-                {
-                  num: '01',
-                  title: '13 Creative & Tech Programs',
-                  detail: 'Slum Art, Music, Film, Dance, Animation, Fashion, Design & Slum Tech.',
-                },
-                {
-                  num: '02',
-                  title: '6 Community Care Initiatives',
-                  detail: 'Food Clinic meals, Hair-Port, Jollof Rice Party, Garri Fiesta & Mentorship.',
-                },
-                {
-                  num: '03',
-                  title: 'PET-Bottle Classrooms & Community',
-                  detail: 'Donate ₦1,000 and invite 3 caring friends to help build 36 schools across Nigeria.',
-                },
-              ].map((pillar) => (
-                <div
-                  key={pillar.num}
-                  className="flex items-start gap-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
-                >
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
-                    {pillar.num}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#111111]">{pillar.title}</p>
-                    <p className="mt-1 text-sm leading-[1.5] text-[#475569]">{pillar.detail}</p>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
