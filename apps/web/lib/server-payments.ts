@@ -168,7 +168,7 @@ export async function initializeMembershipCheckout(params: {
       amount: params.amountKobo,
       currency: 'NGN',
       reference,
-      callback_url: `${params.appUrl}/referral?verify=1&reference=${encodeURIComponent(reference)}`,
+      callback_url: `${params.appUrl}/referral?verify=1`,
       metadata: {
         type: 'membership',
         user_id: params.profileId,

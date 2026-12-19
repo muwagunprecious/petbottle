@@ -7,14 +7,24 @@ import { ReferralClient, type ReferralStatus } from './ReferralClient';
 
 export const dynamic = 'force-dynamic';
 
+function pickParam(val: string | string[] | undefined): string {
+  const raw = Array.isArray(val) ? val[0] : val;
+  return typeof raw === 'string' ? raw.trim() : '';
+}
+
 export default async function ReferralPage({
   searchParams,
 }: {
-  searchParams: Promise<{ registration?: string; reference?: string; trxref?: string; verify?: string }>;
+  searchParams: Promise<{
+    registration?: string | string[];
+    reference?: string | string[];
+    trxref?: string | string[];
+    verify?: string | string[];
+  }>;
 }) {
   const params = await searchParams;
-  const registrationId = typeof params.registration === 'string' ? params.registration.trim() : '';
-  const reference = (params.reference || params.trxref || '').trim();
+  const registrationId = pickParam(params.registration);
+  const reference = pickParam(params.reference) || pickParam(params.trxref);
 
   // Preserve waitlist compatibility when ?registration=UUID is explicitly present.
   if (registrationId) {
