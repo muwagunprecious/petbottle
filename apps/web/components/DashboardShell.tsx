@@ -94,34 +94,30 @@ export function DashboardShell({
     { href: '/dashboard?type=movie', label: 'Movies' },
     { href: '/dashboard?type=series', label: 'Series' },
     { href: '/dashboard?type=documentary', label: 'Documentaries' },
-    { href: '/dashboard?type=exclusive', label: 'Exclusive Content' },
+    { href: '/dashboard?type=exclusive', label: 'Exclusive' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#092C2F] text-white">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#103F42]/95 backdrop-blur-md">
+    <div className="min-h-screen bg-[#111111] text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111111]">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-7">
             <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#09C9AC] font-display text-base font-bold text-[#092C2F]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] text-sm font-bold text-[#111111]">
                 SA
               </div>
               <div className="hidden sm:block leading-tight">
-                <span className="block font-display text-sm font-bold text-white">
-                  Slum Art+
-                </span>
-                <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#39E3C5]">
-                  Member Cinema
-                </span>
+                <span className="block text-sm font-bold text-white">Slum Art+</span>
+                <span className="block text-[11px] text-white/60">Member Cinema</span>
               </div>
             </Link>
 
-            <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-white/80">
+            <nav className="hidden xl:flex items-center gap-6 text-sm text-white/80">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="transition-colors hover:text-[#39E3C5]"
+                  className="transition-colors hover:text-[#F5A000]"
                 >
                   {item.label}
                 </Link>
@@ -140,7 +136,7 @@ export function DashboardShell({
                 }}
                 placeholder="Search films, docs, topics..."
                 aria-label="Search streaming content"
-                className="w-48 lg:w-64 rounded-full border border-white/15 bg-[#092C2F] px-4 py-1.5 text-xs text-white placeholder:text-white/45 outline-none focus:border-[#09C9AC]"
+                className="w-48 lg:w-64 rounded-[6px] border border-white/20 bg-[#171717] px-3.5 py-2 text-xs text-white placeholder:text-white/45 outline-none focus:border-[#F5A000]"
               />
             </form>
 
@@ -153,7 +149,7 @@ export function DashboardShell({
                   setMenuOpen(false);
                 }}
                 aria-label="Notifications"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#092C2F] text-white/85 transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                className="relative flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/20 bg-[#171717] text-white/85 transition hover:border-[#F5A000] hover:text-[#F5A000]"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path
@@ -163,21 +159,21 @@ export function DashboardShell({
                   />
                 </svg>
                 {unreadNotifs > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#09C9AC] px-1 text-[10px] font-bold text-[#092C2F]">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F5A000] px-1 text-[10px] font-bold text-[#111111]">
                     {unreadNotifs}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-white/15 bg-[#103F42] p-4 shadow-2xl">
+                <div className="absolute right-0 mt-2 w-80 rounded-[8px] border border-white/15 bg-[#171717] p-4">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="font-mono text-xs uppercase text-[#39E3C5]">Notifications</span>
+                    <span className="text-xs font-medium text-[#F5A000]">Notifications</span>
                     {unreadNotifs > 0 && (
                       <button
                         type="button"
                         onClick={markAllRead}
-                        className="text-[11px] font-semibold text-white/75 hover:text-[#39E3C5]"
+                        className="text-xs text-white/75 hover:text-[#F5A000]"
                       >
                         Mark all read
                       </button>
@@ -190,11 +186,11 @@ export function DashboardShell({
                       notifications.map((n) => (
                         <div
                           key={n.id}
-                          className={`rounded-xl p-2.5 text-xs ${
-                            n.is_read ? 'bg-[#092C2F]/50 text-white/70' : 'bg-[#09C9AC]/15 text-white'
+                          className={`rounded-[6px] p-2.5 text-xs ${
+                            n.is_read ? 'bg-[#111111] text-white/70' : 'border border-[#F5A000]/40 bg-[#111111] text-white'
                           }`}
                         >
-                          <p className="font-semibold">{n.title}</p>
+                          <p className="font-medium">{n.title}</p>
                           {n.message && <p className="mt-0.5 text-[11px] opacity-80">{n.message}</p>}
                         </div>
                       ))
@@ -209,10 +205,10 @@ export function DashboardShell({
               href="/dashboard/tasks"
               aria-label="Open Task Centre"
               title="Task Centre"
-              className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition ${
+              className={`relative flex h-9 w-9 items-center justify-center rounded-[6px] border transition ${
                 pathname.startsWith('/dashboard/tasks')
-                  ? 'border-[#09C9AC] bg-[#09C9AC] text-[#092C2F]'
-                  : 'border-white/15 bg-[#092C2F] text-white/85 hover:border-[#09C9AC] hover:text-[#39E3C5]'
+                  ? 'border-[#F5A000] bg-[#F5A000] text-[#111111]'
+                  : 'border-white/20 bg-[#171717] text-white/85 hover:border-[#F5A000] hover:text-[#F5A000]'
               }`}
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -223,7 +219,7 @@ export function DashboardShell({
                 />
               </svg>
               {taskBadgeCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#39E3C5] px-1 text-[10px] font-bold text-[#092C2F]">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F5A000] px-1 text-[10px] font-bold text-[#111111]">
                   {taskBadgeCount}
                 </span>
               )}
@@ -237,25 +233,25 @@ export function DashboardShell({
                   setMenuOpen((v) => !v);
                   setNotifOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#092C2F] py-1 pl-1.5 pr-3 text-xs font-semibold text-white transition hover:border-[#09C9AC]"
+                className="flex items-center gap-2 rounded-[6px] border border-white/20 bg-[#171717] py-1 pl-1.5 pr-3 text-xs text-white transition hover:border-[#F5A000]"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#09C9AC] font-bold text-[#092C2F]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#F5A000] font-bold text-[#111111]">
                   {profile.fullName.slice(0, 1).toUpperCase()}
                 </span>
                 <span className="hidden sm:inline max-w-[120px] truncate">{profile.fullName}</span>
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/15 bg-[#103F42] p-3 shadow-2xl text-xs">
+                <div className="absolute right-0 mt-2 w-56 rounded-[8px] border border-white/15 bg-[#171717] p-3 text-xs">
                   <div className="border-b border-white/10 pb-2.5">
-                    <p className="font-bold text-white truncate">{profile.fullName}</p>
+                    <p className="font-medium text-white truncate">{profile.fullName}</p>
                     <p className="text-white/60 truncate">{profile.email}</p>
                   </div>
                   <div className="mt-2 flex flex-col gap-1">
                     <Link
                       href="/referral"
                       onClick={() => setMenuOpen(false)}
-                      className="rounded-lg px-3 py-2 hover:bg-[#092C2F]"
+                      className="rounded-[4px] px-3 py-2 hover:bg-[#111111]"
                     >
                       Referral Status
                     </Link>
@@ -263,7 +259,7 @@ export function DashboardShell({
                       <Link
                         href="/admin"
                         onClick={() => setMenuOpen(false)}
-                        className="rounded-lg px-3 py-2 font-semibold text-[#39E3C5] hover:bg-[#092C2F]"
+                        className="rounded-[4px] px-3 py-2 font-medium text-[#F5A000] hover:bg-[#111111]"
                       >
                         Administrator Console
                       </Link>
@@ -271,7 +267,7 @@ export function DashboardShell({
                     <button
                       type="button"
                       onClick={signOut}
-                      className="rounded-lg px-3 py-2 text-left text-red-300 hover:bg-[#092C2F]"
+                      className="rounded-[4px] px-3 py-2 text-left text-red-400 hover:bg-[#111111]"
                     >
                       Sign Out
                     </button>

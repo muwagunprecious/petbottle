@@ -130,7 +130,7 @@ export function AdminClient({
   const [reviewFeedbackMap, setReviewFeedbackMap] = useState<Record<string, string>>({});
 
   // Campaign CMS state
-  const [heroHeadline, setHeroHeadline] = useState('MORE THAN CONTENT.\nA MOVEMENT YOU CAN BE PART OF.');
+  const [heroHeadline, setHeroHeadline] = useState('More than content.\nA movement you can be part of.');
   const [heroSubtext, setHeroSubtext] = useState(
     'Join a creative movement built around stories, culture, sustainable education, and a community of people making a difference.'
   );
@@ -386,34 +386,32 @@ export function AdminClient({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#171B1B]">
-      {/* Dark Teal Admin Header */}
-      <header className="border-b border-white/10 bg-[#103F42] text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111]">
+      {/* Black + Yellow Admin Header */}
+      <header className="border-b border-white/10 bg-[#111111] text-white">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#09C9AC] font-display font-bold text-[#092C2F]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] font-bold text-[#111111]">
               SA
             </div>
             <div>
-              <p className="font-display text-base font-bold leading-tight">
-                Slum Art Administrator Console
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[#39E3C5]">
+              <p className="text-base font-bold leading-tight">Slum Art Administrator Console</p>
+              <p className="text-xs text-[#F5A000]">
                 Signed in as {adminName} ({adminEmail})
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-semibold">
+          <div className="flex items-center gap-3 text-xs font-medium">
             <Link
               href="/dashboard"
-              className="rounded-lg border border-white/20 px-3.5 py-2 hover:border-[#09C9AC] hover:text-[#39E3C5]"
+              className="rounded-[4px] border border-white/25 px-3.5 py-2 hover:border-[#F5A000] hover:text-[#F5A000]"
             >
               Preview Streaming Dashboard
             </Link>
             <Link
               href="/"
-              className="rounded-lg bg-[#09C9AC] px-3.5 py-2 text-[#092C2F] hover:bg-[#39E3C5]"
+              className="rounded-[6px] bg-[#F5A000] px-3.5 py-2 text-[#111111] hover:bg-[#E09200]"
             >
               View Public Site
             </Link>
@@ -436,9 +434,9 @@ export function AdminClient({
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`border-b-2 px-4 py-3 text-xs font-bold uppercase tracking-wider transition whitespace-nowrap ${
+              className={`border-b-2 px-4 py-3 text-xs font-medium transition whitespace-nowrap ${
                 tab === id
-                  ? 'border-[#09C9AC] text-[#39E3C5]'
+                  ? 'border-[#F5A000] text-[#F5A000]'
                   : 'border-transparent text-white/70 hover:text-white'
               }`}
             >
@@ -450,9 +448,9 @@ export function AdminClient({
 
       <main className="mx-auto max-w-[1400px] px-5 py-8">
         {banner && (
-          <div className="mb-6 flex items-center justify-between rounded-xl border border-[#09C9AC] bg-[#09C9AC]/15 px-4 py-3 text-sm font-medium text-[#092C2F]">
+          <div className="mb-6 flex items-center justify-between rounded-[8px] border border-[#F5A000] bg-white px-4 py-3 text-sm font-medium text-[#111111]">
             <span>{banner}</span>
-            <button type="button" onClick={() => setBanner(null)} className="text-xs font-bold underline">
+            <button type="button" onClick={() => setBanner(null)} className="text-xs underline">
               Dismiss
             </button>
           </div>
@@ -474,35 +472,30 @@ export function AdminClient({
                 ['Active Tasks', stats?.activeTasks ?? '—'],
                 ['Pending Reviews', stats?.pendingSubmissions ?? '—'],
               ].map(([label, val]) => (
-                <div
-                  key={label}
-                  className="rounded-2xl border border-[#103F42]/10 bg-white p-5 shadow-sm"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#5D6B6C]">
-                    {label}
-                  </p>
-                  <p className="mt-2 font-display text-3xl font-bold text-[#103F42]">{val}</p>
+                <div key={label} className="rounded-[8px] border border-[#e5e7eb] bg-white p-5">
+                  <p className="text-xs text-[#525252]">{label}</p>
+                  <p className="mt-2 text-3xl font-bold text-[#111111]">{val}</p>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-2xl border border-[#103F42]/10 bg-white p-6">
-              <h2 className="font-display text-lg font-bold text-[#092C2F]">Recent Audit Trail</h2>
+            <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-6">
+              <h2 className="text-lg font-medium text-[#111111]">Recent Audit Trail</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#103F42]/10 font-mono uppercase text-[#5D6B6C]">
-                      <th className="py-2 pr-4">Action</th>
-                      <th className="py-2 pr-4">Entity</th>
-                      <th className="py-2">Timestamp</th>
+                    <tr className="border-b border-[#e5e7eb] text-[#525252]">
+                      <th className="py-2 pr-4 font-medium">Action</th>
+                      <th className="py-2 pr-4 font-medium">Entity</th>
+                      <th className="py-2 font-medium">Timestamp</th>
                     </tr>
                   </thead>
                   <tbody>
                     {audits.map((a) => (
-                      <tr key={a.id} className="border-b border-[#103F42]/5">
-                        <td className="py-2.5 pr-4 font-mono font-semibold text-[#103F42]">{a.action}</td>
+                      <tr key={a.id} className="border-b border-[#e5e7eb]/60">
+                        <td className="py-2.5 pr-4 font-mono font-medium text-[#111111]">{a.action}</td>
                         <td className="py-2.5 pr-4">{a.entity_type}</td>
-                        <td className="py-2.5 text-[#5D6B6C]">{new Date(a.created_at).toLocaleString()}</td>
+                        <td className="py-2.5 text-[#525252]">{new Date(a.created_at).toLocaleString()}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -522,12 +515,12 @@ export function AdminClient({
                   value={memberSearch}
                   onChange={(e) => setMemberSearch(e.target.value)}
                   placeholder="Search name, email, ref code..."
-                  className="w-64 rounded-xl border border-[#103F42]/20 bg-white px-4 py-2 text-sm outline-none focus:border-[#09C9AC]"
+                  className="w-64 rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2 text-sm outline-none focus:border-[#111111]"
                 />
                 <select
                   value={memberStatusFilter}
                   onChange={(e) => setMemberStatusFilter(e.target.value)}
-                  className="rounded-xl border border-[#103F42]/20 bg-white px-3 py-2 text-sm"
+                  className="rounded-[6px] border border-[#e5e7eb] bg-white px-3 py-2 text-sm"
                 >
                   <option value="">All Statuses</option>
                   <option value="REGISTERED">REGISTERED</option>
@@ -540,43 +533,43 @@ export function AdminClient({
               </div>
               <a
                 href="/api/admin/members?format=csv"
-                className="rounded-xl bg-[#103F42] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#09C9AC] hover:text-[#092C2F]"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#111111] px-4 text-xs font-medium text-white hover:bg-[#F5A000] hover:text-[#111111]"
               >
                 Export CSV Report ↓
               </a>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-[#103F42]/10 bg-white">
+            <div className="overflow-x-auto rounded-[8px] border border-[#e5e7eb] bg-white">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#103F42]/10 bg-[#F7F7F2] font-mono uppercase text-[#5D6B6C]">
-                    <th className="p-3.5">Member</th>
-                    <th className="p-3.5">Status</th>
-                    <th className="p-3.5">Initial Pay</th>
-                    <th className="p-3.5">Referrals</th>
-                    <th className="p-3.5">Code</th>
-                    <th className="p-3.5">Actions</th>
+                  <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
+                    <th className="p-3.5 font-medium">Member</th>
+                    <th className="p-3.5 font-medium">Status</th>
+                    <th className="p-3.5 font-medium">Initial Pay</th>
+                    <th className="p-3.5 font-medium">Referrals</th>
+                    <th className="p-3.5 font-medium">Code</th>
+                    <th className="p-3.5 font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {members.map((m) => (
-                    <tr key={m.id} className="border-b border-[#103F42]/10">
+                    <tr key={m.id} className="border-b border-[#e5e7eb]">
                       <td className="p-3.5">
-                        <p className="font-bold text-[#092C2F]">{m.full_name}</p>
-                        <p className="text-[#5D6B6C]">{m.email}</p>
+                        <p className="font-medium text-[#111111]">{m.full_name}</p>
+                        <p className="text-[#525252]">{m.email}</p>
                       </td>
-                      <td className="p-3.5 font-mono font-semibold">{m.membership_status}</td>
+                      <td className="p-3.5 font-mono">{m.membership_status}</td>
                       <td className="p-3.5">
                         {m.verifiedInitialPayment ? `Paid (₦${m.totalPaidNgn.toLocaleString()})` : 'Unpaid'}
                       </td>
-                      <td className="p-3.5 font-mono">{m.verifiedReferralCount} / 3</td>
-                      <td className="p-3.5 font-mono text-[#103F42]">{m.referralCode || '—'}</td>
+                      <td className="p-3.5">{m.verifiedReferralCount} / 3</td>
+                      <td className="p-3.5 font-mono">{m.referralCode || '—'}</td>
                       <td className="p-3.5">
                         {m.membership_status === 'SUSPENDED' ? (
                           <button
                             type="button"
                             onClick={() => moderateMember(m.id, 'reinstate')}
-                            className="rounded-lg bg-[#09C9AC] px-3 py-1 font-bold text-[#092C2F]"
+                            className="rounded-[4px] bg-[#F5A000] px-3 py-1 font-medium text-[#111111]"
                           >
                             Reinstate
                           </button>
@@ -585,7 +578,7 @@ export function AdminClient({
                             <button
                               type="button"
                               onClick={() => moderateMember(m.id, 'suspend')}
-                              className="rounded-lg border border-red-300 px-3 py-1 font-semibold text-red-700 hover:bg-red-50"
+                              className="rounded-[4px] border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"
                             >
                               Suspend
                             </button>
@@ -602,38 +595,38 @@ export function AdminClient({
 
         {/* REFERRALS */}
         {tab === 'referrals' && (
-          <div className="overflow-x-auto rounded-2xl border border-[#103F42]/10 bg-white">
+          <div className="overflow-x-auto rounded-[8px] border border-[#e5e7eb] bg-white">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#103F42]/10 bg-[#F7F7F2] font-mono uppercase text-[#5D6B6C]">
-                  <th className="p-3.5">Referrer</th>
-                  <th className="p-3.5">Referred Account</th>
-                  <th className="p-3.5">Code</th>
-                  <th className="p-3.5">Status</th>
-                  <th className="p-3.5">Fraud Check</th>
-                  <th className="p-3.5">Audit Actions</th>
+                <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
+                  <th className="p-3.5 font-medium">Referrer</th>
+                  <th className="p-3.5 font-medium">Referred Account</th>
+                  <th className="p-3.5 font-medium">Code</th>
+                  <th className="p-3.5 font-medium">Status</th>
+                  <th className="p-3.5 font-medium">Fraud Check</th>
+                  <th className="p-3.5 font-medium">Audit Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {referrals.map((r) => (
-                  <tr key={r.id} className="border-b border-[#103F42]/10">
+                  <tr key={r.id} className="border-b border-[#e5e7eb]">
                     <td className="p-3.5">
-                      <p className="font-bold">{r.referrer?.full_name || '—'}</p>
-                      <p className="text-[#5D6B6C]">{r.referrer?.email}</p>
+                      <p className="font-medium">{r.referrer?.full_name || '—'}</p>
+                      <p className="text-[#525252]">{r.referrer?.email}</p>
                     </td>
                     <td className="p-3.5">
-                      <p className="font-bold">{r.referred?.full_name || '—'}</p>
-                      <p className="text-[#5D6B6C]">{r.referred?.email}</p>
+                      <p className="font-medium">{r.referred?.full_name || '—'}</p>
+                      <p className="text-[#525252]">{r.referred?.email}</p>
                     </td>
                     <td className="p-3.5 font-mono">{r.code}</td>
-                    <td className="p-3.5 font-mono font-bold">{r.referral_status}</td>
+                    <td className="p-3.5 font-mono font-medium">{r.referral_status}</td>
                     <td className="p-3.5">
                       {r.fraud_flag ? (
-                        <span className="rounded bg-red-100 px-2 py-0.5 font-semibold text-red-800">
+                        <span className="rounded-[4px] bg-red-100 px-2 py-0.5 text-red-800">
                           FLAGGED: {r.fraud_reason || 'Suspicious'}
                         </span>
                       ) : (
-                        <span className="text-emerald-700 font-semibold">Clean</span>
+                        <span className="text-emerald-700 font-medium">Clean</span>
                       )}
                     </td>
                     <td className="p-3.5 space-x-2">
@@ -641,7 +634,7 @@ export function AdminClient({
                         <button
                           type="button"
                           onClick={() => moderateReferral(r.id, 'reject')}
-                          className="rounded border border-red-300 px-2.5 py-1 text-red-700"
+                          className="rounded-[4px] border border-red-300 px-2.5 py-1 text-red-700"
                         >
                           Reject
                         </button>
@@ -649,7 +642,7 @@ export function AdminClient({
                         <button
                           type="button"
                           onClick={() => moderateReferral(r.id, 'restore')}
-                          className="rounded bg-[#09C9AC] px-2.5 py-1 font-bold text-[#092C2F]"
+                          className="rounded-[4px] bg-[#F5A000] px-2.5 py-1 font-medium text-[#111111]"
                         >
                           Restore
                         </button>
@@ -662,47 +655,45 @@ export function AdminClient({
           </div>
         )}
 
-        {/* CONTENT UPLOAD & PUBLISHING */}
+        {/* CONTENT */}
         {tab === 'content' && (
           <div className="grid gap-8 lg:grid-cols-12">
             <form
               onSubmit={createMedia}
-              className="space-y-4 rounded-2xl border border-[#103F42]/10 bg-white p-6 lg:col-span-5"
+              className="space-y-4 rounded-[8px] border border-[#e5e7eb] bg-white p-6 lg:col-span-5"
             >
-              <h2 className="font-display text-xl font-bold text-[#092C2F]">
+              <h2 className="text-xl font-medium text-[#111111]">
                 Upload &amp; Publish Streaming Content
               </h2>
 
               <div>
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">Title</label>
+                <label className="block text-xs text-[#111111]">Title</label>
                 <input
                   required
                   value={mediaTitle}
                   onChange={(e) => setMediaTitle(e.target.value)}
                   placeholder="E.g. Bottles Across Lagos: Documentary"
-                  className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                  className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                  Description / Synopsis
-                </label>
+                <label className="block text-xs text-[#111111]">Description / Synopsis</label>
                 <textarea
                   rows={3}
                   value={mediaDesc}
                   onChange={(e) => setMediaDesc(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                  className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">Type</label>
+                  <label className="block text-xs text-[#111111]">Type</label>
                   <select
                     value={mediaType}
                     onChange={(e) => setMediaType(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3 py-2.5 text-sm"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3 py-2.5 text-sm"
                   >
                     <option value="movie">Movie</option>
                     <option value="series">Series</option>
@@ -714,13 +705,11 @@ export function AdminClient({
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                    Category
-                  </label>
+                  <label className="block text-xs text-[#111111]">Category</label>
                   <select
                     value={mediaCatId}
                     onChange={(e) => setMediaCatId(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3 py-2.5 text-sm"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3 py-2.5 text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -733,32 +722,28 @@ export function AdminClient({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                    Duration (Minutes)
-                  </label>
+                  <label className="block text-xs text-[#111111]">Duration (Minutes)</label>
                   <input
                     type="number"
                     min={0}
                     value={mediaDurationMin}
                     onChange={(e) => setMediaDurationMin(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                    Tags (comma separated)
-                  </label>
+                  <label className="block text-xs text-[#111111]">Tags (comma separated)</label>
                   <input
                     value={mediaTags}
                     onChange={(e) => setMediaTags(e.target.value)}
                     placeholder="nigeria, art, doc"
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F7F7F2] p-3.5 space-y-2">
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">
+              <div className="rounded-[6px] border border-[#e5e7eb] bg-[#FAFAFA] p-3.5 space-y-2">
+                <label className="block text-xs text-[#111111]">
                   Cover Artwork (Upload or Paste URL)
                 </label>
                 <input
@@ -774,13 +759,13 @@ export function AdminClient({
                 <input
                   value={mediaThumbUrl}
                   onChange={(e) => setMediaThumbUrl(e.target.value)}
-                  placeholder="https://... or /campaign/..."
-                  className="w-full rounded-lg border border-[#103F42]/20 bg-white px-3 py-2 text-xs"
+                  placeholder="https://... or /slumart-ui/..."
+                  className="w-full rounded-[4px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs"
                 />
               </div>
 
-              <div className="rounded-xl bg-[#F7F7F2] p-3.5 space-y-2">
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">
+              <div className="rounded-[6px] border border-[#e5e7eb] bg-[#FAFAFA] p-3.5 space-y-2">
+                <label className="block text-xs text-[#111111]">
                   Private Video Upload (≤50MB) OR External Stream URL
                 </label>
                 <input
@@ -794,19 +779,17 @@ export function AdminClient({
                   className="text-xs"
                 />
                 {mediaVideoPath && (
-                  <p className="font-mono text-[10px] text-emerald-700">
-                    Stored privately: {mediaVideoPath}
-                  </p>
+                  <p className="text-[11px] text-emerald-700">Stored privately: {mediaVideoPath}</p>
                 )}
                 <input
                   value={mediaStreamUrl}
                   onChange={(e) => setMediaStreamUrl(e.target.value)}
                   placeholder="External MP4/HLS playback URL (optional)"
-                  className="w-full rounded-lg border border-[#103F42]/20 bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-[4px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs"
                 />
               </div>
 
-              <div className="flex items-center gap-6 text-xs font-semibold">
+              <div className="flex items-center gap-6 text-xs">
                 <label className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -828,25 +811,24 @@ export function AdminClient({
               <button
                 type="submit"
                 disabled={uploadingAsset}
-                className="w-full rounded-xl bg-[#09C9AC] px-5 py-3 text-sm font-bold text-[#092C2F] hover:bg-[#39E3C5] disabled:opacity-60"
+                className="inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] hover:bg-[#E09200] disabled:opacity-60"
               >
                 {uploadingAsset ? 'Uploading File...' : 'Save & Publish Release'}
               </button>
             </form>
 
             <div className="space-y-5 lg:col-span-7">
-              {/* Quick Add Category */}
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#103F42]/10 bg-white p-4">
+              <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-[#e5e7eb] bg-white p-4">
                 <input
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   placeholder="New content category name..."
-                  className="flex-1 rounded-xl border border-[#103F42]/20 px-3.5 py-2 text-sm"
+                  className="flex-1 rounded-[6px] border border-[#e5e7eb] px-3.5 py-2 text-sm"
                 />
                 <button
                   type="button"
                   onClick={createCategory}
-                  className="rounded-xl bg-[#103F42] px-4 py-2 text-xs font-bold text-white"
+                  className="rounded-[6px] bg-[#111111] px-4 py-2 text-xs font-medium text-white"
                 >
                   + Add Category
                 </button>
@@ -854,48 +836,48 @@ export function AdminClient({
 
               <div className="space-y-3">
                 {mediaList.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#103F42]/25 bg-white p-8 text-center text-sm text-[#5D6B6C]">
+                  <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-8 text-center text-sm text-[#525252]">
                     No media items uploaded yet. Create your first release using the form on the left.
                   </div>
                 ) : (
                   mediaList.map((m) => (
                     <div
                       key={m.id}
-                      className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#103F42]/10 bg-white p-4"
+                      className="flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[#e5e7eb] bg-white p-4"
                     >
                       <div className="flex items-center gap-3.5">
                         <img
                           src={m.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
                           alt={m.title}
-                          className="h-14 w-24 rounded-lg object-cover bg-[#092C2F]"
+                          className="h-14 w-24 rounded-[4px] object-cover bg-black"
                         />
                         <div>
-                          <p className="font-display text-base font-bold text-[#092C2F]">{m.title}</p>
-                          <p className="font-mono text-[10px] uppercase text-[#5D6B6C]">
-                            {m.content_type} • {m.published ? 'PUBLISHED' : 'DRAFT'}{' '}
-                            {m.featured ? '• FEATURED HERO' : ''}
+                          <p className="text-base font-medium text-[#111111]">{m.title}</p>
+                          <p className="text-xs text-[#525252]">
+                            {m.content_type} • {m.published ? 'Published' : 'Draft'}{' '}
+                            {m.featured ? '• Featured Hero' : ''}
                           </p>
                         </div>
                       </div>
-                      <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                      <div className="flex flex-wrap gap-2 text-xs">
                         <button
                           type="button"
                           onClick={() => toggleMedia(m.id, { published: !m.published })}
-                          className="rounded-lg border border-[#103F42]/20 px-3 py-1.5"
+                          className="rounded-[4px] border border-[#e5e7eb] px-3 py-1.5"
                         >
                           {m.published ? 'Unpublish' : 'Publish'}
                         </button>
                         <button
                           type="button"
                           onClick={() => toggleMedia(m.id, { featured: !m.featured })}
-                          className="rounded-lg border border-[#103F42]/20 px-3 py-1.5"
+                          className="rounded-[4px] border border-[#e5e7eb] px-3 py-1.5"
                         >
                           {m.featured ? 'Unfeature' : 'Feature'}
                         </button>
                         <button
                           type="button"
                           onClick={() => deleteMedia(m.id)}
-                          className="rounded-lg border border-red-300 px-3 py-1.5 text-red-700"
+                          className="rounded-[4px] border border-red-300 px-3 py-1.5 text-red-700"
                         >
                           Delete
                         </button>
@@ -913,50 +895,44 @@ export function AdminClient({
           <div className="grid gap-8 lg:grid-cols-12">
             <form
               onSubmit={createTask}
-              className="space-y-4 rounded-2xl border border-[#103F42]/10 bg-white p-6 lg:col-span-5"
+              className="space-y-4 rounded-[8px] border border-[#e5e7eb] bg-white p-6 lg:col-span-5"
             >
-              <h2 className="font-display text-xl font-bold text-[#092C2F]">
-                Create Campaign Task
-              </h2>
+              <h2 className="text-xl font-medium text-[#111111]">Create Campaign Task</h2>
               <div>
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">Title</label>
+                <label className="block text-xs text-[#111111]">Title</label>
                 <input
                   required
                   value={taskTitle}
                   onChange={(e) => setTaskTitle(e.target.value)}
                   placeholder="Community Creative Reflection Essay"
-                  className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                  className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                  Description
-                </label>
+                <label className="block text-xs text-[#111111]">Description</label>
                 <textarea
                   rows={2}
                   value={taskDesc}
                   onChange={(e) => setTaskDesc(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                  className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                  Instructions
-                </label>
+                <label className="block text-xs text-[#111111]">Instructions</label>
                 <textarea
                   rows={3}
                   value={taskInstr}
                   onChange={(e) => setTaskInstr(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                  className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">Priority</label>
+                  <label className="block text-xs text-[#111111]">Priority</label>
                   <select
                     value={taskPriority}
                     onChange={(e) => setTaskPriority(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-2.5 py-2 text-xs"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-2.5 py-2 text-xs"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -965,40 +941,40 @@ export function AdminClient({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">Audience</label>
+                  <label className="block text-xs text-[#111111]">Audience</label>
                   <select
                     value={taskTarget}
                     onChange={(e) => setTaskTarget(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-2.5 py-2 text-xs"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-2.5 py-2 text-xs"
                   >
                     <option value="all_active">All Active Members</option>
                     <option value="public">Public Task</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] uppercase text-[#103F42]">Deadline</label>
+                  <label className="block text-xs text-[#111111]">Deadline</label>
                   <input
                     type="date"
                     value={taskDeadline}
                     onChange={(e) => setTaskDeadline(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-2.5 py-2 text-xs"
+                    className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-2.5 py-2 text-xs"
                   />
                 </div>
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#09C9AC] px-5 py-3 text-sm font-bold text-[#092C2F] hover:bg-[#39E3C5]"
+                className="inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] hover:bg-[#E09200]"
               >
                 Publish &amp; Assign Task
               </button>
 
               {tasks.length > 0 && (
-                <div className="pt-4 border-t border-[#103F42]/10 space-y-2">
-                  <p className="font-mono text-[11px] uppercase text-[#5D6B6C]">Existing Tasks ({tasks.length})</p>
+                <div className="pt-4 border-t border-[#e5e7eb] space-y-2">
+                  <p className="text-xs text-[#525252]">Existing Tasks ({tasks.length})</p>
                   {tasks.map((t) => (
-                    <div key={t.id} className="flex items-center justify-between rounded-xl bg-[#F7F7F2] px-3 py-2 text-xs">
-                      <span className="font-semibold">{t.title}</span>
-                      <span className="font-mono text-[10px] uppercase">{t.task_status}</span>
+                    <div key={t.id} className="flex items-center justify-between rounded-[6px] bg-[#FAFAFA] px-3 py-2 text-xs">
+                      <span className="font-medium">{t.title}</span>
+                      <span>{t.task_status}</span>
                     </div>
                   ))}
                 </div>
@@ -1006,36 +982,36 @@ export function AdminClient({
             </form>
 
             <div className="space-y-4 lg:col-span-7">
-              <h2 className="font-display text-xl font-bold text-[#092C2F]">
+              <h2 className="text-xl font-medium text-[#111111]">
                 Member Submissions Queue ({submissions.length})
               </h2>
               {submissions.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#103F42]/25 bg-white p-8 text-center text-sm text-[#5D6B6C]">
+                <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-8 text-center text-sm text-[#525252]">
                   No member task submissions yet.
                 </div>
               ) : (
                 submissions.map((sub) => (
                   <div
                     key={sub.id}
-                    className="rounded-2xl border border-[#103F42]/10 bg-white p-5 space-y-3"
+                    className="rounded-[8px] border border-[#e5e7eb] bg-white p-5 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="font-display text-base font-bold text-[#092C2F]">
+                        <p className="text-base font-medium text-[#111111]">
                           {sub.task?.title || 'Task'}
                         </p>
-                        <p className="text-xs text-[#5D6B6C]">
+                        <p className="text-xs text-[#525252]">
                           {sub.member?.full_name} ({sub.member?.email}) •{' '}
                           {new Date(sub.submitted_at).toLocaleString()}
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#103F42]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#103F42]">
+                      <span className="rounded-[4px] bg-[#111111] px-2.5 py-1 text-xs text-white">
                         {sub.submission_status}
                       </span>
                     </div>
 
                     {sub.submission_text && (
-                      <p className="rounded-xl bg-[#F7F7F2] p-3 text-sm whitespace-pre-wrap">
+                      <p className="rounded-[6px] bg-[#FAFAFA] p-3 text-sm whitespace-pre-wrap">
                         {sub.submission_text}
                       </p>
                     )}
@@ -1045,7 +1021,7 @@ export function AdminClient({
                         href={sub.submission_link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-block text-xs font-semibold text-[#103F42] underline"
+                        className="inline-block text-xs font-medium text-[#111111] underline"
                       >
                         Submission Link: {sub.submission_link} ↗
                       </a>
@@ -1060,7 +1036,7 @@ export function AdminClient({
                               href={att.downloadUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="rounded-lg border border-[#103F42]/20 px-3 py-1 text-xs font-semibold text-[#103F42]"
+                              className="rounded-[4px] border border-[#e5e7eb] px-3 py-1 text-xs text-[#111111]"
                             >
                               Download {att.name || `Attachment ${idx + 1}`} ↓
                             </a>
@@ -1076,27 +1052,27 @@ export function AdminClient({
                           setReviewFeedbackMap((prev) => ({ ...prev, [sub.id]: e.target.value }))
                         }
                         placeholder="Optional reviewer feedback..."
-                        className="flex-1 rounded-xl border border-[#103F42]/20 px-3 py-2 text-xs"
+                        className="flex-1 rounded-[6px] border border-[#e5e7eb] px-3 py-2 text-xs"
                       />
-                      <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                      <div className="flex flex-wrap gap-1.5 text-xs font-medium">
                         <button
                           type="button"
                           onClick={() => reviewSubmission(sub.task_id, sub.id, 'APPROVED')}
-                          className="rounded-lg bg-[#09C9AC] px-3 py-2 text-[#092C2F]"
+                          className="rounded-[4px] bg-[#F5A000] px-3 py-2 text-[#111111]"
                         >
                           Approve
                         </button>
                         <button
                           type="button"
                           onClick={() => reviewSubmission(sub.task_id, sub.id, 'REVISION_REQUIRED')}
-                          className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-amber-900"
+                          className="rounded-[4px] border border-[#e5e7eb] bg-[#FAFAFA] px-3 py-2 text-[#111111]"
                         >
                           Request Revision
                         </button>
                         <button
                           type="button"
                           onClick={() => reviewSubmission(sub.task_id, sub.id, 'COMPLETED')}
-                          className="rounded-lg bg-[#103F42] px-3 py-2 text-white"
+                          className="rounded-[4px] bg-[#111111] px-3 py-2 text-white"
                         >
                           Mark Completed
                         </button>
@@ -1113,38 +1089,34 @@ export function AdminClient({
         {tab === 'campaign' && (
           <form
             onSubmit={saveCampaignSettings}
-            className="max-w-3xl space-y-5 rounded-2xl border border-[#103F42]/10 bg-white p-6"
+            className="max-w-3xl space-y-5 rounded-[8px] border border-[#e5e7eb] bg-white p-6"
           >
-            <h2 className="font-display text-xl font-bold text-[#092C2F]">
+            <h2 className="text-xl font-medium text-[#111111]">
               Public Landing Page Hero &amp; Campaign Photos
             </h2>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                Hero Headline
-              </label>
+              <label className="block text-xs text-[#111111]">Hero Headline</label>
               <textarea
                 rows={2}
                 value={heroHeadline}
                 onChange={(e) => setHeroHeadline(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm font-bold"
+                className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm font-medium"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase text-[#103F42]">
-                Hero Supporting Copy
-              </label>
+              <label className="block text-xs text-[#111111]">Hero Supporting Copy</label>
               <textarea
                 rows={3}
                 value={heroSubtext}
                 onChange={(e) => setHeroSubtext(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 text-sm"
+                className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase text-[#103F42]">
+              <label className="block text-xs text-[#111111]">
                 Upload New Campaign Photograph (Added to Hero Gallery)
               </label>
               <input
@@ -1159,20 +1131,20 @@ export function AdminClient({
             </div>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase text-[#103F42]">
+              <label className="block text-xs text-[#111111]">
                 Hero Gallery Image URLs (One per line)
               </label>
               <textarea
                 rows={4}
                 value={heroImagesText}
                 onChange={(e) => setHeroImagesText(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#103F42]/20 px-3.5 py-2.5 font-mono text-xs"
+                className="mt-1 w-full rounded-[6px] border border-[#e5e7eb] px-3.5 py-2.5 font-mono text-xs"
               />
             </div>
 
             <button
               type="submit"
-              className="rounded-xl bg-[#09C9AC] px-6 py-3 text-sm font-bold text-[#092C2F] hover:bg-[#39E3C5]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] hover:bg-[#E09200]"
             >
               Save Landing Configuration
             </button>

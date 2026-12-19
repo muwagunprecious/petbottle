@@ -27,8 +27,7 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
   const lines = headline.split('\n').filter(Boolean);
 
   return (
-    <section className="relative min-h-[620px] lg:min-h-[700px] overflow-hidden bg-[#092C2F] text-white">
-      {/* Gliding authentic photography layers */}
+    <section className="relative min-h-[580px] lg:min-h-[680px] overflow-hidden bg-[#111111] text-white">
       {slides.map((src, idx) => (
         <div
           key={`${src}-${idx}`}
@@ -44,17 +43,16 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
         </div>
       ))}
 
-      {/* Subtle directional gradient strictly for high typography contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#092C2F]/95 via-[#092C2F]/75 to-[#092C2F]/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#092C2F] via-transparent to-transparent" />
+      {/* Restrained darkening layer strictly for white editorial typography legibility */}
+      <div className="absolute inset-0 bg-black/50" />
 
-      <div className="relative container flex min-h-[620px] lg:min-h-[700px] flex-col justify-end py-16 md:py-24">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#09C9AC]/45 bg-[#103F42]/80 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#39E3C5] backdrop-blur-sm">
-            CREATIVE CULTURE · DIGITAL STORIES · COMMUNITY
-          </span>
+      <div className="relative container flex min-h-[580px] lg:min-h-[680px] flex-col justify-center py-20 md:py-24">
+        <div className="max-w-xl">
+          <p className="text-sm font-normal text-[#F5A000]">
+            Creative culture · Digital stories · Community
+          </p>
 
-          <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight text-white">
+          <h1 className="mt-4 text-[34px] leading-[42px] sm:text-[42px] sm:leading-[50px] font-bold tracking-normal text-white">
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -62,29 +60,28 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
             ))}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+          <p className="mt-5 text-base leading-[30px] sm:leading-[34px] font-normal text-white/90">
             {subtext}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/register"
-              className="rounded-xl bg-[#09C9AC] px-7 py-4 text-sm font-bold uppercase tracking-wide text-[#092C2F] shadow-lg shadow-[#09C9AC]/20 transition hover:bg-[#39E3C5]"
+              className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
             >
-              JOIN THE MOVEMENT
+              Join the movement
             </Link>
             <a
               href="#content"
-              className="rounded-xl border border-white/30 bg-[#103F42]/70 px-7 py-4 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition hover:border-[#39E3C5] hover:text-[#39E3C5]"
+              className="inline-flex min-w-[130px] min-h-[44px] items-center justify-center rounded-[4px] border border-white/75 bg-transparent px-6 py-2.5 text-sm font-normal text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
             >
-              EXPLORE THE CONTENT
+              Explore content
             </a>
           </div>
         </div>
 
-        {/* Minimalist gallery indicator pills */}
         {slides.length > 1 && (
-          <div className="mt-10 flex items-center gap-2">
+          <div className="mt-12 flex items-center gap-2">
             {slides.map((_, idx) => (
               <button
                 key={idx}
@@ -92,7 +89,7 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
                 aria-label={`Show slide ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}
                 className={`h-1.5 rounded-full transition-all ${
-                  idx === activeIndex ? 'w-10 bg-[#09C9AC]' : 'w-4 bg-white/30 hover:bg-white/55'
+                  idx === activeIndex ? 'w-8 bg-[#F5A000]' : 'w-3 bg-white/40 hover:bg-white/70'
                 }`}
               />
             ))}

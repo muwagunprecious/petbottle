@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/landing/SiteFooter';
 const sections: Record<string, { eyebrow: string; title: string; intro: string; details: string[] }> = {
   story: {
     eyebrow: 'The Story',
-    title: 'FROM THE STREETS OF LAGOS, A NEW STORY MOVES.',
+    title: 'From the streets of Lagos, a new story moves.',
     intro:
       'The Bottle & The Book unites African visual storytelling, environmental action, and a community-powered creative movement led by Adetunwase Adenle.',
     details: [
@@ -16,7 +16,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   comic: {
     eyebrow: 'The Anthology',
-    title: 'A NATIONAL STORY IN EVERY EDITION.',
+    title: 'A national story in every edition.',
     intro: 'Explore our flagship visual anthology created for readers and members across Nigeria.',
     details: [
       'Members gain access to behind-the-scenes production logs, films, and interactive creative briefs.',
@@ -24,7 +24,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   mission: {
     eyebrow: 'PET-Bottle Schools',
-    title: 'A CLASSROOM BUILT FROM POSSIBILITY.',
+    title: 'A classroom built from possibility.',
     intro:
       'Slum Art Foundation develops sustainable PET-bottle classrooms that transform plastic waste into durable learning infrastructure.',
     details: [
@@ -34,7 +34,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   movement: {
     eyebrow: 'The Moving Campaign',
-    title: 'WATCH THE MOVEMENT CROSS NIGERIA.',
+    title: 'Watch the movement cross Nigeria.',
     intro:
       'Our moving PET-bottle vehicle brings live community workshops, murals, and storytelling showcases into neighbourhoods.',
     details: [
@@ -43,13 +43,13 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   impact: {
     eyebrow: 'Verified Impact',
-    title: 'FOLLOW THE WORK. VERIFY EVERY MILESTONE.',
+    title: 'Follow the work. Verify every milestone.',
     intro: 'All membership payments, referral verifications, and campaign milestones are persisted in audited PostgreSQL records.',
     details: ['No fabricated numbers or unverified transactions are counted in campaign reports.'],
   },
   'referral-terms': {
     eyebrow: 'Referral Terms',
-    title: 'THREE QUALIFYING INVITATIONS TO ACTIVATE MEMBERSHIP.',
+    title: 'Three qualifying invitations to activate membership.',
     intro:
       'After verifying your initial ₦1,000 membership payment, you receive a unique referral code linked permanently to your account.',
     details: [
@@ -60,7 +60,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   privacy: {
     eyebrow: 'Privacy Policy',
-    title: 'YOUR DATA PROTECTED BY DESIGN.',
+    title: 'Your data protected by design.',
     intro:
       'We collect only the account, payment reference, and creative submission information necessary to operate memberships securely.',
     details: [
@@ -70,7 +70,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   terms: {
     eyebrow: 'Terms & Conditions',
-    title: 'CONDITIONS OF MEMBERSHIP PARTICIPATION.',
+    title: 'Conditions of membership participation.',
     intro:
       'Participation requires accurate registration information, completion of the qualifying ₦1,000 payment, and three valid paid referrals for dashboard unlocking.',
     details: [
@@ -80,7 +80,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   'payment-policy': {
     eyebrow: 'Payment Policy',
-    title: 'SERVER-VERIFIED NGN TRANSACTIONS.',
+    title: 'Server-verified NGN transactions.',
     intro: 'All initial membership payments (₦1,000 or optional ₦12,000 annual backing) are processed via Paystack in Nigerian Naira (NGN).',
     details: [
       'No membership status upgrades on frontend redirects alone — every transaction is confirmed server-side against Paystack APIs and HMAC-SHA512 webhooks.',
@@ -88,7 +88,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   'refund-policy': {
     eyebrow: 'Refund Policy',
-    title: 'TRANSPARENT REFUND & ENTITLEMENT REASSESSMENT.',
+    title: 'Transparent refund and entitlement reassessment.',
     intro:
       'If a qualifying membership payment is refunded or disputed, the associated referral slot and dashboard entitlement are automatically reassessed.',
     details: [
@@ -97,7 +97,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   'community-guidelines': {
     eyebrow: 'Community Guidelines',
-    title: 'RESPECTFUL CREATIVE COLLABORATION.',
+    title: 'Respectful creative collaboration.',
     intro:
       'Slum Art Foundation fosters an encouraging creative community across all task submissions and campaign initiatives.',
     details: [
@@ -106,7 +106,7 @@ const sections: Record<string, { eyebrow: string; title: string; intro: string; 
   },
   contact: {
     eyebrow: 'Contact Us',
-    title: 'REACH SLUM ART FOUNDATION.',
+    title: 'Reach Slum Art Foundation.',
     intro: 'Questions about membership verification, referrals, or press partnerships in Nigeria and abroad?',
     details: [
       'Email our campaign team at support@slumartfoundation.org or visit our Lagos studio.',
@@ -125,19 +125,17 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   if (!data) notFound();
 
   return (
-    <div className="min-h-screen bg-[#092C2F] text-white">
-      <BrandNav primaryHref="/register" primaryLabel="Join the Movement" />
+    <div className="min-h-screen bg-white text-[#111111]">
+      <BrandNav primaryHref="/register" primaryLabel="Join movement" />
       <main className="container py-16 md:py-24">
-        <div className="max-w-4xl rounded-3xl border border-white/10 bg-[#103F42] p-8 md:p-14">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#39E3C5]">
-            {data.eyebrow}
-          </span>
-          <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+        <div className="max-w-3xl rounded-[8px] border border-[#e5e7eb] bg-white p-8 md:p-12">
+          <p className="text-sm font-medium text-[#F5A000]">{data.eyebrow}</p>
+          <h1 className="mt-3 text-[38px] leading-[46px] font-bold text-[#111111]">
             {data.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-white/85">{data.intro}</p>
+          <p className="mt-5 text-base leading-[32px] text-[#525252]">{data.intro}</p>
 
-          <ul className="mt-8 space-y-3 border-t border-white/10 pt-6 text-sm leading-relaxed text-white/75">
+          <ul className="mt-8 space-y-3 border-t border-[#e5e7eb] pt-6 text-sm leading-6 text-[#111111]">
             {data.details.map((line, i) => (
               <li key={i}>• {line}</li>
             ))}
@@ -146,15 +144,15 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/register"
-              className="rounded-xl bg-[#09C9AC] px-6 py-3.5 text-sm font-bold text-[#092C2F] transition hover:bg-[#39E3C5]"
+              className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
             >
-              Become a Member
+              Become a member
             </Link>
             <Link
               href="/"
-              className="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#39E3C5] hover:text-[#39E3C5]"
+              className="inline-flex min-w-[114px] min-h-[44px] items-center justify-center rounded-[4px] border border-[#111111] px-6 text-sm font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
             >
-              Back to Home
+              Back home
             </Link>
           </div>
         </div>

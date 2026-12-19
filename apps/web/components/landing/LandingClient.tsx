@@ -19,28 +19,28 @@ const ADMIN_PREVIEW_SLOTS = [
     slot: 'Featured Film Slot',
     category: 'Movies',
     description:
-      'Flagship African creative feature uploaded and managed directly from the Administrator Dashboard.',
+      'Flagship African creative feature uploaded and published from the Administrator Dashboard.',
     image: '/slumart-ui/pet-school-unveiling-1600.jpg',
   },
   {
     slot: 'Documentary Series Slot',
     category: 'Documentaries',
     description:
-      'Field documentary episodes capturing the Slum Art PET-bottle school builds across Nigeria.',
+      'Field documentary episodes capturing Slum Art PET-bottle school builds across Nigeria.',
     image: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg',
   },
   {
     slot: 'Creative Culture Slot',
     category: 'Behind the Scenes',
     description:
-      'Exclusive studio dispatches, comic-book craft sessions, and campaign tour footage.',
+      'Studio dispatches, visual anthology sessions, and moving campaign footage.',
     image: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',
   },
   {
     slot: 'Education & Workshops Slot',
     category: 'Creative Education',
     description:
-      'Visual storytelling lessons and community workshops curated by Adetunwase Adenle.',
+      'Storytelling workshops and youth mentoring programmes curated by Adetunwase Adenle.',
     image: '/slumart-ui/pet-school-kids.jpg',
   },
 ];
@@ -54,149 +54,148 @@ export function LandingSections({
 
   return (
     <>
-      {/* SECTION 3: WHAT IS THE MOVEMENT */}
-      <section id="story" className="bg-[#F7F7F2] py-20 md:py-28 text-[#171B1B]">
-        <div className="container grid items-center gap-12 lg:grid-cols-12">
+      {/* SECTION 3: WHAT IS THE MOVEMENT (White surface, generous whitespace) */}
+      <section id="story" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
+        <div className="container grid items-center gap-[44px] lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-[#103F42]/15 bg-[#103F42] shadow-xl">
+            <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
               <img
                 src="/slumart-ui/pet-school-main.jpg"
-                alt="Slum Art Foundation PET-bottle school construction"
+                alt="Slum Art Foundation PET-bottle classroom project"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <div className="flex items-center justify-between bg-[#103F42] px-6 py-4 text-xs text-white">
-                <span className="font-mono uppercase tracking-wider text-[#39E3C5]">
-                  Adetunwase Adenle · Slum Art Foundation
-                </span>
-                <span className="font-mono text-white/70">Lagos &amp; 36 States</span>
+              <div className="flex items-center justify-between border-t border-[#e5e7eb] px-5 py-3.5 text-xs text-[#525252]">
+                <span className="font-medium text-[#111111]">Adetunwase Adenle · Slum Art Foundation</span>
+                <span>Lagos &amp; 36 States</span>
               </div>
             </div>
           </div>
 
           <div id="mission" className="lg:col-span-6">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#103F42]">
-              THE MOVEMENT
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold leading-tight text-[#092C2F]">
-              JOIN SOMETHING BIGGER THAN YOURSELF.
+            <p className="text-sm font-medium text-[#F5A000]">What we are building</p>
+            <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              Join something bigger than yourself.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5D6B6C]">
-              Every membership powers original African storytelling, documentary filmmaking, and
-              grassroots education across Nigeria — uniting art, recycled PET-bottle architecture,
-              and a vibrant member streaming platform.
+            <p className="mt-5 text-base leading-[34px] font-normal text-[#525252]">
+              Every membership powers original African storytelling, documentary cinema, and
+              grassroots education across Nigeria — uniting art, recycled PET-bottle classrooms,
+              and a member-led creative community.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-[#103F42]/15 pt-6">
+            <div className="mt-8 space-y-5 border-t border-[#e5e7eb] pt-6">
               {[
                 {
-                  num: '01',
-                  title: 'Exclusive Digital Cinema & Stories',
-                  text: 'Stream curated African films, field documentaries, and behind-the-scenes releases after activation.',
+                  title: 'Exclusive digital cinema & stories',
+                  text: 'Stream curated films, field documentaries, and creative lessons once your membership activates.',
                 },
                 {
-                  num: '02',
-                  title: 'Creative Community Participation',
-                  text: 'Connect with a movement building PET-bottle learning spaces alongside visual storytellers.',
+                  title: 'Community-powered action',
+                  text: 'Connect directly with a nationwide movement supporting PET-bottle classrooms.',
                 },
                 {
-                  num: '03',
-                  title: 'Campaign Tasks & Creative Missions',
-                  text: 'Receive curated assignments through your single Task Centre and collaborate with campaign leads.',
+                  title: 'Dedicated Task Centre briefs',
+                  text: 'Receive curated creative assignments and collaborate directly with campaign administrators.',
                 },
               ].map((b) => (
-                <div key={b.num} className="flex gap-4">
-                  <span className="font-mono text-sm font-bold text-[#09C9AC] pt-0.5">{b.num}</span>
+                <div key={b.title} className="flex gap-3.5">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#F5A000]" />
                   <div>
-                    <h3 className="font-display text-base font-bold text-[#092C2F]">{b.title}</h3>
-                    <p className="mt-0.5 text-sm text-[#5D6B6C]">{b.text}</p>
+                    <h3 className="text-base font-medium text-[#111111]">{b.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#525252]">{b.text}</p>
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/story"
+                className="inline-flex min-w-[114px] min-h-[44px] items-center justify-center rounded-[4px] border border-[#111111] px-5 text-sm font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
+              >
+                Who we are
+              </Link>
+              <Link
+                href="/donate"
+                className="inline-flex min-w-[114px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+              >
+                Donate
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: CONTENT PREVIEW */}
-      <section id="content" className="bg-[#092C2F] py-20 md:py-28 text-white">
+      {/* SECTION 4: CONTENT PREVIEW (Black surface contrast band) */}
+      <section id="content" className="bg-[#111111] py-[72px] lg:py-[90px] text-white">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#39E3C5]">
-                MEMBER STREAMING CATALOG
-              </span>
-              <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-white">
-                YOUR NEXT FAVOURITE STORY STARTS HERE.
+            <div className="max-w-xl">
+              <p className="text-sm font-medium text-[#F5A000]">Member streaming catalog</p>
+              <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-white">
+                Your next favourite story starts here.
               </h2>
             </div>
             <Link
               href="/register"
-              className="rounded-xl bg-[#09C9AC] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#092C2F] transition hover:bg-[#39E3C5]"
+              className="inline-flex min-w-[114px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
             >
-              Join to Unlock Access
+              Join to unlock
             </Link>
           </div>
 
           {contentPreview.length > 0 ? (
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {contentPreview.map((item) => (
                 <article
                   key={item.id}
-                  className="group overflow-hidden rounded-2xl border border-white/10 bg-[#103F42] transition hover:border-[#09C9AC]"
+                  className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-[#092C2F]">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-black">
                     <img
                       src={item.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
                       alt={item.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#092C2F] via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#092C2F]/85 px-3 py-1 font-mono text-[10px] uppercase text-[#39E3C5]">
-                      {item.categoryName}
-                    </span>
-                    <span className="absolute right-3 bottom-3 rounded-full bg-[#09C9AC] px-3 py-1 text-[11px] font-bold text-[#092C2F]">
-                      Members Only
-                    </span>
                   </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between font-mono text-[11px] uppercase text-[#39E3C5]">
-                      <span>{item.content_type.replace(/_/g, ' ')}</span>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between text-xs text-[#F5A000]">
+                      <span>{item.categoryName}</span>
                       <span>
                         {item.duration_seconds > 0
                           ? `${Math.round(item.duration_seconds / 60)} min`
                           : 'Feature'}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm text-white/75 line-clamp-2">{item.description}</p>
+                    <h3 className="mt-2 text-[20px] leading-[26px] font-medium text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-white/75 line-clamp-2">
+                      {item.description}
+                    </p>
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {ADMIN_PREVIEW_SLOTS.map((slot) => (
                 <div
                   key={slot.slot}
-                  className="overflow-hidden rounded-2xl border border-white/15 bg-[#103F42]"
+                  className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#092C2F]">
+                  <div className="aspect-[16/10] overflow-hidden bg-black">
                     <img
                       src={slot.image}
                       alt={slot.category}
-                      className="h-full w-full object-cover opacity-75"
+                      className="h-full w-full object-cover opacity-85"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#092C2F] via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 rounded-full border border-[#39E3C5]/40 bg-[#092C2F]/85 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#39E3C5]">
-                      Admin Placeholder
-                    </span>
                   </div>
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#39E3C5]">
-                      {slot.category}
+                  <div className="p-4">
+                    <p className="text-xs font-medium text-[#F5A000]">
+                      {slot.category} · Admin Placeholder
                     </p>
-                    <h3 className="mt-1.5 font-display text-lg font-bold text-white">{slot.slot}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-white/75">{slot.description}</p>
+                    <h3 className="mt-1.5 text-base font-medium text-white">{slot.slot}</h3>
+                    <p className="mt-1.5 text-sm leading-5 text-white/70">{slot.description}</p>
                   </div>
                 </div>
               ))}
@@ -206,60 +205,58 @@ export function LandingSections({
       </section>
 
       {/* SECTION 5: HOW MEMBERSHIP WORKS */}
-      <section id="how-it-works" className="bg-[#FFFFFF] py-20 md:py-28 text-[#171B1B]">
+      <section id="how-it-works" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#103F42]">
-              TRANSPARENT ACTIVATION PROCESS
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#092C2F]">
-              FOUR STEPS TO YOUR MEMBERSHIP.
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-[#F5A000]">How membership works</p>
+            <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              Four steps to your membership.
             </h2>
-            <p className="mt-3 text-base text-[#5D6B6C]">
-              Every condition is clearly stated upfront before you pay. Dashboard streaming opens
-              automatically once both your payment and three paid referrals are verified.
+            <p className="mt-4 text-base leading-[32px] text-[#525252]">
+              Every condition is clearly stated upfront before you pay. Dashboard streaming unlocks
+              once your initial payment and three paid referrals are verified.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-4">
+          <div className="mt-10 grid gap-5 md:grid-cols-4">
             {[
               {
-                step: 'STEP 01',
-                title: 'JOIN',
-                desc: 'Create your member account and complete your initial ₦1,000 membership payment.',
+                step: 'Step 01',
+                title: 'Join',
+                desc: 'Register your account and complete your initial ₦1,000 membership payment.',
               },
               {
-                step: 'STEP 02',
-                title: 'INVITE',
-                desc: 'Receive your unique, permanent referral link immediately after server payment verification.',
+                step: 'Step 02',
+                title: 'Invite',
+                desc: 'Receive your unique referral link right after server payment verification.',
               },
               {
-                step: 'STEP 03',
-                title: 'COMPLETE',
-                desc: 'Three people must register through your link and complete their qualifying ₦1,000 payment.',
+                step: 'Step 03',
+                title: 'Complete',
+                desc: 'Three friends register through your link and complete their qualifying ₦1,000 payment.',
               },
               {
-                step: 'STEP 04',
-                title: 'UNLOCK',
-                desc: 'Once verified, your membership transitions to ACTIVE and unlocks the streaming dashboard & task centre.',
+                step: 'Step 04',
+                title: 'Unlock',
+                desc: 'Your membership activates automatically and opens the streaming library & task centre.',
               },
             ].map((item, idx) => (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-[#103F42]/15 bg-[#F7F7F2] p-6"
+                className="rounded-[8px] border border-[#e5e7eb] bg-white p-5"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold uppercase text-[#09C9AC]">
-                    {item.step}
-                  </span>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#525252]">{item.step}</span>
                   {idx === 3 && (
-                    <span className="rounded-full bg-[#103F42] px-2.5 py-0.5 font-mono text-[10px] uppercase text-white">
-                      ACTIVE
+                    <span className="rounded-[4px] bg-[#F5A000] px-2 py-0.5 font-medium text-[#111111]">
+                      Active
                     </span>
                   )}
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[#092C2F]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5D6B6C]">{item.desc}</p>
+                <h3 className="mt-3 text-[25px] leading-[30px] font-medium text-[#111111]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-[#525252]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -267,44 +264,40 @@ export function LandingSections({
       </section>
 
       {/* SECTION 6: THE MEMBERSHIP CTA */}
-      <section className="bg-[#103F42] py-20 text-white">
+      <section className="bg-[#FAFAFA] py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container">
-          <div className="grid items-center gap-10 rounded-3xl border border-white/15 bg-[#092C2F] p-8 md:p-14 lg:grid-cols-12">
+          <div className="grid items-center gap-[44px] rounded-[8px] border border-[#e5e7eb] bg-white p-8 md:p-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#39E3C5]">
-                MEMBERSHIP ENTRY
-              </span>
-              <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-white">
-                READY TO ENTER THE MOVEMENT?
+              <p className="text-sm font-medium text-[#F5A000]">Membership entry</p>
+              <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+                Ready to enter the movement?
               </h2>
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-white/80">
-                Your ₦1,000 initial payment activates your unique referral profile and funds
-                Slum Art Foundation storytelling initiatives. Invite three paying members to unlock
-                the streaming cinema and task centre.
+              <p className="mt-4 max-w-xl text-base leading-[32px] text-[#525252]">
+                Your ₦1,000 initial payment activates your referral portal and supports Slum Art
+                Foundation creative initiatives. Invite three paying participants to unlock the
+                streaming dashboard and task centre.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 text-xs font-mono uppercase text-white/75">
-                <span className="rounded-full border border-white/15 px-3 py-1.5">
+              <div className="mt-5 flex flex-wrap gap-3 text-sm text-[#525252]">
+                <span className="rounded-[4px] border border-[#e5e7eb] px-3 py-1">
                   Server-verified Paystack checkout
                 </span>
-                <span className="rounded-full border border-white/15 px-3 py-1.5">
-                  3 Paid Referrals Unlock Dashboard
+                <span className="rounded-[4px] border border-[#e5e7eb] px-3 py-1">
+                  3 paid referrals unlock streaming
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#09C9AC]/40 bg-[#103F42] p-8 text-center lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">
-                Initial Membership Fee
-              </p>
-              <p className="mt-2 font-display text-5xl font-bold text-white">₦1,000</p>
-              <p className="mt-2 text-xs text-white/70">
-                Or choose annual community backing (₦12,000/yr) at checkout
+            <div className="rounded-[8px] border border-[#e5e7eb] bg-[#111111] p-8 text-white lg:col-span-5">
+              <p className="text-xs text-[#F5A000]">Initial membership fee</p>
+              <p className="mt-2 text-[38px] leading-[46px] font-bold text-white">₦1,000</p>
+              <p className="mt-2 text-sm text-white/75">
+                Annual ₦12,000 backing option also available at checkout
               </p>
               <Link
                 href="/register"
-                className="mt-6 block w-full rounded-xl bg-[#09C9AC] px-6 py-4 text-sm font-bold uppercase tracking-wider text-[#092C2F] transition hover:bg-[#39E3C5]"
+                className="mt-6 inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
               >
-                BECOME A MEMBER
+                Become a member
               </Link>
             </div>
           </div>
@@ -312,66 +305,60 @@ export function LandingSections({
       </section>
 
       {/* SECTION 7: REFERRAL EXPLANATION */}
-      <section className="bg-[#F7F7F2] py-20 md:py-28 text-[#171B1B]">
-        <div className="container grid items-center gap-12 lg:grid-cols-12">
+      <section className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
+        <div className="container grid items-center gap-[44px] lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#103F42]">
-              VERIFIED INVITATION SYSTEM
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold leading-tight text-[#092C2F]">
-              THREE INVITATIONS. YOUR MEMBERSHIP UNLOCKED.
+            <p className="text-sm font-medium text-[#F5A000]">Verified invitations</p>
+            <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              Three invitations. Your membership unlocked.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#5D6B6C]">
-              Every referral progress counter is computed directly on PostgreSQL from verified
-              transactions. We protect community fairness with strict anti-fraud checks:
+            <p className="mt-4 text-base leading-[32px] text-[#525252]">
+              Every referral progress count is calculated strictly on the server from verified
+              transactions. Our system filters out invalid entries automatically:
             </p>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#171B1B]/85">
-              <li>• Link clicks alone do NOT count toward your three slots.</li>
+            <ul className="mt-5 space-y-2.5 text-sm leading-6 text-[#111111]">
+              <li>• Link clicks alone do not count toward your three slots.</li>
               <li>• Unpaid registrations remain pending until their ₦1,000 payment verifies.</li>
               <li>• Duplicate accounts, self-referrals, and circular links are rejected.</li>
-              <li>• Refunded or disputed payments revoke referral credit automatically.</li>
+              <li>• Cancelled or refunded qualifying payments revoke referral credit.</li>
             </ul>
           </div>
 
-          <div className="rounded-3xl bg-[#092C2F] p-7 text-white lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">
-                Referral Tracker Preview
-              </span>
+          <div className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
+              <span className="text-sm font-medium text-[#111111]">Referral tracker example</span>
               <button
                 type="button"
                 onClick={() => setShowVerifiedDemo((v) => !v)}
-                className="rounded-lg border border-white/20 px-3 py-1.5 font-mono text-[11px] text-white hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                className="inline-flex min-h-[36px] items-center justify-center rounded-[4px] border border-[#111111] px-3 text-xs font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
               >
-                {showVerifiedDemo ? 'Show Pending State' : 'Preview Completed State'}
+                {showVerifiedDemo ? 'Show pending state' : 'Preview completed state'}
               </button>
             </div>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-4 space-y-3">
               {[1, 2, 3].map((slot) => (
                 <div
                   key={slot}
-                  className={`flex items-center justify-between rounded-xl border px-5 py-4 transition ${
+                  className={`flex items-center justify-between rounded-[8px] border px-4 py-3.5 ${
                     showVerifiedDemo
-                      ? 'border-[#09C9AC] bg-[#09C9AC]/15'
-                      : 'border-white/10 bg-[#103F42]'
+                      ? 'border-[#F5A000] bg-white'
+                      : 'border-[#e5e7eb] bg-white'
                   }`}
                 >
                   <div>
-                    <p className="font-mono text-xs font-bold uppercase text-white">
-                      REFERRAL 0{slot}
-                    </p>
-                    <p className="text-xs text-white/70">
+                    <p className="text-sm font-medium text-[#111111]">Referral 0{slot}</p>
+                    <p className="text-xs text-[#525252]">
                       {showVerifiedDemo
-                        ? '₦1,000 payment verified via Paystack'
-                        : 'Awaiting registered member payment'}
+                        ? '₦1,000 qualifying payment verified'
+                        : 'Awaiting friend registration and payment'}
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase ${
+                    className={`rounded-[4px] px-2.5 py-1 text-xs font-medium ${
                       showVerifiedDemo
-                        ? 'bg-[#09C9AC] text-[#092C2F]'
-                        : 'bg-white/10 text-white/75'
+                        ? 'bg-[#F5A000] text-[#111111]'
+                        : 'border border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]'
                     }`}
                   >
                     {showVerifiedDemo ? 'Completed' : 'Pending'}
@@ -384,48 +371,46 @@ export function LandingSections({
       </section>
 
       {/* SECTION 8: COMMUNITY AND CAMPAIGN */}
-      <section className="bg-[#FFFFFF] py-20 md:py-28 text-[#171B1B]">
+      <section className="bg-white py-[72px] lg:py-[90px] text-[#111111]">
         <div className="container">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#103F42]">
-              COMMUNITY ARCHIVE
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#092C2F]">
-              THE STORY IS BIGGER THAN THE SCREEN.
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-[#F5A000]">Community &amp; field archive</p>
+            <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              The story is bigger than the screen.
             </h2>
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-12">
-            <figure className="overflow-hidden rounded-2xl border border-[#103F42]/10 bg-[#F7F7F2] md:col-span-6">
+            <figure className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white md:col-span-6">
               <img
                 src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg"
                 alt="Slum Art Foundation moving PET-bottle campaign vehicle"
                 className="aspect-[16/10] w-full object-cover"
               />
-              <figcaption className="p-4 font-mono text-xs text-[#103F42]">
-                The moving PET-bottle campaign bringing stories and materials across Nigeria.
+              <figcaption className="p-4 text-sm text-[#525252]">
+                The moving PET-bottle vehicle bringing art and classrooms across Nigeria.
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#103F42]/10 bg-[#F7F7F2] md:col-span-3">
+            <figure className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white md:col-span-3">
               <img
                 src="/slumart-ui/comic-cover.jpg"
                 alt="The Bottle and The Book comic anthology"
                 className="aspect-[4/5] md:h-[260px] w-full object-cover"
               />
-              <figcaption className="p-4 font-mono text-xs text-[#103F42]">
-                The Bottle &amp; The Book visual anthology &amp; Guinness World Records movement.
+              <figcaption className="p-4 text-sm text-[#525252]">
+                The Bottle &amp; The Book visual anthology &amp; Guinness World Records story.
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#103F42]/10 bg-[#F7F7F2] md:col-span-3">
+            <figure className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white md:col-span-3">
               <img
                 src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.39%20PM.jpeg"
-                alt="Creative community workshop in Lagos"
+                alt="Youth creative workshop in Lagos"
                 className="aspect-[4/5] md:h-[260px] w-full object-cover"
               />
-              <figcaption className="p-4 font-mono text-xs text-[#103F42]">
-                Youth artists and mentors inside Slum Art Foundation classrooms.
+              <figcaption className="p-4 text-sm text-[#525252]">
+                Young artists and facilitators inside Slum Art Foundation spaces.
               </figcaption>
             </figure>
           </div>
@@ -433,24 +418,24 @@ export function LandingSections({
       </section>
 
       {/* SECTION 9: FINAL CTA */}
-      <section className="bg-[#09C9AC] py-20 text-[#092C2F]">
+      <section className="bg-[#F5A000] py-[72px] text-[#111111]">
         <div className="container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-4xl sm:text-5xl font-bold leading-tight">
-              JOIN THE MOVEMENT.
+          <div className="max-w-xl">
+            <h2 className="text-[38px] leading-[46px] font-bold text-[#111111]">
+              Join the movement.
               <br />
-              UNLOCK THE STORIES.
+              Unlock the stories.
             </h2>
-            <p className="mt-4 text-base font-medium text-[#092C2F]/85">
-              Become a member, invite three paying participants, and gain access to the content
-              platform.
+            <p className="mt-4 text-base leading-7 text-[#111111]/85">
+              Become a member, invite three paying participants, and gain access to our digital
+              content platform and community tasks.
             </p>
           </div>
           <Link
             href="/register"
-            className="shrink-0 rounded-xl bg-[#092C2F] px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-[#103F42]"
+            className="inline-flex min-w-[140px] min-h-[44px] shrink-0 items-center justify-center rounded-[6px] bg-[#111111] px-7 text-sm font-medium text-white transition hover:bg-[#262626]"
           >
-            GET STARTED
+            Get started
           </Link>
         </div>
       </section>

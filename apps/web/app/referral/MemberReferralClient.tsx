@@ -41,7 +41,7 @@ export function MemberReferralClient({
 
   const link = summary.referralLink || '';
   const shareText = encodeURIComponent(
-    `Join the Slum Art Foundation movement! Complete your ₦1,000 membership via my link and unlock African films, documentaries & community tasks: ${link}`
+    `Join the Slum Art Foundation movement! Complete your ₦1,000 membership via my link to unlock African films & creative tasks: ${link}`
   );
   const shareUrl = encodeURIComponent(link);
 
@@ -52,43 +52,43 @@ export function MemberReferralClient({
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // ignore clipboard restrictions
+      // ignore clipboard errors
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#092C2F] text-white">
+    <div className="min-h-screen bg-white text-[#111111]">
       <BrandNav
         loggedInEmail={profile.email}
         role={profile.role}
         primaryHref={summary.isActivated ? '/dashboard' : '/referral'}
-        primaryLabel={summary.isActivated ? 'Enter Dashboard' : `${summary.verifiedCount}/3 Referrals`}
+        primaryLabel={summary.isActivated ? 'Enter dashboard' : `${summary.verifiedCount}/3 Referrals`}
       />
 
-      <main className="container py-10 md:py-16">
+      <main className="container py-12 md:py-16">
         {verificationNotice && (
-          <div className="mb-6 rounded-xl border border-[#09C9AC] bg-[#09C9AC]/15 px-5 py-4 text-sm text-[#39E3C5]">
+          <div className="mb-6 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-5 py-4 text-sm text-[#111111]">
             {verificationNotice}
           </div>
         )}
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <section className="rounded-2xl border border-white/10 bg-[#103F42] p-7 md:p-9 lg:col-span-8">
+          <section className="rounded-[8px] border border-[#e5e7eb] bg-white p-7 md:p-9 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-block rounded-full bg-[#09C9AC]/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#39E3C5]">
-                {summary.isActivated ? 'Membership Active' : 'Step 3 of 4 · Referral Activation'}
+              <span className="text-sm font-medium text-[#F5A000]">
+                {summary.isActivated ? 'Membership active' : 'Step 3 of 4 · Referral activation'}
               </span>
-              <span className="font-mono text-xs text-white/70">
-                CODE: <strong className="text-[#39E3C5]">{summary.referralCode || 'PENDING'}</strong>
+              <span className="text-xs text-[#525252]">
+                Code: <strong className="text-[#111111]">{summary.referralCode || 'PENDING'}</strong>
               </span>
             </div>
 
-            <h1 className="mt-4 font-display text-3xl md:text-4xl font-bold leading-tight text-white">
+            <h1 className="mt-3 text-[31px] leading-[37px] font-medium text-[#111111]">
               {summary.isActivated
-                ? 'Your Membership Dashboard Is Unlocked.'
-                : `${summary.verifiedCount} of 3 Paid Referrals Verified.`}
+                ? 'Your membership dashboard is unlocked.'
+                : `${summary.verifiedCount} of 3 paid referrals verified.`}
             </h1>
-            <p className="mt-2 text-sm text-white/80">
+            <p className="mt-2 text-sm leading-6 text-[#525252]">
               {summary.isActivated
                 ? 'All three qualifying invitations have been verified. Enter your streaming library and task centre now.'
                 : `Invite ${Math.max(0, 3 - summary.verifiedCount)} more paying member${
@@ -97,16 +97,16 @@ export function MemberReferralClient({
             </p>
 
             {/* Progress bar */}
-            <div className="mt-6 rounded-xl bg-[#092C2F] p-5 border border-white/10">
-              <div className="flex items-center justify-between text-xs font-mono uppercase">
-                <span className="text-[#39E3C5]">
-                  {summary.verifiedCount} OF {summary.requiredCount} REFERRALS COMPLETED
+            <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-5">
+              <div className="flex items-center justify-between text-xs font-medium text-[#111111]">
+                <span>
+                  {summary.verifiedCount} of {summary.requiredCount} referrals completed
                 </span>
-                <span className="text-white">{summary.progressPercent}%</span>
+                <span>{summary.progressPercent}%</span>
               </div>
-              <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
                 <div
-                  className="h-full rounded-full bg-[#09C9AC] transition-all duration-500"
+                  className="h-full rounded-full bg-[#F5A000] transition-all duration-500"
                   style={{ width: `${summary.progressPercent}%` }}
                 />
               </div>
@@ -116,41 +116,39 @@ export function MemberReferralClient({
               <div className="mt-6">
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#09C9AC] px-7 py-4 text-sm font-bold text-[#092C2F] transition hover:bg-[#39E3C5]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-7 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
                 >
-                  Open Member Content Dashboard →
+                  Open member streaming dashboard →
                 </Link>
               </div>
             )}
 
             {/* Unique Referral Link + Social Share */}
-            <div className="mt-8 rounded-2xl border border-white/10 bg-[#092C2F]/80 p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">
-                Your Unique Invitation Link
-              </p>
+            <div className="mt-8 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6">
+              <p className="text-sm font-medium text-[#111111]">Your unique invitation link</p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row">
                 <input
                   type="text"
                   readOnly
                   value={link}
                   aria-label="Your unique referral link"
-                  className="w-full rounded-xl border border-white/15 bg-[#103F42] px-4 py-3 font-mono text-xs text-white outline-none"
+                  className="w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-xs text-[#111111] outline-none"
                 />
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="shrink-0 rounded-xl bg-[#09C9AC] px-5 py-3 text-sm font-bold text-[#092C2F] transition hover:bg-[#39E3C5]"
+                  className="inline-flex min-w-[114px] min-h-[44px] shrink-0 items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
                 >
-                  {copied ? 'Copied!' : 'Copy Link'}
+                  {copied ? 'Copied!' : 'Copy link'}
                 </button>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-wrap gap-2.5 text-xs">
                 <a
                   href={`https://wa.me/?text=${shareText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#103F42] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
                 >
                   Share to WhatsApp
                 </a>
@@ -158,7 +156,7 @@ export function MemberReferralClient({
                   href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#103F42] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
                 >
                   Share to Telegram
                 </a>
@@ -166,7 +164,7 @@ export function MemberReferralClient({
                   href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#103F42] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
                 >
                   Share to Facebook
                 </a>
@@ -174,7 +172,7 @@ export function MemberReferralClient({
                   href={`mailto:?subject=${encodeURIComponent(
                     'Join Slum Art Foundation Movement'
                   )}&body=${shareText}`}
-                  className="rounded-lg border border-white/15 bg-[#103F42] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
                 >
                   Share by Email
                 </a>
@@ -189,30 +187,26 @@ export function MemberReferralClient({
                 return (
                   <div
                     key={slot.slotNumber}
-                    className={`rounded-xl border p-5 ${
-                      verified
-                        ? 'border-[#09C9AC] bg-[#09C9AC]/10'
-                        : pending
-                        ? 'border-white/25 bg-[#092C2F]'
-                        : 'border-white/10 bg-[#092C2F]/50'
+                    className={`rounded-[8px] border p-5 ${
+                      verified ? 'border-[#F5A000] bg-white' : 'border-[#e5e7eb] bg-[#FAFAFA]'
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[11px] uppercase">
-                      <span className="text-white/70">REFERRAL 0{slot.slotNumber}</span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#525252]">Referral 0{slot.slotNumber}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
                           verified
-                            ? 'bg-[#09C9AC] text-[#092C2F]'
+                            ? 'bg-[#F5A000] text-[#111111]'
                             : pending
-                            ? 'bg-white/15 text-[#39E3C5]'
-                            : 'bg-white/10 text-white/60'
+                            ? 'bg-[#111111] text-white'
+                            : 'border border-[#e5e7eb] bg-white text-[#525252]'
                         }`}
                       >
-                        {verified ? 'VERIFIED' : pending ? 'AWAITING PAY' : 'PENDING'}
+                        {verified ? 'Verified' : pending ? 'Awaiting Pay' : 'Pending'}
                       </span>
                     </div>
-                    <p className="mt-3 font-display text-base font-bold text-white">{slot.displayName}</p>
-                    <p className="mt-1 font-mono text-[11px] text-white/60">
+                    <p className="mt-3 text-base font-medium text-[#111111]">{slot.displayName}</p>
+                    <p className="mt-1 text-xs text-[#525252]">
                       {slot.maskedEmail || 'Share link to invite'}
                     </p>
                   </div>
@@ -222,35 +216,35 @@ export function MemberReferralClient({
           </section>
 
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-2xl border border-white/10 bg-[#103F42] p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">Live Metrics</p>
+            <div className="rounded-[8px] border border-[#e5e7eb] bg-[#111111] p-6 text-white">
+              <p className="text-xs font-medium text-[#F5A000]">Live metrics</p>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl bg-[#092C2F] p-3">
-                  <dt className="font-mono text-[10px] uppercase text-white/60">Clicks</dt>
-                  <dd className="mt-1 font-display text-2xl font-bold text-white">{summary.totalClicks}</dd>
+                <div className="rounded-[6px] bg-[#171717] p-3">
+                  <dt className="text-[11px] text-white/60">Clicks</dt>
+                  <dd className="mt-1 text-2xl font-bold text-white">{summary.totalClicks}</dd>
                 </div>
-                <div className="rounded-xl bg-[#092C2F] p-3">
-                  <dt className="font-mono text-[10px] uppercase text-white/60">Signups</dt>
-                  <dd className="mt-1 font-display text-2xl font-bold text-white">{summary.registeredCount}</dd>
+                <div className="rounded-[6px] bg-[#171717] p-3">
+                  <dt className="text-[11px] text-white/60">Signups</dt>
+                  <dd className="mt-1 text-2xl font-bold text-white">{summary.registeredCount}</dd>
                 </div>
-                <div className="rounded-xl bg-[#092C2F] p-3">
-                  <dt className="font-mono text-[10px] uppercase text-[#39E3C5]">Paid</dt>
-                  <dd className="mt-1 font-display text-2xl font-bold text-[#09C9AC]">
+                <div className="rounded-[6px] bg-[#171717] p-3">
+                  <dt className="text-[11px] text-[#F5A000]">Paid</dt>
+                  <dd className="mt-1 text-2xl font-bold text-[#F5A000]">
                     {summary.verifiedCount}/3
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="rounded-2xl bg-[#F7F7F2] p-6 text-[#171B1B]">
-              <h2 className="font-display text-lg font-bold text-[#092C2F]">
+            <div className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6 text-[#111111]">
+              <h2 className="text-lg font-medium text-[#111111]">
                 What counts toward activation?
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-[#5D6B6C]">
+              <p className="mt-2 text-xs leading-5 text-[#525252]">
                 Only genuine accounts registered through your link whose ₦1,000 qualifying payment is
                 server-verified count toward unlocking your dashboard.
               </p>
-              <ul className="mt-4 space-y-2 text-xs text-[#171B1B]/85">
+              <ul className="mt-4 space-y-2 text-xs text-[#111111]">
                 <li>• Link clicks alone do not count</li>
                 <li>• Unpaid registrations stay Pending</li>
                 <li>• Duplicate or self-referred accounts are blocked</li>

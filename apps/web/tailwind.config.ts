@@ -5,25 +5,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        teal: {
-          brand: '#103F42',
-          deep: '#092C2F',
+        brand: {
+          yellow: '#F5A000',
+          yellowHover: '#E09200',
+          black: '#111111',
+          ink: '#171717',
+          white: '#FFFFFF',
+          surface: '#FFFFFF',
+          subtle: '#FAFAFA',
+          border: '#E5E7EB',
+          muted: '#525252',
         },
-        turquoise: {
-          DEFAULT: '#09C9AC',
-          light: '#39E3C5',
-        },
-        offwhite: '#F7F7F2',
-        charcoal: '#171B1B',
-        canvas: '#F7F7F2',
-        ink: '#171B1B',
+        canvas: '#FFFFFF',
+        ink: '#111111',
         amber: '#F5A000',
-        muted: '#5D6B6C',
+        muted: '#525252',
       },
       fontFamily: {
-        sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-space)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      borderRadius: {
+        sm: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
       },
     },
   },

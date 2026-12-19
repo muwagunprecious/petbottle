@@ -14,7 +14,7 @@ interface LandingConfig {
 }
 
 const DEFAULT_LANDING: LandingConfig = {
-  heroHeadline: 'MORE THAN CONTENT.\nA MOVEMENT YOU CAN BE PART OF.',
+  heroHeadline: 'More than content.\nA movement you can be part of.',
   heroSubtext:
     'Join a creative movement built around stories, culture, sustainable education, and a community of people making a difference.',
   heroImages: [
@@ -81,8 +81,8 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-[#092C2F]">
-      <BrandNav primaryHref="/register" primaryLabel="Join the Movement" />
+    <div className="min-h-screen bg-white text-[#111111]">
+      <BrandNav primaryHref="/register" primaryLabel="Join movement" />
       <LandingHero
         headline={siteCfg.heroHeadline}
         subtext={siteCfg.heroSubtext}

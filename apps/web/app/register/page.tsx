@@ -83,32 +83,30 @@ function RegisterForm() {
   }
 
   return (
-    <div className="min-h-screen bg-[#092C2F] text-white">
-      <BrandNav primaryHref="/login" primaryLabel="Member Login" />
-      <main className="container py-10 md:py-16">
-        <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#103F42] lg:grid-cols-12">
-          <div className="flex flex-col justify-between bg-[#092C2F] p-8 md:p-10 lg:col-span-5">
+    <div className="min-h-screen bg-white text-[#111111]">
+      <BrandNav primaryHref="/login" primaryLabel="Login" />
+      <main className="container py-12 md:py-16">
+        <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[8px] border border-[#e5e7eb] lg:grid-cols-12">
+          <div className="flex flex-col justify-between bg-[#111111] p-8 md:p-10 text-white lg:col-span-5">
             <div>
-              <span className="inline-block rounded-full bg-[#09C9AC]/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#39E3C5]">
-                Paid Membership · Step 1 of 4
-              </span>
-              <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-white">
+              <p className="text-sm font-medium text-[#F5A000]">Paid membership · Step 1 of 4</p>
+              <h1 className="mt-3 text-[31px] leading-[37px] font-medium text-white">
                 Enter the Slum Art Foundation Movement.
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-white/75">
+              <p className="mt-4 text-sm leading-6 text-white/75">
                 Register below, complete your qualifying ₦1,000 membership payment, then invite three
                 friends to unlock full access to our African cinema, documentaries, and task centre.
               </p>
 
               <div className="mt-6 space-y-3 text-xs">
-                <div className="rounded-xl border border-white/10 bg-[#103F42]/70 p-3.5">
-                  <p className="font-mono uppercase text-[#39E3C5]">Condition 01 · Qualifying Payment</p>
+                <div className="rounded-[8px] border border-white/15 bg-[#171717] p-4">
+                  <p className="font-medium text-[#F5A000]">Condition 01 · Qualifying payment</p>
                   <p className="mt-1 text-white/80">
                     Complete initial ₦1,000 membership checkout verified via Paystack.
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#103F42]/70 p-3.5">
-                  <p className="font-mono uppercase text-[#39E3C5]">Condition 02 · Three Paid Referrals</p>
+                <div className="rounded-[8px] border border-white/15 bg-[#171717] p-4">
+                  <p className="font-medium text-[#F5A000]">Condition 02 · Three paid referrals</p>
                   <p className="mt-1 text-white/80">
                     Share your unique link; once three referrals complete their ₦1,000 payment, your
                     content dashboard activates automatically.
@@ -119,42 +117,42 @@ function RegisterForm() {
 
             <p className="mt-8 text-xs text-white/60">
               By registering you agree to our{' '}
-              <Link href="/terms" className="underline hover:text-[#39E3C5]">
+              <Link href="/terms" className="underline hover:text-[#F5A000]">
                 Membership Terms
               </Link>{' '}
               and{' '}
-              <Link href="/privacy" className="underline hover:text-[#39E3C5]">
+              <Link href="/privacy" className="underline hover:text-[#F5A000]">
                 Privacy Policy
               </Link>
               .
             </p>
           </div>
 
-          <form onSubmit={onSubmit} className="p-8 md:p-10 lg:col-span-7 bg-[#F7F7F2] text-[#171B1B]">
-            <h2 className="font-display text-2xl font-bold">Create your member account</h2>
-            <p className="mt-1 text-sm text-[#5D6B6C]">
+          <form onSubmit={onSubmit} className="bg-white p-8 md:p-10 text-[#111111] lg:col-span-7">
+            <h2 className="text-[25px] leading-[30px] font-medium">Create your member account</h2>
+            <p className="mt-1.5 text-sm text-[#525252]">
               Already registered?{' '}
-              <Link href="/login" className="font-semibold text-[#103F42] underline underline-offset-4">
+              <Link href="/login" className="font-medium text-[#111111] underline underline-offset-4">
                 Sign in here
               </Link>
             </p>
 
             {referrerBanner && (
-              <div className="mt-4 rounded-xl border border-[#09C9AC] bg-[#09C9AC]/15 px-4 py-3 text-sm font-medium text-[#092C2F]">
+              <div className="mt-4 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#111111]">
                 {referrerBanner}
               </div>
             )}
 
             {error && (
-              <div className="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <div className="mt-4 rounded-[8px] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
                 {error}
               </div>
             )}
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="fullName" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
-                  Full Name
+                <label htmlFor="fullName" className="block text-sm text-[#111111]">
+                  Full name
                 </label>
                 <input
                   id="fullName"
@@ -163,13 +161,13 @@ function RegisterForm() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Adaobi Okafor"
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
-                  Email Address
+                <label htmlFor="email" className="block text-sm text-[#111111]">
+                  Email address
                 </label>
                 <input
                   id="email"
@@ -178,13 +176,13 @@ function RegisterForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="adaobi@example.com"
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
-                  Phone (Optional)
+                <label htmlFor="phone" className="block text-sm text-[#111111]">
+                  Phone (optional)
                 </label>
                 <input
                   id="phone"
@@ -192,12 +190,12 @@ function RegisterForm() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+234 800 000 0000"
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label htmlFor="country" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
+                <label htmlFor="country" className="block text-sm text-[#111111]">
                   Country
                 </label>
                 <input
@@ -205,12 +203,12 @@ function RegisterForm() {
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
+                <label htmlFor="password" className="block text-sm text-[#111111]">
                   Password (min 8 chars)
                 </label>
                 <input
@@ -221,13 +219,13 @@ function RegisterForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label htmlFor="referralCode" className="block text-xs font-mono uppercase tracking-wider text-[#103F42]">
-                  Referral Code (Optional)
+                <label htmlFor="referralCode" className="block text-sm text-[#111111]">
+                  Referral code (optional)
                 </label>
                 <input
                   id="referralCode"
@@ -235,7 +233,7 @@ function RegisterForm() {
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
                   placeholder="ABCD1234"
-                  className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-3 font-mono text-sm uppercase outline-none focus:border-[#09C9AC] focus:ring-2 focus:ring-[#09C9AC]/25"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm uppercase outline-none focus:border-[#111111]"
                 />
               </div>
             </div>
@@ -243,9 +241,9 @@ function RegisterForm() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-7 w-full rounded-xl bg-[#09C9AC] px-6 py-3.5 text-sm font-bold text-[#092C2F] transition hover:bg-[#39E3C5] disabled:opacity-60"
+              className="mt-7 inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
             >
-              {loading ? 'Creating Membership Account...' : 'Continue to ₦1,000 Checkout'}
+              {loading ? 'Creating membership account...' : 'Continue to ₦1,000 checkout'}
             </button>
           </form>
         </div>
@@ -256,7 +254,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#092C2F]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <RegisterForm />
     </Suspense>
   );

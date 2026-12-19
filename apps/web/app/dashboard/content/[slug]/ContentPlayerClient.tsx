@@ -86,13 +86,13 @@ export function ContentPlayerClient({
       <div className="mx-auto max-w-[1300px] px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#39E3C5] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#F5A000] hover:underline"
         >
           ← Back to Library
         </Link>
 
         {/* Player Frame */}
-        <div className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+        <div className="mt-4 overflow-hidden rounded-[8px] border border-white/15 bg-black">
           {playbackUrl ? (
             <video
               ref={videoRef}
@@ -109,12 +109,12 @@ export function ContentPlayerClient({
           ) : (
             <div className="relative aspect-video w-full overflow-hidden">
               <img src={cover} alt={item.title} className="h-full w-full object-cover opacity-60" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#092C2F]/60 p-6 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 p-6 text-center">
                 <button
                   type="button"
                   onClick={requestStream}
                   disabled={loadingStream}
-                  className="rounded-full bg-[#09C9AC] px-8 py-4 text-base font-bold text-[#092C2F] shadow-xl transition hover:bg-[#39E3C5] disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-7 text-sm font-medium text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
                 >
                   {loadingStream
                     ? 'Authorizing Protected Stream...'
@@ -123,7 +123,7 @@ export function ContentPlayerClient({
                     : '▶ Play Video'}
                 </button>
                 {streamError && (
-                  <p className="mt-4 rounded-xl bg-red-950/80 px-4 py-2 text-xs text-red-200 border border-red-400/30">
+                  <p className="mt-4 rounded-[6px] bg-red-950/90 px-4 py-2 text-xs text-red-200 border border-red-400/30">
                     {streamError}
                   </p>
                 )}
@@ -135,7 +135,7 @@ export function ContentPlayerClient({
         {/* Details */}
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase text-[#39E3C5]">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#F5A000]">
               <span>{item.category?.name || item.content_type}</span>
               <span>•</span>
               <span>{item.content_rating}</span>
@@ -153,7 +153,7 @@ export function ContentPlayerClient({
               )}
             </div>
 
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">
+            <h1 className="mt-3 text-[31px] leading-[37px] font-medium text-white">
               {item.title}
             </h1>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/80">
@@ -165,7 +165,7 @@ export function ContentPlayerClient({
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/15 bg-[#103F42] px-3 py-1 font-mono text-[11px] text-white/75"
+                    className="rounded-[4px] border border-white/15 bg-[#171717] px-3 py-1 text-xs text-white/75"
                   >
                     #{tag}
                   </span>
@@ -174,10 +174,8 @@ export function ContentPlayerClient({
             )}
           </div>
 
-          <aside className="rounded-2xl border border-white/10 bg-[#103F42] p-6 lg:col-span-4">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">
-              Related Releases
-            </h2>
+          <aside className="rounded-[8px] border border-white/15 bg-[#171717] p-6 lg:col-span-4">
+            <h2 className="text-xs font-medium text-[#F5A000]">Related Releases</h2>
             <div className="mt-4 space-y-3">
               {related.length === 0 ? (
                 <p className="text-xs text-white/60">More releases coming soon.</p>
@@ -186,18 +184,16 @@ export function ContentPlayerClient({
                   <Link
                     key={rel.id}
                     href={`/dashboard/content/${rel.slug}`}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#092C2F] p-2.5 transition hover:border-[#09C9AC]"
+                    className="flex items-center gap-3 rounded-[6px] border border-white/10 bg-[#111111] p-2.5 transition hover:border-[#F5A000]"
                   >
                     <img
                       src={rel.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
                       alt={rel.title}
-                      className="h-14 w-24 shrink-0 rounded-lg object-cover"
+                      className="h-14 w-24 shrink-0 rounded-[4px] object-cover"
                     />
                     <div className="min-w-0">
-                      <p className="font-display text-sm font-bold text-white truncate">{rel.title}</p>
-                      <p className="mt-0.5 font-mono text-[10px] uppercase text-[#39E3C5]">
-                        {rel.content_type}
-                      </p>
+                      <p className="text-sm font-medium text-white truncate">{rel.title}</p>
+                      <p className="mt-0.5 text-[11px] text-[#F5A000]">{rel.content_type}</p>
                     </div>
                   </Link>
                 ))

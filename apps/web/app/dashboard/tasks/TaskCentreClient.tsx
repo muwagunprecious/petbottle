@@ -36,13 +36,13 @@ interface TaskItem {
 }
 
 const STATUS_BADGES: Record<string, string> = {
-  NEW: 'bg-[#09C9AC] text-[#092C2F]',
-  IN_PROGRESS: 'bg-[#39E3C5]/20 text-[#39E3C5] border border-[#39E3C5]/40',
-  SUBMITTED: 'bg-sky-400/20 text-sky-200 border border-sky-400/40',
-  UNDER_REVIEW: 'bg-sky-400/20 text-sky-200 border border-sky-400/40',
-  APPROVED: 'bg-emerald-400/20 text-emerald-200 border border-emerald-400/40',
-  COMPLETED: 'bg-emerald-500 text-[#092C2F]',
-  REVISION_REQUIRED: 'bg-amber-400/20 text-amber-200 border border-amber-400/40',
+  NEW: 'bg-[#F5A000] text-[#111111]',
+  IN_PROGRESS: 'bg-white/15 text-[#F5A000] border border-[#F5A000]/40',
+  SUBMITTED: 'bg-white/15 text-white border border-white/25',
+  UNDER_REVIEW: 'bg-white/15 text-white border border-white/25',
+  APPROVED: 'bg-emerald-500 text-[#111111]',
+  COMPLETED: 'bg-emerald-500 text-[#111111]',
+  REVISION_REQUIRED: 'bg-red-500/20 text-red-200 border border-red-400/40',
 };
 
 export function TaskCentreClient({
@@ -125,16 +125,14 @@ export function TaskCentreClient({
       <div className="mx-auto max-w-[1300px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#39E3C5]">
-              Member Task Centre
-            </span>
-            <h1 className="mt-1 font-display text-3xl font-bold text-white">
+            <p className="text-sm font-medium text-[#F5A000]">Member Task Centre</p>
+            <h1 className="mt-1 text-[31px] leading-[37px] font-medium text-white">
               Campaign Assignments &amp; Submissions
             </h1>
           </div>
           <Link
             href="/dashboard"
-            className="rounded-xl border border-white/20 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#09C9AC] hover:text-[#39E3C5]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-white/25 px-4 text-xs text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
           >
             ← Back to Cinema
           </Link>
@@ -143,13 +141,13 @@ export function TaskCentreClient({
         {loading ? (
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-36 animate-pulse rounded-2xl bg-[#103F42]" />
+              <div key={n} className="h-36 animate-pulse rounded-[8px] bg-[#171717]" />
             ))}
           </div>
         ) : tasks.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-white/10 bg-[#103F42] p-12 text-center">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">All Caught Up</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-white">No active tasks assigned yet</h2>
+          <div className="mt-8 rounded-[8px] border border-white/15 bg-[#171717] p-12 text-center">
+            <p className="text-xs font-medium text-[#F5A000]">All Caught Up</p>
+            <h2 className="mt-2 text-2xl font-medium text-white">No active tasks assigned yet</h2>
             <p className="mt-2 text-sm text-white/75">
               When administrators assign creative missions or campaign tasks, they will appear here
               with clear deadlines and instructions.
@@ -169,28 +167,26 @@ export function TaskCentreClient({
                       setSelectedTaskId(item.task.id);
                       setFeedback(null);
                     }}
-                    className={`w-full rounded-2xl border p-5 text-left transition ${
+                    className={`w-full rounded-[8px] border p-5 text-left transition ${
                       selected
-                        ? 'border-[#09C9AC] bg-[#103F42] ring-2 ring-[#09C9AC]/30'
-                        : 'border-white/10 bg-[#103F42]/60 hover:border-white/25'
+                        ? 'border-[#F5A000] bg-[#171717]'
+                        : 'border-white/15 bg-[#171717]/70 hover:border-white/35'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        className={`rounded-[4px] px-2.5 py-0.5 text-[11px] font-medium ${
                           STATUS_BADGES[item.assignmentStatus] || 'bg-white/15 text-white'
                         }`}
                       >
                         {item.assignmentStatus.replace(/_/g, ' ')}
                       </span>
-                      <span className="font-mono text-[10px] uppercase text-white/60">
-                        Priority: {item.task.priority}
-                      </span>
+                      <span className="text-white/60">Priority: {item.task.priority}</span>
                     </div>
-                    <h2 className="mt-3 font-display text-lg font-bold text-white">{item.task.title}</h2>
+                    <h2 className="mt-3 text-lg font-medium text-white">{item.task.title}</h2>
                     <p className="mt-1 text-xs text-white/70 line-clamp-2">{item.task.description}</p>
                     {item.task.deadline && (
-                      <p className="mt-3 font-mono text-[11px] text-[#39E3C5]">
+                      <p className="mt-3 text-xs text-[#F5A000]">
                         Due {new Date(item.task.deadline).toLocaleDateString()}
                       </p>
                     )}
@@ -201,30 +197,26 @@ export function TaskCentreClient({
 
             {/* Active Task Detail + Submission Form */}
             {activeItem && (
-              <div className="space-y-6 rounded-2xl border border-white/10 bg-[#103F42] p-6 sm:p-8 lg:col-span-7">
+              <div className="space-y-6 rounded-[8px] border border-white/15 bg-[#171717] p-6 sm:p-8 lg:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs uppercase text-[#39E3C5]">
-                      Task Details
-                    </span>
+                    <span className="text-xs font-medium text-[#F5A000]">Task Details</span>
                     <span
-                      className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase ${
+                      className={`rounded-[4px] px-3 py-1 text-xs font-medium ${
                         STATUS_BADGES[activeItem.assignmentStatus] || 'bg-white/15 text-white'
                       }`}
                     >
                       {activeItem.assignmentStatus.replace(/_/g, ' ')}
                     </span>
                   </div>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-white">
+                  <h2 className="mt-2 text-2xl font-medium text-white">
                     {activeItem.task.title}
                   </h2>
                   <p className="mt-2 text-sm text-white/80">{activeItem.task.description}</p>
 
                   {activeItem.task.instructions && (
-                    <div className="mt-4 rounded-xl border border-white/10 bg-[#092C2F] p-4 text-sm text-white/85 whitespace-pre-wrap">
-                      <p className="mb-1 font-mono text-[11px] uppercase text-[#39E3C5]">
-                        Instructions
-                      </p>
+                    <div className="mt-4 rounded-[6px] border border-white/15 bg-[#111111] p-4 text-sm text-white/85 whitespace-pre-wrap">
+                      <p className="mb-1 text-xs font-medium text-[#F5A000]">Instructions</p>
                       {activeItem.task.instructions}
                     </div>
                   )}
@@ -236,7 +228,7 @@ export function TaskCentreClient({
                           href={activeItem.task.attachment_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-lg border border-white/20 bg-[#092C2F] px-3.5 py-2 text-xs font-semibold text-[#39E3C5]"
+                          className="rounded-[4px] border border-white/25 bg-[#111111] px-3.5 py-2 text-xs text-[#F5A000]"
                         >
                           Download Task Brief ↗
                         </a>
@@ -246,7 +238,7 @@ export function TaskCentreClient({
                           href={activeItem.task.media_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-lg border border-white/20 bg-[#092C2F] px-3.5 py-2 text-xs font-semibold text-[#39E3C5]"
+                          className="rounded-[4px] border border-white/25 bg-[#111111] px-3.5 py-2 text-xs text-[#F5A000]"
                         >
                           Open Reference Media ↗
                         </a>
@@ -260,9 +252,9 @@ export function TaskCentreClient({
                   activeItem.assignmentStatus !== 'APPROVED' && (
                     <form
                       onSubmit={handleSubmit}
-                      className="space-y-4 rounded-2xl bg-[#F7F7F2] p-6 text-[#171B1B]"
+                      className="space-y-4 rounded-[8px] border border-[#e5e7eb] bg-white p-6 text-[#111111]"
                     >
-                      <h3 className="font-display text-lg font-bold text-[#092C2F]">
+                      <h3 className="text-lg font-medium text-[#111111]">
                         {activeItem.assignmentStatus === 'REVISION_REQUIRED'
                           ? 'Submit Revised Work'
                           : 'Submit Your Completed Work'}
@@ -270,7 +262,7 @@ export function TaskCentreClient({
 
                       {feedback && (
                         <div
-                          className={`rounded-xl px-4 py-3 text-xs font-medium ${
+                          className={`rounded-[6px] px-4 py-3 text-xs font-medium ${
                             feedback.type === 'ok'
                               ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                               : 'bg-red-100 text-red-900 border border-red-300'
@@ -281,10 +273,7 @@ export function TaskCentreClient({
                       )}
 
                       <div>
-                        <label
-                          htmlFor="subText"
-                          className="block font-mono text-[11px] uppercase text-[#103F42]"
-                        >
+                        <label htmlFor="subText" className="block text-xs text-[#111111]">
                           Written Response / Notes
                         </label>
                         <textarea
@@ -293,15 +282,12 @@ export function TaskCentreClient({
                           value={submissionText}
                           onChange={(e) => setSubmissionText(e.target.value)}
                           placeholder="Describe your work, answers, or notes for the reviewer..."
-                          className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#09C9AC]"
+                          className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                         />
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="subLink"
-                          className="block font-mono text-[11px] uppercase text-[#103F42]"
-                        >
+                        <label htmlFor="subLink" className="block text-xs text-[#111111]">
                           External Link (Optional — Google Drive, Loom, YouTube, etc.)
                         </label>
                         <input
@@ -310,15 +296,12 @@ export function TaskCentreClient({
                           value={submissionLink}
                           onChange={(e) => setSubmissionLink(e.target.value)}
                           placeholder="https://..."
-                          className="mt-1.5 w-full rounded-xl border border-[#103F42]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#09C9AC]"
+                          className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#111111]"
                         />
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="subFiles"
-                          className="block font-mono text-[11px] uppercase text-[#103F42]"
-                        >
+                        <label htmlFor="subFiles" className="block text-xs text-[#111111]">
                           Upload Files (Max {Math.min(50, activeItem.task.max_file_mb)} MB · Formats:{' '}
                           {(activeItem.task.allowed_formats || []).join(', ')})
                         </label>
@@ -327,33 +310,31 @@ export function TaskCentreClient({
                           type="file"
                           multiple
                           onChange={(e) => setFiles(e.target.files)}
-                          className="mt-1.5 block w-full text-xs text-[#171B1B] file:mr-4 file:rounded-lg file:border-0 file:bg-[#103F42] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#09C9AC] hover:file:text-[#092C2F]"
+                          className="mt-1.5 block w-full text-xs text-[#111111] file:mr-4 file:rounded-[4px] file:border-0 file:bg-[#111111] file:px-4 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-[#F5A000] hover:file:text-[#111111]"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full rounded-xl bg-[#09C9AC] px-6 py-3.5 text-sm font-bold text-[#092C2F] transition hover:bg-[#39E3C5] disabled:opacity-60"
+                        className="inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
                       >
                         {submitting ? 'Uploading & Submitting...' : 'Submit Work for Review'}
                       </button>
                     </form>
                   )}
 
-                {/* Submission history + admin feedback */}
+                {/* Submission history */}
                 {activeItem.submissions.length > 0 && (
                   <div className="space-y-3 border-t border-white/10 pt-5">
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#39E3C5]">
-                      Submission History
-                    </h3>
+                    <h3 className="text-xs font-medium text-[#F5A000]">Submission History</h3>
                     {activeItem.submissions.map((sub) => (
                       <div
                         key={sub.id}
-                        className="rounded-xl border border-white/10 bg-[#092C2F] p-4 text-xs"
+                        className="rounded-[6px] border border-white/15 bg-[#111111] p-4 text-xs"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-bold text-[#39E3C5]">
+                          <span className="font-medium text-[#F5A000]">
                             {sub.submission_status.replace(/_/g, ' ')}
                           </span>
                           <span className="text-white/55">
@@ -368,7 +349,7 @@ export function TaskCentreClient({
                             href={sub.submission_link}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 inline-block text-[#39E3C5] underline"
+                            className="mt-1 inline-block text-[#F5A000] underline"
                           >
                             {sub.submission_link}
                           </a>
@@ -379,10 +360,8 @@ export function TaskCentreClient({
                           </p>
                         )}
                         {sub.reviewer_feedback && (
-                          <div className="mt-3 rounded-lg border border-[#09C9AC]/30 bg-[#103F42] p-3">
-                            <p className="font-mono text-[10px] uppercase text-[#39E3C5]">
-                              Reviewer Feedback
-                            </p>
+                          <div className="mt-3 rounded-[6px] border border-[#F5A000]/40 bg-[#171717] p-3">
+                            <p className="text-[11px] font-medium text-[#F5A000]">Reviewer Feedback</p>
                             <p className="mt-1 text-white">{sub.reviewer_feedback}</p>
                           </div>
                         )}
