@@ -140,53 +140,95 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 5: FOUR SIMPLE STEPS WITH SLUM CHILDREN PHOTOS */}
+      {/* SECTION 5: FOUR SIMPLE STEPS PROGRESSION */}
       <section id="how-it-works" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container">
-          <div className="max-w-xl">
-            <p className="text-sm font-medium text-[#F5A000]">Takes under 2 minutes</p>
-            <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
-              One small gift. Three friends. A school rises.
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-xl">
+              <p className="text-sm font-medium text-[#F5A000]">Takes under 2 minutes</p>
+              <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+                One small gift. Three friends. A school rises.
+              </h2>
+            </div>
+            <Link
+              href="/join-movement"
+              className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+            >
+              Start Step 1 →
+            </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-4">
+          <div className="relative mt-10 grid gap-5 md:grid-cols-4">
             {[
               {
-                step: '1. Donate ₦1,000',
+                num: '01',
+                title: 'Donate ₦1,000',
                 desc: 'Give ₦1,000/month or ₦12,000/year.',
-                img: '/slumart-ui/steps/step-1.jpg',
+                cue: '₦1,000 · Initial Gift',
+                active: true,
               },
               {
-                step: '2. Invite 3',
-                desc: 'Share your link with caring friends.',
-                img: '/slumart-ui/steps/step-4.jpg',
+                num: '02',
+                title: 'Invite 3 Friends',
+                desc: 'Get your personal invite link right away.',
+                cue: 'Share WhatsApp Link',
+                active: false,
               },
               {
-                step: '3. Friends Donate',
-                desc: '3 friends donate ₦1,000 each.',
-                img: '/slumart-ui/steps/step-3.jpg',
+                num: '03',
+                title: '3 Friends Donate',
+                desc: 'Each friend gives ₦1,000 through your link.',
+                cue: '1 ✓ · 2 ✓ · 3 ✓',
+                active: false,
               },
               {
-                step: '4. Watch & Care',
-                desc: 'Movies & community tasks open.',
-                img: '/slumart-ui/steps/step-2.jpg',
+                num: '04',
+                title: 'Unlock & Build',
+                desc: 'Videos & tasks open. Schools rise.',
+                cue: 'Account Unlocked',
+                active: true,
               },
-            ].map((item) => (
+            ].map((item, idx) => (
               <div
-                key={item.step}
-                className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white"
+                key={item.num}
+                className={`relative flex flex-col justify-between rounded-[8px] border p-6 ${
+                  item.active
+                    ? 'border-[#F5A000] bg-[#FAFAFA]'
+                    : 'border-[#e5e7eb] bg-white'
+                }`}
               >
-                <div className="aspect-[4/3] w-full bg-[#FAFAFA]">
-                  <img
-                    src={item.img}
-                    alt={item.step}
-                    className="h-full w-full object-cover object-top"
-                  />
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-sm font-bold text-[#F5A000]">
+                      {item.num}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                      Step {item.num}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-xl font-bold text-[#111111]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525252]">{item.desc}</p>
                 </div>
-                <div className="p-4">
-                  <h3 className="text-lg font-medium text-[#111111]">{item.step}</h3>
-                  <p className="mt-1 text-sm text-[#525252]">{item.desc}</p>
+
+                <div className="mt-6 flex items-center justify-between border-t border-[#e5e7eb] pt-4">
+                  <span
+                    className={`rounded-[4px] px-2.5 py-1 text-xs font-medium ${
+                      item.active
+                        ? 'bg-[#F5A000] text-[#111111]'
+                        : 'bg-[#111111] text-white'
+                    }`}
+                  >
+                    {item.cue}
+                  </span>
+                  {idx < 3 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden md:inline-flex text-sm font-bold text-[#F5A000]"
+                    >
+                      Next →
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
