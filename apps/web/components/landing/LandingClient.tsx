@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { JoinNoticeModal } from '@/components/JoinNoticeModal';
+import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 
 export interface PublicContentPreviewItem {
   id: string;
@@ -368,6 +369,9 @@ export function LandingSections({
           </div>
         </div>
       </section>
+
+      {/* GLIDING COLLAGE PORTRAITS MARKETPLACE */}
+      <CollageGlideSection />
 
       {/* SECTION 9: FINAL PHOTO + YELLOW CTA */}
       <section className="bg-[#F5A000] py-[64px] text-[#111111]">

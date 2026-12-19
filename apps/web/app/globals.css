@@ -130,6 +130,20 @@ textarea {
   will-change: transform;
 }
 
+@keyframes collage-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.collage-glide-track {
+  animation: collage-glide 48s linear infinite;
+  will-change: transform;
+}
+
 @keyframes sa-bird-soar-a {
   0% { transform: translate3d(-52px, 20px, 0) rotate(var(--r, -8deg)) scaleY(1); opacity: 0; }
   12% { opacity: 0.9; }
@@ -153,7 +167,8 @@ textarea {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
   }
-  .hero-glide-slow {
+  .hero-glide-slow,
+  .collage-glide-track {
     animation: none !important;
     transform: none !important;
   }

@@ -30,8 +30,8 @@ export function BrandNav({
 
   const navLinks = [
     { href: '/#story', label: 'The Story' },
-    { href: '/#mission', label: 'Mission' },
     { href: '/#content', label: 'The Content' },
+    { href: '/#collages', label: 'Collages' },
     { href: '/#how-it-works', label: 'How It Works' },
     { href: '/donate', label: 'Donate' },
   ];
