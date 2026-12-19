@@ -6,27 +6,23 @@ import { useState } from 'react';
 
 const DONATION_TIERS = [
   {
-    usd: '$1',
     naira: 1500,
-    title: 'Donate $1',
+    title: 'Donate ₦1,500',
     desc: 'Donate toward Guinness history & classroom supplies',
   },
   {
-    usd: '$5',
     naira: 7500,
-    title: 'Donate $5',
+    title: 'Donate ₦7,500',
     desc: 'Donate 5 youth sketchbooks & drawing pencils',
   },
   {
-    usd: '$10',
     naira: 15000,
-    title: 'Donate $10',
+    title: 'Donate ₦15,000',
     desc: 'Donate archival paints, brushes & mentor sessions',
   },
   {
-    usd: '$25',
     naira: 37500,
-    title: 'Donate $25',
+    title: 'Donate ₦37,500',
     desc: 'Donate a full student kit & hardcover edition',
   },
 ] as const;
@@ -70,7 +66,7 @@ export function ComicRecordSection() {
           </p>
 
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">
-            This 28-page graphic novel celebrates Nigerian children&apos;s dreams and creativity. Every $1 contribution supports our mission to build 36 PET Bottle Schools, providing education, creative materials, and daily meals for underserved children.
+            This 28-page graphic novel celebrates Nigerian children&apos;s dreams and creativity. Every donation supports our mission to build 36 PET Bottle Schools, providing education, creative materials, and daily meals for underserved children.
           </p>
 
           {/* Donation Tier Card */}
@@ -85,7 +81,7 @@ export function ComicRecordSection() {
                 const active = idx === selectedIdx;
                 return (
                   <button
-                    key={tier.usd}
+                    key={tier.naira}
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
                     className={`rounded-xl border p-3.5 text-center transition-all ${
@@ -94,7 +90,7 @@ export function ComicRecordSection() {
                         : 'border-white/10 bg-[#171B28] hover:border-white/25'
                     }`}
                   >
-                    <p className="text-xl font-extrabold text-[#F59E0B]">{tier.usd}</p>
+                    <p className="text-xl font-extrabold text-[#F59E0B]">₦{tier.naira.toLocaleString('en-NG')}</p>
                     <p className="mt-1 text-xs font-bold text-white">{tier.title}</p>
                     <p className="mt-1.5 text-[11px] leading-4 text-white/55">{tier.desc}</p>
                   </button>
@@ -107,7 +103,7 @@ export function ComicRecordSection() {
                 href={`/donate?amount=${selected.naira}`}
                 className="flex h-12 flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-6 text-sm font-extrabold text-[#111216] shadow-[0_8px_28px_rgba(245,158,11,0.35)] transition-transform hover:scale-[1.01]"
               >
-                Donate {selected.usd} Now (₦{selected.naira.toLocaleString('en-NG')})
+                Donate ₦{selected.naira.toLocaleString('en-NG')} Now
               </Link>
               <Link
                 href="/donate"

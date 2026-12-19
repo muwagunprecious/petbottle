@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { SlumArtLogo } from './SlumArtLogo';
-import { JoinMovementModal } from '@/components/JoinMovementModal';
+import { JoinMovementLink } from '@/components/JoinMovementLink';
 
 type BirdSpec = {
   x: string;
@@ -16,7 +16,6 @@ type BirdSpec = {
 };
 
 const BIRDS: BirdSpec[] = [
-  // Upper-right soaring flock
   { x: '42%', y: '13%', s: 0.95, r: -10, delay: '0s', dur: '11s', lane: 'a', mobile: true },
   { x: '49%', y: '9%', s: 0.75, r: -6, delay: '-3.2s', dur: '13s', lane: 'b' },
   { x: '54%', y: '18%', s: 0.88, r: -8, delay: '-1.5s', dur: '10.5s', lane: 'a', mobile: true },
@@ -29,13 +28,9 @@ const BIRDS: BirdSpec[] = [
   { x: '86%', y: '14%', s: 0.82, r: 10, delay: '-4.8s', dur: '11.8s', lane: 'b' },
   { x: '90%', y: '20%', s: 1.0, r: -8, delay: '-2.7s', dur: '10.8s', lane: 'a', mobile: true },
   { x: '16%', y: '26%', s: 0.76, r: -12, delay: '-5.5s', dur: '13.5s', lane: 'b' },
-
-  // Upper-left crossing birds
   { x: '10%', y: '17%', s: 0.82, r: 8, delay: '-0.8s', dur: '12.2s', lane: 'a', mobile: true },
   { x: '20%', y: '13%', s: 0.9, r: -8, delay: '-4.2s', dur: '10.6s', lane: 'b' },
   { x: '28%', y: '20%', s: 0.74, r: 6, delay: '-2.9s', dur: '11.4s', lane: 'a', mobile: true },
-
-  // Lower-left to center ascending flock
   { x: '18%', y: '70%', s: 0.92, r: -10, delay: '-1.4s', dur: '10.4s', lane: 'a' },
   { x: '24%', y: '76%', s: 1.02, r: -6, delay: '-3.6s', dur: '11.6s', lane: 'b', mobile: true },
   { x: '31%', y: '66%', s: 0.85, r: -14, delay: '-0.3s', dur: '9.6s', lane: 'a' },
@@ -57,7 +52,6 @@ export function BrandBanner() {
           'radial-gradient(circle at 20% 25%, rgba(245,158,11,0.09), transparent 45%), radial-gradient(circle at 80% 70%, rgba(234,88,12,0.07), transparent 45%)',
       }}
     >
-      {/* Moving silhouette birds soaring across the sky */}
       {BIRDS.map((b, i) => (
         <svg
           key={i}
@@ -83,12 +77,10 @@ export function BrandBanner() {
         </svg>
       ))}
 
-      {/* Subtle golden sparkles */}
       <span className="pointer-events-none absolute left-[10%] top-[18%] h-1.5 w-1.5 rounded-full bg-amber-400/80" />
       <span className="pointer-events-none absolute right-[8%] top-[54%] h-2 w-2 rounded-full bg-amber-500/70" />
       <span className="pointer-events-none absolute left-[44%] top-[14%] h-1.5 w-1.5 rounded-full bg-amber-400/60" />
 
-      {/* Real human hands rising out of the ocean wave Horizon */}
       <div className="pointer-events-none absolute -bottom-1 left-[0%] z-10 w-20 sm:bottom-2 sm:left-[3%] sm:w-28 md:left-[6%] md:w-36 lg:left-[8%] lg:w-44 xl:left-[12%] xl:w-48">
         <Image
           src="/slumart-ui/hand-left.png"
@@ -119,7 +111,7 @@ export function BrandBanner() {
         </div>
 
         <div className="mt-8 flex w-full max-w-[320px] items-center justify-center sm:mt-14 sm:max-w-none">
-          <JoinMovementModal
+          <JoinMovementLink
             label="Join the Guinness World Record"
             className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-7 py-3 text-sm font-extrabold text-[#111216] shadow-[0_14px_34px_rgba(234,88,12,0.34)] transition-transform hover:scale-[1.02] sm:w-auto sm:px-9"
           />

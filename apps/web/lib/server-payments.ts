@@ -148,13 +148,66 @@ export async function initializeArtworkCheckout(params: {
   return { authorizationUrl: json.data.authorization_url as string, reference };
 }
 
+export async function initializeMembershipCheckout(params: {
+  profileId: string;
+  email: string;
+  fullName: string;
+  plan: 'monthly' | 'yearly';
+  amountKobo: number;
+  appUrl: string;
+}) {
+  const shortId = params.profileId.replace(/-/g, '').slice(0, 12);
+  const reference = `BBM-${shortId}-${Date.now().toString(36)}`;
+  const paymentType = params.plan === 'yearly' ? 'yearly' : 'initial';
+
+  const res = await fetch('https://api.paystack.co/transaction/initialize', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${paystackSecret()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: params.email,
+      amount: params.amountKobo,
+      currency: 'NGN',
+      reference,
+      callback_url: `${params.appUrl}/referral?verify=1&reference=${encodeURIComponent(reference)}`,
+      metadata: {
+        type: 'membership',
+        user_id: params.profileId,
+        payment_type: paymentType,
+        plan: params.plan,
+        full_name: params.fullName,
+      },
+    }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.status || !json?.data?.authorization_url) {
+    throw new Error(json?.message || 'Could not start membership payment.');
+  }
+  return { authorizationUrl: json.data.authorization_url as string, reference, paymentType };
+}
+
+export async function handleMembershipRefund(reference: string) {
+  const db = serviceClient();
+  await db.rpc('bb_handle_membership_refund', { p_reference: reference });
+  await db.from('audit_logs').insert({
+    action: 'membership.payment_refunded',
+    entity_type: 'membership_payments',
+    metadata: { reference },
+  });
+}
+
 export type ConfirmResult =
-  | { ok: true; kind: 'registration' | 'donation' | 'artwork'; referralCode: string | null; alreadyConfirmed: boolean }
+  | {
+      ok: true;
+      kind: 'registration' | 'donation' | 'artwork' | 'membership';
+      referralCode: string | null;
+      alreadyConfirmed: boolean;
+      status?: string;
+    }
   | { ok: false; reason: string };
 
 /**
  * Asks Paystack (never trusts the browser) whether `reference` was paid, then
- * confirms either the campaign registration or one-off donation in Supabase.
+ * confirms the membership payment, registration, artwork order, or one-off donation.
  * Idempotent: safe to call from the redirect page AND the webhook.
  */
 export async function verifyAndConfirm(reference: string): Promise<ConfirmResult> {
@@ -167,6 +220,41 @@ export async function verifyAndConfirm(reference: string): Promise<ConfirmResult
   if (!res.ok || !json?.status || !tx) return { ok: false, reason: 'Transaction not found at Paystack.' };
   if (tx.status !== 'success') return { ok: false, reason: `Payment is ${tx.status}.` };
   if (tx.currency !== 'NGN') return { ok: false, reason: 'Unexpected currency.' };
+
+  if (tx.metadata?.type === 'membership' && typeof tx.metadata?.user_id === 'string') {
+    const amountKobo = Number(tx.amount);
+    if (!Number.isFinite(amountKobo) || amountKobo < 100000) {
+      return { ok: false, reason: 'Payment amount is below the ₦1,000 qualifying threshold.' };
+    }
+    const db = serviceClient();
+    const { data, error } = await db.rpc('bb_confirm_membership_payment', {
+      p_user_id: tx.metadata.user_id,
+      p_reference: reference,
+      p_amount: amountKobo,
+      p_payment_type: typeof tx.metadata?.payment_type === 'string' ? tx.metadata.payment_type : 'initial',
+      p_metadata: {
+        channel: tx.channel ?? null,
+        paid_at: tx.paid_at ?? null,
+        gateway_response: tx.gateway_response ?? null,
+        plan: tx.metadata?.plan ?? 'monthly',
+      },
+    });
+    if (error) return { ok: false, reason: error.message };
+    await db.from('audit_logs').insert({
+      actor_id: tx.metadata.user_id,
+      action: 'membership.payment_verified',
+      entity_type: 'membership_payments',
+      entity_id: data?.payment_id ?? null,
+      metadata: { reference, amountKobo, status: data?.access_status ?? null },
+    });
+    return {
+      ok: true,
+      kind: 'membership',
+      referralCode: data?.referral_code ?? null,
+      alreadyConfirmed: !!data?.already_confirmed,
+      status: data?.access_status ?? undefined,
+    };
+  }
 
   if (tx.metadata?.type === 'artwork' && typeof tx.metadata?.order_id === 'string') {
     const { data, error } = await serviceClient().rpc('confirm_artwork_order', {

@@ -1,124 +1,41 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { SlumArtLogo } from './SlumArtLogo';
 
-type CrowdSpec = {
-  src: string;
-  ml: string;
-  bob: string;
-  size: string;
-  phoneVariant: 0 | 1 | 2;
-  shootLabel?: string;
-  shootDelay?: string;
-};
-
-const CROWD_MEMBERS: CrowdSpec[] = [
-  { src: '/slumart-ui/peeps/peep-1.svg', ml: '0px', bob: 'sa-bob-a', size: 'h-[112px] sm:h-[168px] md:h-[185px]', phoneVariant: 0, shootLabel: '+$2', shootDelay: '0s' },
-  { src: '/slumart-ui/peeps/peep-2.svg', ml: '-18px', bob: 'sa-bob-b', size: 'h-[118px] sm:h-[176px] md:h-[195px]', phoneVariant: 1 },
-  { src: '/slumart-ui/peeps/peep-3.svg', ml: '-16px', bob: 'sa-bob-a', size: 'h-[114px] sm:h-[170px] md:h-[188px]', phoneVariant: 2, shootLabel: '+$5', shootDelay: '1.1s' },
-  { src: '/slumart-ui/peeps/peep-4.svg', ml: '-14px', bob: 'sa-bob-b', size: 'h-[116px] sm:h-[174px] md:h-[192px]', phoneVariant: 0, shootLabel: '+$2', shootDelay: '2.0s' },
-  { src: '/slumart-ui/peeps/peep-5.svg', ml: '18px', bob: 'sa-bob-a', size: 'h-[115px] sm:h-[172px] md:h-[190px]', phoneVariant: 1, shootLabel: '+$10', shootDelay: '0.5s' },
-  { src: '/slumart-ui/peeps/peep-6.svg', ml: '-10px', bob: 'sa-bob-b', size: 'h-[118px] sm:h-[176px] md:h-[194px]', phoneVariant: 2, shootLabel: '+$2', shootDelay: '1.6s' },
-  { src: '/slumart-ui/peeps/peep-7.svg', ml: '-8px', bob: 'sa-bob-a', size: 'h-[113px] sm:h-[168px] md:h-[186px]', phoneVariant: 0 },
-  { src: '/slumart-ui/peeps/peep-8.svg', ml: '20px', bob: 'sa-bob-b', size: 'h-[118px] sm:h-[176px] md:h-[194px]', phoneVariant: 1, shootLabel: '+$2', shootDelay: '0.8s' },
-  { src: '/slumart-ui/peeps/peep-9.svg', ml: '-16px', bob: 'sa-bob-a', size: 'h-[114px] sm:h-[170px] md:h-[188px]', phoneVariant: 2, shootLabel: '+$10', shootDelay: '2.3s' },
-  { src: '/slumart-ui/peeps/peep-10.svg', ml: '-14px', bob: 'sa-bob-b', size: 'h-[116px] sm:h-[174px] md:h-[192px]', phoneVariant: 0, shootLabel: '+$2', shootDelay: '1.4s' },
-];
-
-/** Hand-drawn Open-Peeps-styled smartphone + fingers overlay so every character visibly holds a phone */
-function PhoneInHandsSvg({ variant }: { variant: 0 | 1 | 2 }) {
-  const tilt = variant === 0 ? '-rotate-6' : variant === 1 ? 'rotate-6' : 'rotate-0';
-  return (
-    <svg
-      viewBox="0 0 80 72"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none absolute bottom-0 left-1/2 z-20 h-[35%] w-[38%] -translate-x-1/2 ${tilt} drop-shadow-[0_2px_6px_rgba(250,204,21,0.45)]`}
-    >
-      {/* Left hand holding phone */}
-      <path
-        d="M14 48 C18 40 24 38 28 42 L28 58 L16 62 Z"
-        fill="#FFFFFF"
-        stroke="#000000"
-        strokeWidth="3.2"
-        strokeLinejoin="round"
-      />
-      {/* Smartphone body */}
-      <rect
-        x="24"
-        y="12"
-        width="32"
-        height="50"
-        rx="6"
-        fill="#11131A"
-        stroke="#FFFFFF"
-        strokeWidth="2.6"
-      />
-      {/* Glowing amber donation screen */}
-      <rect x="28" y="18" width="24" height="36" rx="2.5" fill="#FEF08A" />
-      <rect x="30" y="21" width="20" height="30" rx="1.5" fill="#F59E0B" fillOpacity="0.35" />
-      {/* Mini $2 coin inside phone screen */}
-      <circle cx="40" cy="35" r="7" fill="#F59E0B" />
-      <path d="M40 31V39M38 33.5C38 32.6 39 32 40 32C41.2 32 42 32.7 42 33.5C42 34.4 41 34.8 40 35C39 35.2 38 35.6 38 36.5C38 37.3 38.9 38 40 38C41.1 38 42 37.3 42 36.4" stroke="#11131A" strokeWidth="1.5" strokeLinecap="round" />
-      {/* Right hand / thumb */}
-      <path
-        d="M66 48 C62 39 55 37 51 42 L52 57 L64 62 Z"
-        fill="#FFFFFF"
-        stroke="#000000"
-        strokeWidth="3.2"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/** Star + +$2 burst shooting straight out of a character's smartphone toward SLUM ART FOUNDATION */
-function PhoneStarShooter({ label, delay }: { label: string; delay: string }) {
-  return (
-    <div
-      style={{ '--delay': delay } as React.CSSProperties}
-      className="sa-phone-shoot pointer-events-none absolute bottom-[48%] left-1/2 z-30 flex -translate-x-1/2 flex-col items-center"
-    >
-      {/* +$2 / +$10 glowing pill */}
-      <span className="rounded-full border border-amber-300/90 bg-[#090B12]/95 px-2 py-0.5 text-[10px] font-black text-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.8)] sm:px-2.5 sm:text-xs">
-        {label}
-      </span>
-      {/* Sparkling golden 4-point star trail */}
-      <div className="mt-1 flex items-center gap-1.5">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FACC15" className="drop-shadow-[0_0_6px_rgba(250,204,21,0.9)]">
-          <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-        </svg>
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-200 shadow-[0_0_8px_#FEF08A]" />
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="#FEF08A">
-          <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 function CrowdStrip() {
+  const documentaryPhotos = [
+    {
+      src: '/campaign/WhatsApp Image 2026-12-13 at 8.53.39 PM.jpeg',
+      alt: 'Adetunwase Adenle and the PET-bottle school campaign team',
+      position: 'object-[50%_35%]',
+    },
+    {
+      src: '/slumart-ui/pet-school-unveiling.jpg',
+      alt: 'Community members at the Slum Art Bottle School unveiling',
+      position: 'object-[50%_45%]',
+    },
+    {
+      src: '/campaign/WhatsApp Image 2026-12-13 at 8.52.58 PM.jpeg',
+      alt: 'The moving PET-bottle house vehicle',
+      position: 'object-[50%_50%]',
+    },
+  ];
+
   return (
-    <div className="flex shrink-0 items-end px-4 sm:px-8">
-      {CROWD_MEMBERS.map((person, idx) => (
-        <div
-          key={idx}
-          style={{ marginLeft: person.ml }}
-          className={`relative shrink-0 ${person.bob}`}
-        >
-          {person.shootLabel && (
-            <PhoneStarShooter label={person.shootLabel} delay={person.shootDelay || '0s'} />
-          )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={person.src}
-            alt=""
-            aria-hidden="true"
-            className={`${person.size} w-auto select-none object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]`}
+    <div className="grid w-[min(1000px,95vw)] shrink-0 grid-cols-3 gap-2 px-4 sm:gap-3 sm:px-8">
+      {documentaryPhotos.map((photo) => (
+        <div key={photo.src} className="relative h-32 overflow-hidden rounded-t-xl border border-white/10 bg-[#121520] sm:h-44 md:h-52">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 640px) 33vw, 300px"
+            className={`object-cover ${photo.position}`}
           />
-          <PhoneInHandsSvg variant={person.phoneVariant} />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090B12]/55 via-transparent to-transparent" />
         </div>
       ))}
     </div>

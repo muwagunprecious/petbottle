@@ -131,20 +131,6 @@ export function MentorshipSupportSection() {
       }}
     >
       <style jsx global>{`
-        @keyframes sa-boy-float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-6px); }
-        }
-        @keyframes sa-sun-pulse {
-          0%, 100% { box-shadow: 0 0 65px rgba(245,158,11,0.34), inset 0 0 36px rgba(254,240,138,0.35); }
-          50% { box-shadow: 0 0 92px rgba(245,158,11,0.5), inset 0 0 48px rgba(254,240,138,0.5); }
-        }
-        .sa-boy-breathe {
-          animation: sa-boy-float 4.2s ease-in-out infinite;
-        }
-        .sa-sun-orb {
-          animation: sa-sun-pulse 4.8s ease-in-out infinite;
-        }
       `}</style>
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-[1.08fr_0.96fr_0.86fr] lg:gap-6">
@@ -232,27 +218,21 @@ export function MentorshipSupportSection() {
           </div>
         </div>
 
-        {/* Center: Glowing Sun Orb + Animated Smiling Boy Exact Replica */}
+        {/* Center: Documentary portrait of the mentorship community */}
         <div className="order-2 relative flex items-end justify-center pt-2 lg:order-2 lg:pt-0">
-          <div className="relative flex h-[320px] w-[320px] items-end justify-center sm:h-[390px] sm:w-[390px]">
-            {/* Warm Amber Sun Sphere */}
-            <div
-              aria-hidden="true"
-              className="sa-sun-orb absolute inset-x-3 top-0 bottom-8 rounded-full bg-gradient-to-b from-[#FBBF24] via-[#F59E0B] to-[#EA580C]"
+          <figure className="relative h-[320px] w-[320px] overflow-hidden rounded-[48%_48%_18px_18px] border border-white/10 bg-[#121520] shadow-[0_28px_70px_rgba(0,0,0,0.48)] sm:h-[390px] sm:w-[390px]">
+            <Image
+              src="/slumart-ui/pet-school-kids.jpg"
+              alt="Children learning together at the Slum Art PET Bottle School"
+              fill
+              sizes="(max-width: 640px) 320px, 390px"
+              className="object-cover object-[54%_50%]"
             />
-
-            {/* Animated Boy Cutout positioned in lower portion of the orb just like reference */}
-            <div className="sa-boy-breathe relative z-10 w-[155px] sm:w-[184px]">
-              <Image
-                src="/slumart-ui/mentorship-boy.png"
-                alt="Smiling child student of Slum Art PET Bottle School in Ijora Badia"
-                width={330}
-                height={594}
-                sizes="(max-width: 640px) 155px, 184px"
-                className="h-auto w-full select-none object-contain drop-shadow-[0_16px_26px_rgba(9,11,18,0.6)]"
-              />
-            </div>
-          </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080A10]/75 via-transparent to-transparent" />
+            <figcaption className="absolute bottom-4 left-4 right-4 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-white/85">
+              Ijora Badia · Learning Together
+            </figcaption>
+          </figure>
         </div>
 
         {/* Right: Mentorship and support Giant Typography */}

@@ -1,25 +1,95 @@
 import { NextResponse } from 'next/server';
-import { verifyAndConfirm, verifyPaystackSignature } from '@/lib/server-payments';
+import { handleMembershipRefund, serviceClient, verifyAndConfirm, verifyPaystackSignature } from '@/lib/server-payments';
 
+/**
+ * Paystack server-to-server webhook.
+ * HMAC-SHA512 signed, persisted in payment_webhook_events for idempotency,
+ * and handles charge.success plus refund/dispute events.
+ */
 export async function POST(request: Request) {
   const raw = await request.text();
-  if (!verifyPaystackSignature(raw, request.headers.get('x-paystack-signature'))) {
-    return NextResponse.json({ error: 'Invalid signature.' }, { status: 401 });
+  const signature = request.headers.get('x-paystack-signature');
+
+  if (!verifyPaystackSignature(raw, signature)) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
   }
-  let event: any;
+
+  let event: { event?: string; data?: { reference?: string; transaction_reference?: string } };
   try {
     event = JSON.parse(raw);
   } catch {
-    return NextResponse.json({ error: 'Bad payload.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
   }
-  if (event?.event === 'charge.success' && typeof event?.data?.reference === 'string') {
-    // Re-verified with Paystack; confirmation is idempotent so repeated deliveries are harmless.
-    const result = await verifyAndConfirm(event.data.reference);
-    if (!result.ok) {
-      console.error('webhook confirm failed', event.data.reference, result.reason);
-      // 500 makes Paystack retry later.
-      return NextResponse.json({ error: result.reason }, { status: 500 });
+
+  const eventType = event?.event || 'unknown';
+  const ref = event?.data?.reference || event?.data?.transaction_reference;
+  const db = serviceClient();
+
+  if (typeof ref === 'string' && ref.length > 0) {
+    const eventRef = `${eventType}:${ref}`;
+    const { data: existing } = await db
+      .from('payment_webhook_events')
+      .select('id, processing_status')
+      .eq('provider', 'paystack')
+      .eq('event_reference', eventRef)
+      .maybeSingle();
+
+    if (existing?.processing_status === 'processed') {
+      return NextResponse.json({ received: true, idempotent: true });
+    }
+
+    if (!existing) {
+      await db.from('payment_webhook_events').insert({
+        provider: 'paystack',
+        event_reference: eventRef,
+        event_type: eventType,
+        payload: event,
+        processing_status: 'processing',
+        attempts: 1,
+      });
+    }
+
+    try {
+      if (eventType === 'charge.success') {
+        const result = await verifyAndConfirm(ref);
+        await db
+          .from('payment_webhook_events')
+          .update({
+            processing_status: result.ok ? 'processed' : 'failed',
+            last_error: result.ok ? null : result.reason,
+            processed_at: new Date().toISOString(),
+          })
+          .eq('provider', 'paystack')
+          .eq('event_reference', eventRef);
+        if (!result.ok) {
+          return NextResponse.json({ received: false, reason: result.reason }, { status: 422 });
+        }
+      } else if (eventType === 'refund.processed' || eventType === 'charge.dispute.create') {
+        await handleMembershipRefund(ref);
+        await db
+          .from('payment_webhook_events')
+          .update({ processing_status: 'processed', processed_at: new Date().toISOString() })
+          .eq('provider', 'paystack')
+          .eq('event_reference', eventRef);
+      } else {
+        await db
+          .from('payment_webhook_events')
+          .update({ processing_status: 'ignored', processed_at: new Date().toISOString() })
+          .eq('provider', 'paystack')
+          .eq('event_reference', eventRef);
+      }
+    } catch (err) {
+      await db
+        .from('payment_webhook_events')
+        .update({
+          processing_status: 'failed',
+          last_error: err instanceof Error ? err.message : 'Webhook processing failed',
+        })
+        .eq('provider', 'paystack')
+        .eq('event_reference', eventRef);
+      return NextResponse.json({ received: false, error: 'Processing error' }, { status: 500 });
     }
   }
+
   return NextResponse.json({ received: true });
 }

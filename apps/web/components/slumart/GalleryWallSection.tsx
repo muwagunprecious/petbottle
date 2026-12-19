@@ -110,7 +110,7 @@ export function GalleryWallSection() {
     <section id="collage" className="relative overflow-hidden bg-[#FAF9F6] py-16 text-[#18181B] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
         <p className="text-base font-medium text-[#27272A] sm:text-lg">
-          A gallery wall you can rearrange, right on the page.
+          CNN COLLAGE PORTRAIT
         </p>
         <p className="mt-1 text-xs text-zinc-500">
           Click any portrait to view details, enter your house delivery address, and buy with instant receipt — or drag frames to rearrange.

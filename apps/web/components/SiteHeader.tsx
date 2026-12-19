@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { JoinMovementModal } from './JoinMovementModal';
+import { JoinMovementLink } from './JoinMovementLink';
 
 const links: [string, string][] = [
   ['Story', '/story'], ['The Comic', '/comic'], ['Mission', '/mission'],
@@ -22,14 +22,14 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-3 sm:flex">
           <Link href="/login" className="text-sm font-bold">Sign in</Link>
-          <JoinMovementModal label="Join the Guinness World Record" className="btn btn-primary !min-h-[44px] text-sm" />
+          <JoinMovementLink label="Join the Guinness World Record" className="btn btn-primary !min-h-[44px] text-sm" />
         </div>
         <button className="sm:hidden border border-ink h-11 w-11 font-bold" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open ? '×' : '≡'}</button>
       </div>
       {open && <nav className="sm:hidden border-t border-black/10 bg-canvas px-5 py-5" aria-label="Mobile navigation">
         <div className="flex flex-col gap-4 font-bold">
           {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-          <JoinMovementModal label="Join the Guinness World Record" className="btn btn-primary w-full !min-h-[44px] text-sm" />
+          <JoinMovementLink label="Join the Guinness World Record" className="btn btn-primary w-full !min-h-[44px] text-sm" />
         </div>
       </nav>}
     </header>

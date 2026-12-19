@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { JoinMovementModal } from '@/components/JoinMovementModal';
+import { JoinMovementLink } from '@/components/JoinMovementLink';
 
 const plans = [
 	{ name: 'Reader', amount: '₦1,000', total: '₦12,000', featured: false },
@@ -52,7 +52,7 @@ export default function SubscribePage() {
 										<dd className="font-black">After 12 payments</dd>
 									</div>
 								</dl>
-								<JoinMovementModal
+								<JoinMovementLink
 									label={`Choose ${plan.name}`}
 									className="btn btn-dark mt-8 w-full"
 								/>
@@ -66,7 +66,7 @@ export default function SubscribePage() {
 								CHOOSE YOUR OWN AMOUNT.
 							</h2>
 						</div>
-						<JoinMovementModal
+						<JoinMovementLink
 							label="From ₦1,000 monthly"
 							className="btn btn-primary mt-6 md:mt-0"
 						/>
