@@ -42,10 +42,10 @@ export function LandingSections() {
   return (
     <>
       {/* SECTION 3: WHO WE ARE — Emotional Slum Art story + Read More -> /about */}
-      <section id="story" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
-        <div className="container grid items-center gap-[44px] lg:grid-cols-12">
+      <section id="story" className="bg-white py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
+        <div className="container grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
               <img
                 src="/slumart-ui/programs/community-1.jpg"
                 alt="Children in underserved Lagos community"
@@ -55,11 +55,14 @@ export function LandingSections() {
           </div>
 
           <div id="mission" className="lg:col-span-6">
-            <p className="text-sm font-medium text-[#F5A000]">Who We Are · Slum Art Foundation</p>
-            <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+            <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+              Who We Are · Slum Art Foundation
+            </span>
+            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               Poverty should never steal a child&apos;s canvas.
             </h2>
-            <p className="mt-4 text-base leading-[30px] font-normal text-[#171717]">
+            <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] font-normal text-[#475569]">
               Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright
               classroom. We reach forgotten children through art, music, film, tech, Food Clinic,
               and mentorship — turning forgotten streets into places of dignity and hope.
@@ -67,16 +70,16 @@ export function LandingSections() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/about"
-                className="inline-flex min-w-[140px] min-h-[48px] items-center justify-center rounded-[4px] border border-[#111111] px-5 text-sm font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
-              >
-                Read more →
-              </Link>
-              <Link
                 href="/join-movement"
-                className="inline-flex min-w-[150px] min-h-[48px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
               >
                 Donate to Join
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
+              >
+                Read more →
               </Link>
             </div>
           </div>
@@ -84,15 +87,17 @@ export function LandingSections() {
       </section>
 
       {/* SECTION 4: SLUM ART FOUNDATION IN ACTION */}
-      <section id="content" className="bg-[#111111] py-[72px] lg:py-[90px] text-white">
+      <section id="content" className="bg-[#111111] py-16 lg:py-24 px-4 text-white">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#F5A000]">Slum Art Foundation</p>
-              <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-white">
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                Slum Art Foundation
+              </span>
+              <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-white">
                 Turning overlooked streets into schools, art &amp; brighter futures.
               </h2>
-              <p className="mt-3 text-base leading-[28px] text-white/75">
+              <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-white/75">
                 Led by Adetunwase Adenle, we reach children through PET-bottle classrooms, creative
                 arts, Food Clinic, and mentorship.
               </p>
@@ -100,13 +105,13 @@ export function LandingSections() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/about"
-                className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[4px] border border-white/60 px-5 text-sm font-normal text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+                className="inline-flex min-w-[148px] min-h-[44px] items-center justify-center rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
               >
                 Read about us →
               </Link>
               <Link
                 href="/join-movement"
-                className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+                className="inline-flex min-w-[148px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-5 py-2.5 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
               >
                 Donate to Join
               </Link>
@@ -117,7 +122,7 @@ export function LandingSections() {
             {SLUM_ART_FOUNDATION_CARDS.map((card) => (
               <div
                 key={card.slot}
-                className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
+                className="overflow-hidden rounded-2xl border border-white/15 bg-[#171717]"
               >
                 <div className="aspect-[16/11] overflow-hidden bg-black">
                   <img
@@ -126,10 +131,14 @@ export function LandingSections() {
                     className={`h-full w-full ${card.imgClass}`}
                   />
                 </div>
-                <div className="p-4">
-                  <p className="text-xs font-medium text-[#F5A000]">{card.category}</p>
-                  <h3 className="mt-1 text-base font-medium text-white">{card.slot}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/75">{card.description}</p>
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                    {card.category}
+                  </p>
+                  <h3 className="mt-2 text-lg leading-[1.25] font-semibold tracking-[-0.01em] text-white">
+                    {card.slot}
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.5] text-white/75">{card.description}</p>
                 </div>
               </div>
             ))}
@@ -138,18 +147,21 @@ export function LandingSections() {
       </section>
 
       {/* SECTION 5: FOUR SIMPLE STEPS PROGRESSION */}
-      <section id="how-it-works" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
+      <section id="how-it-works" className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
-              <p className="text-sm font-medium text-[#F5A000]">Takes under 2 minutes</p>
-              <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+                <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+                Takes under 2 minutes
+              </span>
+              <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
                 One small gift. Three friends. A school rises.
               </h2>
             </div>
             <Link
               href="/join-movement"
-              className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+              className="inline-flex min-w-[152px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
             >
               Start Step 1 →
             </Link>
@@ -188,10 +200,10 @@ export function LandingSections() {
             ].map((item, idx) => (
               <div
                 key={item.num}
-                className={`relative flex flex-col justify-between rounded-[8px] border p-6 ${
+                className={`relative flex flex-col justify-between rounded-2xl border p-6 ${
                   item.active
-                    ? 'border-[#F5A000] bg-[#FAFAFA]'
-                    : 'border-[#e5e7eb] bg-white'
+                    ? 'border-[#F5A000] bg-white'
+                    : 'border-[#E2E8F0] bg-white'
                 }`}
               >
                 <div>
@@ -199,21 +211,23 @@ export function LandingSections() {
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-sm font-bold text-[#F5A000]">
                       {item.num}
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.02em] text-[#475569]">
                       Step {item.num}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold text-[#111111]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#525252]">{item.desc}</p>
+                  <h3 className="mt-5 text-[1.25rem] sm:text-[1.375rem] leading-[1.2] tracking-[-0.01em] font-semibold text-[#111111]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.55] text-[#475569]">{item.desc}</p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#e5e7eb] pt-4">
+                <div className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4">
                   <span
-                    className={`rounded-[4px] px-2.5 py-1 text-xs font-medium ${
+                    className={`rounded-full px-3 py-1 text-xs font-semibold tracking-[0.01em] ${
                       item.active
                         ? 'bg-[#F5A000] text-[#111111]'
-                        : 'bg-[#111111] text-white'
+                        : 'bg-[#F1F5F9] text-[#111111]'
                     }`}
                   >
                     {item.cue}
@@ -221,7 +235,7 @@ export function LandingSections() {
                   {idx < 3 && (
                     <span
                       aria-hidden="true"
-                      className="hidden md:inline-flex text-sm font-bold text-[#F5A000]"
+                      className="hidden md:inline-flex text-xs font-semibold text-[#475569]"
                     >
                       Next →
                     </span>
@@ -234,9 +248,9 @@ export function LandingSections() {
       </section>
 
       {/* SECTION 6: DONATE TO SLUM ART FOUNDATION */}
-      <section className="bg-[#FAFAFA] py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
+      <section className="bg-white py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container">
-          <div className="grid items-center overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:grid-cols-12">
+          <div className="grid items-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] lg:grid-cols-12">
             <div className="aspect-[16/10] h-full w-full bg-black lg:col-span-6">
               <img
                 src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg"
@@ -246,24 +260,27 @@ export function LandingSections() {
             </div>
 
             <div className="p-8 md:p-12 lg:col-span-6">
-              <p className="text-sm font-medium text-[#F5A000]">Support Slum Art Foundation</p>
-              <p className="mt-2 text-[34px] leading-[40px] font-bold text-[#111111]">
-                ₦1,000 / month <span className="text-lg font-normal text-[#525252]">or ₦12,000 / yr</span>
+              <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+                <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+                Support Slum Art Foundation
+              </span>
+              <p className="mt-4 text-[2rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+                ₦1,000 / month <span className="text-lg font-normal text-[#475569]">or ₦12,000 / yr</span>
               </p>
-              <p className="mt-3 text-base leading-[28px] text-[#525252]">
+              <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
                 Your donation funds Slum Art programs — feeding children at Food Clinic, putting
                 art and tech tools in their hands, and building safe classrooms.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/join-movement"
-                  className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+                  className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
                 >
                   Donate Now →
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex min-w-[140px] min-h-[48px] items-center justify-center rounded-[4px] border border-[#111111] px-5 text-sm font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
+                  className="inline-flex min-w-[144px] min-h-[48px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
                 >
                   About Slum Art
                 </Link>
@@ -274,31 +291,31 @@ export function LandingSections() {
       </section>
 
       {/* SECTION 7: SLUM ART FOUNDATION MISSION & PROGRAMS */}
-      <section className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
-        <div className="container grid items-center gap-[44px] lg:grid-cols-12">
+      <section className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
+        <div className="container grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
               <img
                 src="/slumart-ui/foundation/pet-bottle-wall-team.jpg"
                 alt="Slum Art Foundation team at the PET-bottle school in Lagos"
                 className="aspect-[16/10] w-full object-cover object-top"
               />
             </div>
-            <h2 className="pt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+            <h2 className="pt-2 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               Slum Art turns neglected streets into places of pride.
             </h2>
-            <p className="text-base leading-[28px] text-[#525252]">
+            <p className="text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
               Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
               technology, mentorship, and warm community support.
             </p>
           </div>
 
-          <div className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6 lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
-              <span className="text-sm font-medium text-[#111111]">How Slum Art Works On The Ground</span>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+              <span className="text-sm font-semibold text-[#111111]">How Slum Art Works On The Ground</span>
               <Link
                 href="/about"
-                className="inline-flex min-h-[36px] items-center justify-center rounded-[4px] border border-[#111111] px-3 text-xs text-[#111111] transition hover:bg-[#111111] hover:text-white"
+                className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-[#CBD5E1] px-4 text-xs font-semibold text-[#111111] transition hover:border-[#111111]"
               >
                 Read more →
               </Link>
@@ -324,14 +341,14 @@ export function LandingSections() {
               ].map((pillar) => (
                 <div
                   key={pillar.num}
-                  className="flex items-start gap-3.5 rounded-[8px] border border-[#e5e7eb] bg-white px-4 py-3.5"
+                  className="flex items-start gap-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
                 >
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
                     {pillar.num}
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-[#111111]">{pillar.title}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#525252]">{pillar.detail}</p>
+                    <p className="mt-1 text-sm leading-[1.5] text-[#475569]">{pillar.detail}</p>
                   </div>
                 </div>
               ))}
@@ -341,18 +358,21 @@ export function LandingSections() {
       </section>
 
       {/* SECTION 8: ON THE GROUND — SLUM ART PROGRAMS & INITIATIVES */}
-      <section className="bg-white py-[72px] lg:py-[90px] text-[#111111]">
+      <section className="bg-white py-16 lg:py-24 px-4 text-[#111111]">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
-              <p className="text-sm font-medium text-[#F5A000]">13 programs · 6 community initiatives</p>
-              <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
+              <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+                <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+                13 programs · 6 community initiatives
+              </span>
+              <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
                 Real classrooms. Real joy.
               </h2>
             </div>
             <Link
               href="/about"
-              className="text-sm font-medium text-[#111111] underline underline-offset-4 hover:text-[#F5A000]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
             >
               See all 19 initiatives →
             </Link>
@@ -379,14 +399,14 @@ export function LandingSections() {
             ].map((photo) => (
               <figure
                 key={photo.src}
-                className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white"
+                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]"
               >
                 <img
                   src={photo.src}
                   alt={photo.caption}
                   className="aspect-[4/3] w-full object-cover object-top"
                 />
-                <figcaption className="p-3.5 text-xs text-[#525252]">{photo.caption}</figcaption>
+                <figcaption className="p-4 text-sm leading-[1.5] text-[#475569]">{photo.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -397,27 +417,27 @@ export function LandingSections() {
       <CollageGlideSection />
 
       {/* SECTION 9: FINAL EMOTIONAL DONATION BANNER */}
-      <section className="bg-[#F5A000] py-[64px] text-[#111111]">
+      <section className="bg-[#F5A000] py-16 px-4 text-[#111111]">
         <div className="container grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <img
               src="/slumart-ui/pet-school-unveiling.jpg"
               alt="Slum Art school unveiling with smiling children"
-              className="aspect-[16/10] w-full rounded-[8px] border border-[#111111]/20 object-cover"
+              className="aspect-[16/10] w-full rounded-2xl border border-[#111111]/15 object-cover"
             />
           </div>
           <div className="lg:col-span-7 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-md">
-              <h2 className="text-[32px] leading-[38px] font-bold text-[#111111]">
+              <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
                 Give a child hope today.
               </h2>
-              <p className="mt-2 text-base text-[#111111]/85">
+              <p className="mt-2 text-base leading-[1.6] text-[#111111]/85">
                 Donate ₦1,000 a month and invite 3 friends to build 36 schools.
               </p>
             </div>
             <Link
               href="/join-movement"
-              className="inline-flex min-w-[160px] min-h-[48px] shrink-0 items-center justify-center rounded-[6px] bg-[#111111] px-7 text-sm font-medium text-white transition hover:bg-[#262626]"
+              className="inline-flex min-w-[168px] min-h-[48px] shrink-0 items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-semibold tracking-[0.01em] text-white transition hover:bg-[#1E293B]"
             >
               Donate to Join
             </Link>

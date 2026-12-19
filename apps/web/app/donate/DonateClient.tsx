@@ -100,9 +100,9 @@ export function DonateClient({
       {/* Left Donation Card */}
       <form
         onSubmit={handleSubmit}
-        className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:col-span-7"
+        className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white lg:col-span-7"
       >
-        <div className="grid grid-cols-2 border-b border-[#e5e7eb]">
+        <div className="grid grid-cols-2 border-b border-[#E2E8F0]">
           <img
             src="/slumart-ui/steps/step-3.jpg"
             alt="Students smiling at school"
@@ -136,7 +136,7 @@ export function DonateClient({
           <div className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="donorName" className="block text-sm font-medium text-[#111111]">
+                <label htmlFor="donorName" className="block text-sm font-semibold text-[#111111]">
                   Full name
                 </label>
                 <input
@@ -147,12 +147,12 @@ export function DonateClient({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-sm outline-none focus:border-[#111111]"
+                  className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-3 text-sm outline-none focus:border-[#F5A000] focus:ring-2 focus:ring-[#F5A000]/25"
                 />
               </div>
 
               <div>
-                <label htmlFor="donorEmail" className="block text-sm font-medium text-[#111111]">
+                <label htmlFor="donorEmail" className="block text-sm font-semibold text-[#111111]">
                   Email address
                 </label>
                 <input
@@ -163,13 +163,13 @@ export function DonateClient({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-sm outline-none focus:border-[#111111]"
+                  className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-3 text-sm outline-none focus:border-[#F5A000] focus:ring-2 focus:ring-[#F5A000]/25"
                 />
               </div>
             </div>
 
             <div>
-              <span className="block text-sm font-medium text-[#111111]">Choose amount (₦)</span>
+              <span className="block text-sm font-semibold text-[#111111]">Choose amount (₦)</span>
               <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {PRESET_AMOUNTS.map((preset) => {
                   const active = Number(amount) === preset;
@@ -178,10 +178,10 @@ export function DonateClient({
                       key={preset}
                       type="button"
                       onClick={() => setAmount(String(preset))}
-                      className={`min-h-[44px] rounded-[6px] border text-sm font-medium transition ${
+                      className={`min-h-[44px] rounded-full border text-sm font-semibold transition ${
                         active
                           ? 'border-[#111111] bg-[#111111] text-[#F5A000]'
-                          : 'border-[#e5e7eb] bg-[#FAFAFA] text-[#111111] hover:border-[#111111]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#111111] hover:border-[#111111]'
                       }`}
                     >
                       ₦{preset.toLocaleString('en-NG')}
@@ -190,8 +190,8 @@ export function DonateClient({
                 })}
               </div>
 
-              <div className="mt-3 flex min-h-[48px] overflow-hidden rounded-[6px] border border-[#e5e7eb] bg-white focus-within:border-[#111111]">
-                <span className="grid w-12 place-items-center border-r border-[#e5e7eb] bg-[#FAFAFA] text-sm font-bold text-[#111111]">
+              <div className="mt-3 flex min-h-[48px] overflow-hidden rounded-lg border border-[#CBD5E1] bg-white focus-within:border-[#F5A000] focus-within:ring-2 focus-within:ring-[#F5A000]/25">
+                <span className="grid w-12 place-items-center border-r border-[#E2E8F0] bg-[#F8FAFC] text-sm font-bold text-[#111111]">
                   ₦
                 </span>
                 <input
@@ -203,14 +203,14 @@ export function DonateClient({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="Enter custom amount"
-                  className="min-w-0 flex-1 bg-transparent px-4 text-base font-medium outline-none"
+                  className="min-w-0 flex-1 bg-transparent px-4 py-3 text-base font-medium outline-none"
                 />
               </div>
             </div>
           </div>
 
           {error && (
-            <div className="mt-4 rounded-[6px] border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+            <div className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-800">
               {error}
             </div>
           )}
@@ -221,7 +221,7 @@ export function DonateClient({
           <button
             type="submit"
             disabled={submitting || redirecting}
-            className="mt-6 inline-flex w-full min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
+            className="mt-6 inline-flex w-full min-h-[52px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-base font-semibold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
           >
             {redirecting
               ? 'Opening Paystack…'
@@ -237,17 +237,17 @@ export function DonateClient({
       </form>
 
       {/* Right Black + Yellow QR & Share Panel */}
-      <aside className="flex flex-col justify-between rounded-[8px] border border-[#e5e7eb] bg-[#111111] p-6 sm:p-8 text-white lg:col-span-5">
+      <aside className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#111111] p-6 sm:p-8 text-white lg:col-span-5">
         <div>
-          <p className="text-xs font-medium text-[#F5A000]">Scan or share</p>
-          <h2 className="mt-1.5 text-[25px] leading-[30px] font-medium text-white">
+          <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">Scan or share</p>
+          <h2 className="mt-1.5 text-[1.5rem] leading-[1.2] font-semibold tracking-[-0.01em] text-white">
             Donation QR code
           </h2>
           <p className="mt-2 text-sm text-white/75">
             Scan this code with any phone camera to open this donation page.
           </p>
 
-          <div className="mt-6 flex flex-col items-center rounded-[8px] bg-white p-5">
+          <div className="mt-6 flex flex-col items-center rounded-xl bg-white p-5">
             {qrDataUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -256,7 +256,7 @@ export function DonateClient({
                 className="h-52 w-52 object-contain"
               />
             )}
-            <p className="mt-3 break-all text-center font-mono text-xs text-[#525252]">{formUrl}</p>
+            <p className="mt-3 break-all text-center font-mono text-xs text-[#475569]">{formUrl}</p>
           </div>
         </div>
 
@@ -264,14 +264,14 @@ export function DonateClient({
           <a
             href={qrDataUrl}
             download="slum-art-donation-qr.png"
-            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-bold text-[#111111] transition hover:bg-[#E09200]"
+            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
           >
             Download QR Code (PNG)
           </a>
           <button
             type="button"
             onClick={copyUrl}
-            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-[4px] border border-white/30 bg-transparent px-5 text-sm text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-full border border-white/30 bg-transparent px-5 text-sm font-semibold text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
           >
             {copied ? 'Donation link copied ✓' : 'Copy donation link'}
           </button>

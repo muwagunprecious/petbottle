@@ -45,9 +45,9 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
 
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/35" />
 
-      <div className="relative container flex min-h-[580px] lg:min-h-[680px] flex-col justify-center py-20 md:py-24">
+      <div className="relative container flex min-h-[580px] lg:min-h-[680px] flex-col justify-center px-4 py-20 md:py-24">
         <div className="max-w-2xl">
-          <h1 className="text-[38px] leading-[46px] sm:text-[50px] sm:leading-[58px] font-bold tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+          <h1 className="text-[2.25rem] sm:text-[3rem] leading-[1.1] font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -55,20 +55,20 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
             ))}
           </h1>
 
-          <p className="mt-5 border-l-4 border-[#F5A000] pl-4 text-[20px] leading-[30px] sm:text-[24px] sm:leading-[34px] font-semibold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+          <p className="mt-5 border-l-4 border-[#F5A000] pl-4 text-[1.125rem] sm:text-[1.375rem] leading-[1.5] font-semibold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
             {subtext}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/join-movement"
-              className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+              className="inline-flex min-w-[164px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Join &amp; Donate
             </Link>
             <Link
               href="/about"
-              className="inline-flex min-w-[130px] min-h-[48px] items-center justify-center rounded-[4px] border border-white/75 bg-transparent px-6 py-2.5 text-sm font-normal text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+              className="inline-flex min-w-[138px] min-h-[48px] items-center justify-center rounded-full border border-white/80 bg-white/5 px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000]"
             >
               Read more
             </Link>

@@ -67,13 +67,13 @@ export function BrandNav({
           <div className="flex items-center gap-3 pl-2">
             <Link
               href={accountHref}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-white/25 px-4 text-sm font-normal text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000]"
             >
               {accountLabel}
             </Link>
             <Link
               href={resolvedPrimaryHref}
-              className="inline-flex min-w-[126px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+              className="inline-flex min-w-[132px] min-h-[42px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               {resolvedPrimaryLabel}
             </Link>
@@ -85,7 +85,7 @@ export function BrandNav({
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-white/20 text-white"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white"
         >
           <span className="sr-only">Menu</span>
           <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -115,14 +115,14 @@ export function BrandNav({
               <Link
                 href={accountHref}
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-white/25 px-4 text-sm text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white"
               >
                 {accountLabel}
               </Link>
               <Link
                 href={resolvedPrimaryHref}
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-4 text-sm font-medium text-[#111111]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-sm font-semibold text-[#111111]"
               >
                 {resolvedPrimaryLabel}
               </Link>
