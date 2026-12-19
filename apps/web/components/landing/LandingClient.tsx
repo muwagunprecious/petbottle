@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 
 const SLUM_ART_FOUNDATION_CARDS = [
@@ -40,8 +39,6 @@ const SLUM_ART_FOUNDATION_CARDS = [
 ];
 
 export function LandingSections() {
-  const [showVerifiedDemo, setShowVerifiedDemo] = useState(false);
-
   return (
     <>
       {/* SECTION 3: WHO WE ARE — Emotional Slum Art story + Read More -> /about */}
@@ -236,7 +233,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 6: DONATE TO A SUBSCRIPTION */}
+      {/* SECTION 6: DONATE TO SLUM ART FOUNDATION */}
       <section className="bg-[#FAFAFA] py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container">
           <div className="grid items-center overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:grid-cols-12">
@@ -249,80 +246,93 @@ export function LandingSections() {
             </div>
 
             <div className="p-8 md:p-12 lg:col-span-6">
-              <p className="text-sm font-medium text-[#F5A000]">1. Donate to a Subscription</p>
+              <p className="text-sm font-medium text-[#F5A000]">Support Slum Art Foundation</p>
               <p className="mt-2 text-[34px] leading-[40px] font-bold text-[#111111]">
                 ₦1,000 / month <span className="text-lg font-normal text-[#525252]">or ₦12,000 / yr</span>
               </p>
               <p className="mt-3 text-base leading-[28px] text-[#525252]">
-                Your monthly donation puts crayons, mentors, and bricks of plastic bottles into a
-                child&apos;s hands.
+                Your donation funds Slum Art programs — feeding children at Food Clinic, putting
+                art and tech tools in their hands, and building safe classrooms.
               </p>
-              <Link
-                href="/join-movement"
-                className="mt-6 inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
-              >
-                Donate Now →
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/join-movement"
+                  className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+                >
+                  Donate Now →
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex min-w-[140px] min-h-[48px] items-center justify-center rounded-[4px] border border-[#111111] px-5 text-sm font-normal text-[#111111] transition hover:bg-[#111111] hover:text-white"
+                >
+                  About Slum Art
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: BUILD A COMMUNITY — 36 PET-BOTTLE SCHOOLS */}
+      {/* SECTION 7: SLUM ART FOUNDATION MISSION & PROGRAMS */}
       <section className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container grid items-center gap-[44px] lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
             <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
               <img
-                src="/slumart-ui/pet-school-main.jpg"
-                alt="Slum Art PET-bottle classroom built for Nigerian children"
-                className="aspect-[16/10] w-full object-cover"
+                src="/slumart-ui/foundation/pet-bottle-wall-team.jpg"
+                alt="Slum Art Foundation team at the PET-bottle school in Lagos"
+                className="aspect-[16/10] w-full object-cover object-top"
               />
             </div>
             <h2 className="pt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
-              Build 36 schools with 3 friends.
+              Slum Art turns neglected streets into places of pride.
             </h2>
             <p className="text-base leading-[28px] text-[#525252]">
-              We would love to build a loving community — invite 3 friends to donate ₦1,000 to make
-              building 36 PET-bottle schools across Nigeria happen.
+              Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
+              technology, mentorship, and warm community support.
             </p>
           </div>
 
           <div className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
-              <span className="text-sm font-medium text-[#111111]">Your 3 Community Friends</span>
-              <button
-                type="button"
-                onClick={() => setShowVerifiedDemo((v) => !v)}
+              <span className="text-sm font-medium text-[#111111]">How Slum Art Works On The Ground</span>
+              <Link
+                href="/about"
                 className="inline-flex min-h-[36px] items-center justify-center rounded-[4px] border border-[#111111] px-3 text-xs text-[#111111] transition hover:bg-[#111111] hover:text-white"
               >
-                {showVerifiedDemo ? 'Show Waiting' : 'Show Unlocked'}
-              </button>
+                Read more →
+              </Link>
             </div>
 
             <div className="mt-4 space-y-3">
-              {[1, 2, 3].map((slot) => (
+              {[
+                {
+                  num: '01',
+                  title: '13 Creative & Tech Programs',
+                  detail: 'Slum Art, Music, Film, Dance, Animation, Fashion, Design & Slum Tech.',
+                },
+                {
+                  num: '02',
+                  title: '6 Community Care Initiatives',
+                  detail: 'Food Clinic meals, Hair-Port, Jollof Rice Party, Garri Fiesta & Mentorship.',
+                },
+                {
+                  num: '03',
+                  title: 'PET-Bottle Classrooms & Community',
+                  detail: 'Donate ₦1,000 and invite 3 caring friends to help build 36 schools across Nigeria.',
+                },
+              ].map((pillar) => (
                 <div
-                  key={slot}
-                  className={`flex items-center justify-between rounded-[8px] border px-4 py-3.5 ${
-                    showVerifiedDemo ? 'border-[#F5A000] bg-white' : 'border-[#e5e7eb] bg-white'
-                  }`}
+                  key={pillar.num}
+                  className="flex items-start gap-3.5 rounded-[8px] border border-[#e5e7eb] bg-white px-4 py-3.5"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
-                      {slot}
-                    </span>
-                    <span className="text-sm font-medium text-[#111111]">Friend {slot}</span>
-                  </div>
-                  <span
-                    className={`rounded-[4px] px-2.5 py-1 text-xs font-medium ${
-                      showVerifiedDemo
-                        ? 'bg-[#F5A000] text-[#111111]'
-                        : 'border border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]'
-                    }`}
-                  >
-                    {showVerifiedDemo ? 'Donated ✓' : 'Waiting'}
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
+                    {pillar.num}
                   </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#111111]">{pillar.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#525252]">{pillar.detail}</p>
+                  </div>
                 </div>
               ))}
             </div>
