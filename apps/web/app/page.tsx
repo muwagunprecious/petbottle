@@ -16,7 +16,7 @@ interface LandingConfig {
 const DEFAULT_LANDING: LandingConfig = {
   heroHeadline: 'Every child carries greatness.\nYour gift turns bottles into schools.',
   heroSubtext:
-    'Donate ₦1,000 a month and bring 3 friends — together we build 36 PET-bottle schools across Nigeria.',
+    'Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright classroom.',
   heroImages: [
     '/slumart-ui/pet-school-unveiling-1600.jpg',
     '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',
