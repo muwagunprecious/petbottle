@@ -191,33 +191,33 @@ export function LandingSections({
               {
                 step: '1. Join',
                 desc: 'Register and pay ₦1,000.',
-                img: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM%20(1).jpeg',
+                img: '/slumart-ui/steps/step-1.jpg',
               },
               {
                 step: '2. Invite',
                 desc: 'Share your link on WhatsApp.',
-                img: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM%20(2).jpeg',
+                img: '/slumart-ui/steps/step-4.jpg',
               },
               {
                 step: '3. Complete',
                 desc: '3 friends pay ₦1,000 each.',
-                img: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.58%20PM.jpeg',
+                img: '/slumart-ui/steps/step-3.jpg',
               },
               {
                 step: '4. Watch',
                 desc: 'Stream movies & open tasks.',
-                img: '/slumart-ui/gallery/art-2.jpg',
+                img: '/slumart-ui/steps/step-2.jpg',
               },
             ].map((item) => (
               <div
                 key={item.step}
                 className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white"
               >
-                <div className="aspect-[16/11] w-full bg-[#FAFAFA]">
+                <div className="aspect-[4/3] w-full bg-[#FAFAFA]">
                   <img
                     src={item.img}
                     alt={item.step}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="p-4">
