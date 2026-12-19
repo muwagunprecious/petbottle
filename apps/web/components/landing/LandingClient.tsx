@@ -4,49 +4,43 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 
-export interface PublicContentPreviewItem {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  content_type: string;
-  thumbnail_url: string | null;
-  duration_seconds: number;
-  categoryName: string;
-}
+export function LandingSections() {
 
-const ADMIN_PREVIEW_SLOTS = [
+const SLUM_ART_FOUNDATION_CARDS = [
   {
-    slot: 'Voices From The Classroom',
-    category: 'Slum Film',
-    description: 'Stories shot by young filmmakers inside underserved streets.',
-    image: '/slumart-ui/pet-school-unveiling-1600.jpg',
+    slot: 'Building Classrooms From Bottles',
+    category: 'PET Bottle Schools',
+    description:
+      'Founder Adetunwase Adenle turning discarded plastic bottles into safe classrooms across Nigeria.',
+    image: '/slumart-ui/foundation/pet-bottle-school-founder.jpg',
+    imgClass: 'object-cover object-[50%_68%]',
   },
   {
-    slot: 'Building With Bottles',
-    category: 'Documentaries',
-    description: 'How discarded plastic becomes a child’s safe school.',
-    image: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg',
+    slot: 'This Painting Has a Future. So Do I.',
+    category: 'Art-surance & Talent',
+    description:
+      'Children and mentors turning youth collage portraits into school funding and hope.',
+    image: '/slumart-ui/foundation/youth-collage-future.jpg',
+    imgClass: 'object-cover object-top',
   },
   {
-    slot: 'Music, Dance & Paint',
-    category: 'Slum Art & Culture',
-    description: 'Behind-the-scenes joy from youth art and Food Clinic days.',
-    image: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',
+    slot: 'Courage Seen Across Lagos',
+    category: 'Public Youth Art',
+    description:
+      'Students standing proud beside their monumental collaborative collage mural.',
+    image: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
+    imgClass: 'object-cover object-top',
   },
   {
-    slot: 'Mentors & Dreams',
-    category: 'Mentorship',
-    description: 'Adetunwase Adenle guiding the next generation of creators.',
-    image: '/slumart-ui/pet-school-kids.jpg',
+    slot: 'Mentorship, Joy & Dignity',
+    category: 'Slum Art Community',
+    description:
+      'Empowering young dreamers through art, film, tech, Food Clinic, and mentorship.',
+    image: '/slumart-ui/foundation/slumart-youth-smile.jpg',
+    imgClass: 'object-cover object-top',
   },
 ];
 
-export function LandingSections({
-  contentPreview,
-}: {
-  contentPreview: PublicContentPreviewItem[];
-}) {
   const [showVerifiedDemo, setShowVerifiedDemo] = useState(false);
 
   return (
@@ -109,68 +103,57 @@ export function LandingSections({
         </div>
       </section>
 
-      {/* SECTION 4: CONTENT PREVIEW */}
+      {/* SECTION 4: SLUM ART FOUNDATION IN ACTION */}
       <section id="content" className="bg-[#111111] py-[72px] lg:py-[90px] text-white">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-xl">
-              <p className="text-sm font-medium text-[#F5A000]">Member cinema</p>
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium text-[#F5A000]">Slum Art Foundation</p>
               <h2 className="mt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-white">
-                Stories of courage, filmed by our youth.
+                Turning overlooked streets into schools, art &amp; brighter futures.
               </h2>
+              <p className="mt-3 text-base leading-[28px] text-white/75">
+                Led by Adetunwase Adenle, we reach children through PET-bottle classrooms, creative
+                arts, Food Clinic, and mentorship.
+              </p>
             </div>
-            <Link
-              href="/join-movement"
-              className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
-            >
-              Donate to watch
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/about"
+                className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[4px] border border-white/60 px-5 text-sm font-normal text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+              >
+                Read about us →
+              </Link>
+              <Link
+                href="/join-movement"
+                className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
+              >
+                Donate to Join
+              </Link>
+            </div>
           </div>
 
-          {contentPreview.length > 0 ? (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {contentPreview.map((item) => (
-                <article
-                  key={item.id}
-                  className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                    <img
-                      src={item.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
-                      alt={item.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs text-[#F5A000]">{item.categoryName}</p>
-                    <h3 className="mt-1 text-lg font-medium text-white">{item.title}</h3>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {ADMIN_PREVIEW_SLOTS.map((slot) => (
-                <div
-                  key={slot.slot}
-                  className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
-                >
-                  <div className="aspect-[16/11] overflow-hidden bg-black">
-                    <img
-                      src={slot.image}
-                      alt={slot.category}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs font-medium text-[#F5A000]">{slot.category}</p>
-                    <h3 className="mt-1 text-base font-medium text-white">{slot.slot}</h3>
-                    <p className="mt-1 text-xs text-white/70">{slot.description}</p>
-                  </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {SLUM_ART_FOUNDATION_CARDS.map((card) => (
+              <div
+                key={card.slot}
+                className="overflow-hidden rounded-[8px] border border-white/15 bg-[#171717]"
+              >
+                <div className="aspect-[16/11] overflow-hidden bg-black">
+                  <img
+                    src={card.image}
+                    alt={`${card.category} — ${card.slot}`}
+                    className={`h-full w-full ${card.imgClass}`}
+                  />
                 </div>
-              ))}
-            </div>
-          )}
+                <div className="p-4">
+                  <p className="text-xs font-medium text-[#F5A000]">{card.category}</p>
+                  <h3 className="mt-1 text-base font-medium text-white">{card.slot}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-white/75">{card.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

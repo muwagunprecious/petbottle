@@ -29,7 +29,7 @@ export function BrandNav({
 
   const navLinks = [
     { href: '/about', label: 'About Slum Art' },
-    { href: '/#content', label: 'The Content' },
+    { href: '/#content', label: 'Our Impact' },
     { href: '/#collages', label: 'Collages' },
     { href: '/#how-it-works', label: 'How It Works' },
     { href: '/donate', label: 'Donate' },
