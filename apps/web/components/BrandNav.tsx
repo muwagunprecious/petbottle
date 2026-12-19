@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { JoinNoticeModal } from './JoinNoticeModal';
+import { SlumArtLogo } from './SlumArtLogo';
 
 interface BrandNavProps {
   loggedInEmail?: string | null;
@@ -48,18 +49,8 @@ export function BrandNav({
         }`}
       >
         <div className="container flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] text-[#111111] font-bold text-base">
-              SA
-            </div>
-            <div className="leading-tight">
-              <span className="block text-sm sm:text-base font-bold text-white">
-                Slum Art Foundation
-              </span>
-              <span className="block text-[11px] font-normal text-white/65">
-                The Bottle &amp; The Book
-              </span>
-            </div>
+          <Link href="/" className="shrink-0" aria-label="Slum Art Foundation Home">
+            <SlumArtLogo tone="light" compact={compact} />
           </Link>
 
           <div className="hidden lg:flex items-center gap-7 text-sm font-normal text-white/85">

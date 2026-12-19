@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { SlumArtLogo } from './SlumArtLogo';
 
 export interface NotificationItem {
   id: string;
@@ -102,14 +103,8 @@ export function DashboardShell({
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111111]">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-7">
-            <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] text-sm font-bold text-[#111111]">
-                SA
-              </div>
-              <div className="hidden sm:block leading-tight">
-                <span className="block text-sm font-bold text-white">Slum Art+</span>
-                <span className="block text-[11px] text-white/60">Member Cinema</span>
-              </div>
+            <Link href="/dashboard" className="shrink-0" aria-label="Slum Art Member Cinema">
+              <SlumArtLogo tone="light" compact />
             </Link>
 
             <nav className="hidden xl:flex items-center gap-6 text-sm text-white/80">

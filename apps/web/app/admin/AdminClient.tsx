@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { SlumArtLogo } from '@/components/SlumArtLogo';
 
 type Tab = 'overview' | 'members' | 'referrals' | 'content' | 'tasks' | 'campaign';
 
@@ -390,14 +391,12 @@ export function AdminClient({
       {/* Black + Yellow Admin Header */}
       <header className="border-b border-white/10 bg-[#111111] text-white">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] font-bold text-[#111111]">
-              SA
-            </div>
-            <div>
-              <p className="text-base font-bold leading-tight">Slum Art Administrator Console</p>
+          <div className="flex items-center gap-4">
+            <SlumArtLogo tone="light" compact />
+            <div className="border-l border-white/15 pl-4">
+              <p className="text-sm font-bold leading-tight">Administrator Console</p>
               <p className="text-xs text-[#F5A000]">
-                Signed in as {adminName} ({adminEmail})
+                {adminName} ({adminEmail})
               </p>
             </div>
           </div>

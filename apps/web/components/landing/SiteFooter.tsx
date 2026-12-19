@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SlumArtLogo } from '@/components/SlumArtLogo';
 
 export function SiteFooter() {
   return (
@@ -6,15 +7,7 @@ export function SiteFooter() {
       <div className="container py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F5A000] font-bold text-[#111111]">
-                SA
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white">Slum Art Foundation</p>
-                <p className="text-xs text-white/60">The Bottle &amp; The Book</p>
-              </div>
-            </div>
+            <SlumArtLogo tone="light" compact />
             <p className="mt-4 text-sm leading-6 text-white/70">
               Led by Adetunwase Adenle — building PET-bottle classrooms and African creative cinema
               across 36 states in Nigeria.
