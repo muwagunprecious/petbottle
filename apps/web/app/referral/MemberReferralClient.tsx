@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
+import { OnboardingSteps } from '@/components/OnboardingSteps';
+import { SpeakButton } from '@/components/SpeakButton';
 import type { ReferralDashboardSummary } from '@/lib/referrals';
 
 interface MemberReferralClientProps {
@@ -41,7 +43,7 @@ export function MemberReferralClient({
 
   const link = summary.referralLink || '';
   const shareText = encodeURIComponent(
-    `Join the Slum Art Foundation movement! Complete your ₦1,000 membership via my link to unlock African films & creative tasks: ${link}`
+    `Join me on Slum Art Foundation! Register and pay ₦1,000 using my link: ${link}`
   );
   const shareUrl = encodeURIComponent(link);
 
@@ -62,196 +64,189 @@ export function MemberReferralClient({
         loggedInEmail={profile.email}
         role={profile.role}
         primaryHref={summary.isActivated ? '/dashboard' : '/referral'}
-        primaryLabel={summary.isActivated ? 'Enter dashboard' : `${summary.verifiedCount}/3 Referrals`}
+        primaryLabel={summary.isActivated ? 'Enter dashboard' : `${summary.verifiedCount}/3 Paid`}
       />
 
-      <main className="container py-12 md:py-16">
-        {verificationNotice && (
-          <div className="mb-6 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-5 py-4 text-sm text-[#111111]">
-            {verificationNotice}
-          </div>
-        )}
+      <main className="container py-10 md:py-14">
+        <div className="mx-auto max-w-5xl">
+          <OnboardingSteps currentStep={3} />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          <section className="rounded-[8px] border border-[#e5e7eb] bg-white p-7 md:p-9 lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-sm font-medium text-[#F5A000]">
-                {summary.isActivated ? 'Membership active' : 'Step 3 of 4 · Referral activation'}
-              </span>
-              <span className="text-xs text-[#525252]">
-                Code: <strong className="text-[#111111]">{summary.referralCode || 'PENDING'}</strong>
-              </span>
+          {verificationNotice && (
+            <div className="mb-6 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-5 py-4 text-sm font-medium text-[#111111]">
+              {verificationNotice}
             </div>
+          )}
 
-            <h1 className="mt-3 text-[31px] leading-[37px] font-medium text-[#111111]">
-              {summary.isActivated
-                ? 'Your membership dashboard is unlocked.'
-                : `${summary.verifiedCount} of 3 paid referrals verified.`}
-            </h1>
-            <p className="mt-2 text-sm leading-6 text-[#525252]">
-              {summary.isActivated
-                ? 'All three qualifying invitations have been verified. Enter your streaming library and task centre now.'
-                : `Invite ${Math.max(0, 3 - summary.verifiedCount)} more paying member${
-                    3 - summary.verifiedCount === 1 ? '' : 's'
-                  } using your link below to activate your dashboard.`}
-            </p>
-
-            {/* Progress bar */}
-            <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-5">
-              <div className="flex items-center justify-between text-xs font-medium text-[#111111]">
-                <span>
-                  {summary.verifiedCount} of {summary.requiredCount} referrals completed
-                </span>
-                <span>{summary.progressPercent}%</span>
-              </div>
-              <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
-                <div
-                  className="h-full rounded-full bg-[#F5A000] transition-all duration-500"
-                  style={{ width: `${summary.progressPercent}%` }}
+          <div className="grid gap-8 lg:grid-cols-12">
+            <section className="rounded-[8px] border border-[#e5e7eb] bg-white p-6 sm:p-8 lg:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-[28px] leading-[34px] font-bold text-[#111111]">
+                  {summary.isActivated
+                    ? 'Unlocked! Open your movies.'
+                    : `Invite ${Math.max(0, 3 - summary.verifiedCount)} more friend${
+                        3 - summary.verifiedCount === 1 ? '' : 's'
+                      }`}
+                </h1>
+                <SpeakButton
+                  text={
+                    summary.isActivated
+                      ? 'Congratulations! Your 3 friends paid. Tap the big yellow button to watch movies and open tasks.'
+                      : `Step 3. Share your link on WhatsApp with 3 friends. Once all 3 pay 1,000 naira, your movies open right here.`
+                  }
+                  label="Hear step 3"
                 />
               </div>
-            </div>
 
-            {summary.isActivated && (
-              <div className="mt-6">
-                <Link
-                  href="/dashboard"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-7 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Open member streaming dashboard →
-                </Link>
-              </div>
-            )}
+              <p className="mt-2 text-sm text-[#525252]">
+                {summary.isActivated
+                  ? 'All 3 qualifying friends have paid.'
+                  : 'Tap the green WhatsApp button to send your link to 3 friends.'}
+              </p>
 
-            {/* Unique Referral Link + Social Share */}
-            <div className="mt-8 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6">
-              <p className="text-sm font-medium text-[#111111]">Your unique invitation link</p>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-                <input
-                  type="text"
-                  readOnly
-                  value={link}
-                  aria-label="Your unique referral link"
-                  className="w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-xs text-[#111111] outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={copyLink}
-                  className="inline-flex min-w-[114px] min-h-[44px] shrink-0 items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  {copied ? 'Copied!' : 'Copy link'}
-                </button>
+              {/* Progress bar */}
+              <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-4">
+                <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
+                  <span>
+                    {summary.verifiedCount} of {summary.requiredCount} paid
+                  </span>
+                  <span>{summary.progressPercent}%</span>
+                </div>
+                <div className="mt-2.5 h-3 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
+                  <div
+                    className="h-full rounded-full bg-[#F5A000] transition-all duration-500"
+                    style={{ width: `${summary.progressPercent}%` }}
+                  />
+                </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2.5 text-xs">
+              {summary.isActivated && (
+                <div className="mt-6">
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-8 text-base font-bold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Open Movies &amp; Tasks →
+                  </Link>
+                </div>
+              )}
+
+              {/* Primary 1-tap Share box */}
+              <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-5 space-y-4">
                 <a
                   href={`https://wa.me/?text=${shareText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
+                  className="inline-flex w-full min-h-[52px] items-center justify-center gap-2 rounded-[6px] bg-[#16A34A] px-6 text-base font-bold text-white transition hover:bg-[#15803D]"
                 >
-                  Share to WhatsApp
+                  Share on WhatsApp Now ↗
                 </a>
-                <a
-                  href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
-                >
-                  Share to Telegram
-                </a>
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
-                >
-                  Share to Facebook
-                </a>
-                <a
-                  href={`mailto:?subject=${encodeURIComponent(
-                    'Join Slum Art Foundation Movement'
-                  )}&body=${shareText}`}
-                  className="rounded-[4px] border border-[#111111] bg-white px-3.5 py-2 text-[#111111] hover:bg-[#111111] hover:text-white"
-                >
-                  Share by Email
-                </a>
-              </div>
-            </div>
 
-            {/* 3 Referral Slots */}
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {summary.slots.map((slot) => {
-                const verified = slot.status === 'VERIFIED' && !slot.fraudFlag;
-                const pending = slot.status === 'PENDING_PAYMENT';
-                return (
-                  <div
-                    key={slot.slotNumber}
-                    className={`rounded-[8px] border p-5 ${
-                      verified ? 'border-[#F5A000] bg-white' : 'border-[#e5e7eb] bg-[#FAFAFA]'
-                    }`}
+                <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <input
+                    type="text"
+                    readOnly
+                    value={link}
+                    aria-label="Your unique referral link"
+                    className="min-h-[44px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-xs text-[#111111]"
+                  />
+                  <button
+                    type="button"
+                    onClick={copyLink}
+                    className="inline-flex min-w-[120px] min-h-[44px] shrink-0 items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-bold text-[#111111] transition hover:bg-[#E09200]"
                   >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#525252]">Referral 0{slot.slotNumber}</span>
-                      <span
-                        className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
-                          verified
-                            ? 'bg-[#F5A000] text-[#111111]'
-                            : pending
-                            ? 'bg-[#111111] text-white'
-                            : 'border border-[#e5e7eb] bg-white text-[#525252]'
-                        }`}
-                      >
-                        {verified ? 'Verified' : pending ? 'Awaiting Pay' : 'Pending'}
-                      </span>
+                    {copied ? 'Copied ✓' : 'Copy Link'}
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <a
+                    href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-[4px] border border-[#e5e7eb] bg-white px-3 py-1.5 text-[#111111] hover:border-[#111111]"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-[4px] border border-[#e5e7eb] bg-white px-3 py-1.5 text-[#111111] hover:border-[#111111]"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href={`mailto:?subject=${encodeURIComponent('Join Slum Art Foundation')}&body=${shareText}`}
+                    className="rounded-[4px] border border-[#e5e7eb] bg-white px-3 py-1.5 text-[#111111] hover:border-[#111111]"
+                  >
+                    Email
+                  </a>
+                </div>
+              </div>
+
+              {/* 3 Visual Friend Slots */}
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                {summary.slots.map((slot) => {
+                  const verified = slot.status === 'VERIFIED' && !slot.fraudFlag;
+                  const pending = slot.status === 'PENDING_PAYMENT';
+                  return (
+                    <div
+                      key={slot.slotNumber}
+                      className={`rounded-[8px] border p-4 ${
+                        verified ? 'border-[#F5A000] bg-white' : 'border-[#e5e7eb] bg-[#FAFAFA]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
+                          {verified ? '✓' : slot.slotNumber}
+                        </span>
+                        <span
+                          className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
+                            verified
+                              ? 'bg-[#F5A000] text-[#111111]'
+                              : pending
+                              ? 'bg-[#111111] text-white'
+                              : 'border border-[#e5e7eb] bg-white text-[#525252]'
+                          }`}
+                        >
+                          {verified ? 'Paid ✓' : pending ? 'Waiting Pay' : 'Open'}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-sm font-medium text-[#111111] truncate">{slot.displayName}</p>
                     </div>
-                    <p className="mt-3 text-base font-medium text-[#111111]">{slot.displayName}</p>
-                    <p className="mt-1 text-xs text-[#525252]">
-                      {slot.maskedEmail || 'Share link to invite'}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+                  );
+                })}
+              </div>
+            </section>
 
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-[8px] border border-[#e5e7eb] bg-[#111111] p-6 text-white">
-              <p className="text-xs font-medium text-[#F5A000]">Live metrics</p>
-              <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-[6px] bg-[#171717] p-3">
-                  <dt className="text-[11px] text-white/60">Clicks</dt>
-                  <dd className="mt-1 text-2xl font-bold text-white">{summary.totalClicks}</dd>
+            {/* Right visual photo + stats */}
+            <aside className="space-y-5 lg:col-span-4">
+              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-[#111111] text-white">
+                <img
+                  src="/slumart-ui/gallery/art-3.jpg"
+                  alt="Slum Art community youth"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <div className="p-5">
+                  <p className="text-xs font-medium text-[#F5A000]">Live count</p>
+                  <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-[6px] bg-[#171717] p-2.5">
+                      <dt className="text-[11px] text-white/60">Clicks</dt>
+                      <dd className="text-xl font-bold">{summary.totalClicks}</dd>
+                    </div>
+                    <div className="rounded-[6px] bg-[#171717] p-2.5">
+                      <dt className="text-[11px] text-white/60">Joined</dt>
+                      <dd className="text-xl font-bold">{summary.registeredCount}</dd>
+                    </div>
+                    <div className="rounded-[6px] bg-[#171717] p-2.5">
+                      <dt className="text-[11px] text-[#F5A000]">Paid</dt>
+                      <dd className="text-xl font-bold text-[#F5A000]">{summary.verifiedCount}/3</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div className="rounded-[6px] bg-[#171717] p-3">
-                  <dt className="text-[11px] text-white/60">Signups</dt>
-                  <dd className="mt-1 text-2xl font-bold text-white">{summary.registeredCount}</dd>
-                </div>
-                <div className="rounded-[6px] bg-[#171717] p-3">
-                  <dt className="text-[11px] text-[#F5A000]">Paid</dt>
-                  <dd className="mt-1 text-2xl font-bold text-[#F5A000]">
-                    {summary.verifiedCount}/3
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-6 text-[#111111]">
-              <h2 className="text-lg font-medium text-[#111111]">
-                What counts toward activation?
-              </h2>
-              <p className="mt-2 text-xs leading-5 text-[#525252]">
-                Only genuine accounts registered through your link whose ₦1,000 qualifying payment is
-                server-verified count toward unlocking your dashboard.
-              </p>
-              <ul className="mt-4 space-y-2 text-xs text-[#111111]">
-                <li>• Link clicks alone do not count</li>
-                <li>• Unpaid registrations stay Pending</li>
-                <li>• Duplicate or self-referred accounts are blocked</li>
-                <li>• Refunded payments automatically revoke credit</li>
-              </ul>
-            </div>
-          </aside>
+              </div>
+            </aside>
+          </div>
         </div>
       </main>
     </div>

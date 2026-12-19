@@ -1,8 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
+import { OnboardingSteps } from '@/components/OnboardingSteps';
+import { SpeakButton } from '@/components/SpeakButton';
 
 interface MemberCheckoutClientProps {
   profile: {
@@ -16,6 +17,7 @@ interface MemberCheckoutClientProps {
 export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutClientProps) {
   const [plan, setPlan] = useState<'monthly' | 'yearly'>(initialPlan);
   const [referralCode, setReferralCode] = useState('');
+  const [showRefInput, setShowRefInput] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -35,7 +37,7 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(json?.error || 'Could not initialize Paystack checkout.');
+        setError(json?.error || 'Could not start Paystack payment.');
         setLoading(false);
         return;
       }
@@ -47,7 +49,7 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
         window.location.href = json.authorizationUrl;
         return;
       }
-      setError('Paystack authorization URL was not returned.');
+      setError('Paystack payment link was not returned.');
       setLoading(false);
     } catch {
       setError('Network error while connecting to Paystack.');
@@ -67,154 +69,133 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
         primaryHref="/referral"
         primaryLabel="Referral progress"
       />
-      <main className="container py-12 md:py-16">
-        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-12">
-          <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-8 lg:col-span-7">
-            <p className="text-sm font-medium text-[#F5A000]">Step 2 of 4 · Qualifying payment</p>
-            <h1 className="mt-2 text-[31px] leading-[37px] font-medium text-[#111111]">
-              Activate your initial membership
-            </h1>
-            <p className="mt-2 text-sm text-[#525252]">
-              Signed in as <strong className="text-[#111111]">{profile.fullName}</strong> ({profile.email}).{' '}
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="underline hover:text-[#F5A000]"
-              >
-                Switch account
-              </button>
-            </p>
+      <main className="container py-10 md:py-14">
+        <div className="mx-auto max-w-5xl">
+          <OnboardingSteps currentStep={2} />
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setPlan('monthly')}
-                className={`rounded-[8px] border p-5 text-left transition ${
-                  plan === 'monthly'
-                    ? 'border-[#F5A000] bg-[#111111] text-white'
-                    : 'border-[#e5e7eb] bg-white text-[#111111] hover:border-[#111111]'
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className={plan === 'monthly' ? 'text-[#F5A000]' : 'text-[#525252]'}>
-                    Initial membership
-                  </span>
-                  {plan === 'monthly' && (
-                    <span className="rounded-[4px] bg-[#F5A000] px-2 py-0.5 font-medium text-[#111111]">
-                      Selected
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 text-[31px] leading-[37px] font-bold">₦1,000</p>
-                <p className={`mt-1 text-xs ${plan === 'monthly' ? 'text-white/75' : 'text-[#525252]'}`}>
-                  Qualifying initial membership fee
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPlan('yearly')}
-                className={`rounded-[8px] border p-5 text-left transition ${
-                  plan === 'yearly'
-                    ? 'border-[#F5A000] bg-[#111111] text-white'
-                    : 'border-[#e5e7eb] bg-white text-[#111111] hover:border-[#111111]'
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className={plan === 'yearly' ? 'text-[#F5A000]' : 'text-[#525252]'}>
-                    Annual backing
-                  </span>
-                  {plan === 'yearly' && (
-                    <span className="rounded-[4px] bg-[#F5A000] px-2 py-0.5 font-medium text-[#111111]">
-                      Selected
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 text-[31px] leading-[37px] font-bold">₦12,000</p>
-                <p className={`mt-1 text-xs ${plan === 'yearly' ? 'text-white/75' : 'text-[#525252]'}`}>
-                  12-month movement commitment
-                </p>
-              </button>
-            </div>
-
-            <div className="mt-6">
-              <label htmlFor="refCode" className="block text-sm text-[#111111]">
-                Referral code (optional — if someone invited you)
-              </label>
-              <input
-                id="refCode"
-                type="text"
-                value={referralCode}
-                onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                placeholder="ABCD1234"
-                className="mt-1.5 w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm uppercase text-[#111111] outline-none focus:border-[#111111]"
-              />
-            </div>
-
-            {error && (
-              <div className="mt-5 rounded-[8px] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-                {error}
+          <div className="grid overflow-hidden rounded-[8px] border border-[#e5e7eb] lg:grid-cols-12">
+            {/* Photo visual left column */}
+            <aside className="flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
+              <div className="aspect-[16/11] w-full bg-black">
+                <img
+                  src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg"
+                  alt="Slum Art Foundation movement"
+                  className="h-full w-full object-cover"
+                />
               </div>
-            )}
+              <div className="p-7 space-y-4">
+                <h2 className="text-[24px] leading-[30px] font-bold text-white">
+                  After you pay ₦1,000, get your link right away.
+                </h2>
+                <p className="text-sm leading-6 text-white/80">
+                  Share your link with 3 friends on WhatsApp to open movies and tasks.
+                </p>
+                <SpeakButton
+                  text="Step 2. Choose 1,000 naira and tap the yellow Pay button to pay safely with your card or bank transfer. Right after payment, you get your link to share with 3 friends."
+                  label="Hear step 2"
+                />
+              </div>
+            </aside>
 
-            <button
-              type="button"
-              onClick={handlePaystack}
-              disabled={loading}
-              className="mt-7 inline-flex w-full min-h-[44px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-sm font-medium text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
-            >
-              {loading ? 'Connecting to Paystack...' : `Continue with Paystack · ₦${amount.toLocaleString()}`}
-            </button>
+            <div className="bg-white p-7 md:p-10 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h1 className="text-[28px] leading-[34px] font-bold text-[#111111]">
+                  Pay ₦1,000 Membership
+                </h1>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="text-xs underline text-[#525252] hover:text-[#111111]"
+                >
+                  Switch account
+                </button>
+              </div>
+              <p className="mt-1 text-sm text-[#525252]">
+                Account: <strong className="text-[#111111]">{profile.fullName}</strong>
+              </p>
 
-            <p className="mt-4 text-center text-xs text-[#525252]">
-              Secured by Paystack · Server-verified before issuing your referral link.
-            </p>
-          </div>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setPlan('monthly')}
+                  className={`rounded-[8px] border p-5 text-left transition ${
+                    plan === 'monthly'
+                      ? 'border-[#F5A000] bg-[#111111] text-white'
+                      : 'border-[#e5e7eb] bg-white text-[#111111]'
+                  }`}
+                >
+                  <span className={`text-xs ${plan === 'monthly' ? 'text-[#F5A000]' : 'text-[#525252]'}`}>
+                    Standard Entry ✓
+                  </span>
+                  <p className="mt-1 text-[32px] font-bold">₦1,000</p>
+                  <p className={`text-xs ${plan === 'monthly' ? 'text-white/75' : 'text-[#525252]'}`}>
+                    Initial fee
+                  </p>
+                </button>
 
-          <aside className="rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-8 text-[#111111] lg:col-span-5">
-            <p className="text-xs font-medium text-[#F5A000]">Membership unlock rules</p>
-            <h2 className="mt-2 text-[25px] leading-[30px] font-medium text-[#111111]">
-              What happens after this payment?
-            </h2>
-            <ol className="mt-5 space-y-4 text-sm leading-6 text-[#525252]">
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] bg-[#111111] text-xs font-medium text-white">
-                  1
-                </span>
-                <span>
-                  Our backend verifies your Paystack reference and generates your permanent referral link.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] bg-[#111111] text-xs font-medium text-white">
-                  2
-                </span>
-                <span>
-                  Your status moves to <strong className="text-[#111111]">PAID_PENDING_REFERRALS</strong> and opens your referral portal.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] bg-[#F5A000] text-xs font-medium text-[#111111]">
-                  3
-                </span>
-                <span>
-                  Once three referrals complete their qualifying payment, your streaming dashboard unlocks automatically.
-                </span>
-              </li>
-            </ol>
+                <button
+                  type="button"
+                  onClick={() => setPlan('yearly')}
+                  className={`rounded-[8px] border p-5 text-left transition ${
+                    plan === 'yearly'
+                      ? 'border-[#F5A000] bg-[#111111] text-white'
+                      : 'border-[#e5e7eb] bg-white text-[#111111]'
+                  }`}
+                >
+                  <span className={`text-xs ${plan === 'yearly' ? 'text-[#F5A000]' : 'text-[#525252]'}`}>
+                    Full Year Support
+                  </span>
+                  <p className="mt-1 text-[32px] font-bold">₦12,000</p>
+                  <p className={`text-xs ${plan === 'yearly' ? 'text-white/75' : 'text-[#525252]'}`}>
+                    12 months backing
+                  </p>
+                </button>
+              </div>
 
-            <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-white p-4 text-xs text-[#525252]">
-              Review our{' '}
-              <Link href="/refund-policy" className="underline text-[#111111]">
-                Refund Policy
-              </Link>{' '}
-              and{' '}
-              <Link href="/referral-terms" className="underline text-[#111111]">
-                Referral Terms
-              </Link>
-              .
+              {!showRefInput ? (
+                <button
+                  type="button"
+                  onClick={() => setShowRefInput(true)}
+                  className="mt-5 text-xs underline text-[#525252] hover:text-[#111111]"
+                >
+                  + Enter a friend&apos;s referral code (optional)
+                </button>
+              ) : (
+                <div className="mt-5">
+                  <label htmlFor="refCode" className="block text-xs text-[#525252]">
+                    Friend&apos;s Referral Code
+                  </label>
+                  <input
+                    id="refCode"
+                    type="text"
+                    value={referralCode}
+                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                    placeholder="ABCD1234"
+                    className="mt-1 min-h-[44px] w-full rounded-[6px] border border-[#e5e7eb] px-3 text-sm uppercase"
+                  />
+                </div>
+              )}
+
+              {error && (
+                <div className="mt-5 rounded-[8px] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handlePaystack}
+                disabled={loading}
+                className="mt-7 inline-flex w-full min-h-[54px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
+              >
+                {loading ? 'Opening Paystack...' : `Pay ₦${amount.toLocaleString()} Now →`}
+              </button>
+
+              <p className="mt-3 text-center text-xs text-[#525252]">
+                Safe Paystack payment (Card, Transfer, or USSD).
+              </p>
             </div>
-          </aside>
+          </div>
         </div>
       </main>
     </div>
