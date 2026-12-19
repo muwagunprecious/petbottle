@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 
-export function LandingSections() {
-
 const SLUM_ART_FOUNDATION_CARDS = [
   {
     slot: 'Building Classrooms From Bottles',
@@ -41,6 +39,7 @@ const SLUM_ART_FOUNDATION_CARDS = [
   },
 ];
 
+export function LandingSections() {
   const [showVerifiedDemo, setShowVerifiedDemo] = useState(false);
 
   return (
@@ -48,29 +47,13 @@ const SLUM_ART_FOUNDATION_CARDS = [
       {/* SECTION 3: WHO WE ARE — Emotional Slum Art story + Read More -> /about */}
       <section id="story" className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container grid items-center gap-[44px] lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
               <img
                 src="/slumart-ui/programs/community-1.jpg"
                 alt="Children in underserved Lagos community"
-                className="aspect-[16/10] w-full object-cover object-top"
+                className="aspect-[4/3] w-full object-cover object-top"
               />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-                <img
-                  src="/slumart-ui/pet-school-kids.jpg"
-                  alt="Students learning in Slum Art classroom"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </div>
-              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-                <img
-                  src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.39%20PM%20(1).jpeg"
-                  alt="Adetunwase Adenle at Slum Art PET-bottle school"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </div>
             </div>
           </div>
 
