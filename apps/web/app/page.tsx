@@ -14,9 +14,8 @@ interface LandingConfig {
 }
 
 const DEFAULT_LANDING: LandingConfig = {
-  heroHeadline: 'Every child carries greatness.\nYour gift turns bottles into schools.',
-  heroSubtext:
-    'Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright classroom.',
+  heroHeadline: 'Every Child Deserves the Chance to Become Great',
+  heroSubtext: 'Your support unlocks a child’s greatness.',
   heroImages: [
     '/slumart-ui/pet-school-unveiling-1600.jpg',
     '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',

@@ -85,9 +85,10 @@ export function LandingSections({
             <h2 className="mt-2.5 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
               Poverty should never steal a child&apos;s canvas.
             </h2>
-            <p className="mt-4 text-base leading-[30px] font-normal text-[#525252]">
-              We reach forgotten children through art, music, film, tech, Food Clinic, and mentorship
-              — turning forgotten streets into places of dignity and hope.
+            <p className="mt-4 text-base leading-[30px] font-normal text-[#171717]">
+              Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright
+              classroom. We reach forgotten children through art, music, film, tech, Food Clinic,
+              and mentorship — turning forgotten streets into places of dignity and hope.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">

@@ -43,11 +43,11 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-black/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/35" />
 
       <div className="relative container flex min-h-[580px] lg:min-h-[680px] flex-col justify-center py-20 md:py-24">
-        <div className="max-w-xl">
-          <h1 className="text-[36px] leading-[44px] sm:text-[44px] sm:leading-[52px] font-bold tracking-normal text-white">
+        <div className="max-w-2xl">
+          <h1 className="text-[38px] leading-[46px] sm:text-[50px] sm:leading-[58px] font-bold tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -55,7 +55,9 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
             ))}
           </h1>
 
-          <p className="mt-4 text-base leading-[28px] font-normal text-white/90">{subtext}</p>
+          <p className="mt-5 border-l-4 border-[#F5A000] pl-4 text-[20px] leading-[30px] sm:text-[24px] sm:leading-[34px] font-semibold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+            {subtext}
+          </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link

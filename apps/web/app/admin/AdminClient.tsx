@@ -131,10 +131,8 @@ export function AdminClient({
   const [reviewFeedbackMap, setReviewFeedbackMap] = useState<Record<string, string>>({});
 
   // Campaign CMS state
-  const [heroHeadline, setHeroHeadline] = useState('More than content.\nA movement you can be part of.');
-  const [heroSubtext, setHeroSubtext] = useState(
-    'Join a creative movement built around stories, culture, sustainable education, and a community of people making a difference.'
-  );
+  const [heroHeadline, setHeroHeadline] = useState('Every Child Deserves the Chance to Become Great');
+  const [heroSubtext, setHeroSubtext] = useState('Your support unlocks a child’s greatness.');
   const [heroImagesText, setHeroImagesText] = useState(
     '/slumart-ui/pet-school-unveiling-1600.jpg\n/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg\n/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg'
   );
