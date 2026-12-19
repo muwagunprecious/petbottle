@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  --font-space: 'Space Grotesk', system-ui, sans-serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --teal: #103F42;
   --teal-deep: #092C2F;
   --turquoise: #09C9AC;
