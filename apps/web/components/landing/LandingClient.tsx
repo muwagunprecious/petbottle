@@ -264,16 +264,12 @@ export function LandingSections({
       <section className="bg-white py-[72px] lg:py-[90px] text-[#111111] border-b border-[#e5e7eb]">
         <div className="container grid items-center gap-[44px] lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-                <img src="/slumart-ui/gallery/art-3.jpg" alt="Member 1" className="aspect-square w-full object-cover" />
-              </div>
-              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-                <img src="/slumart-ui/gallery/art-4.jpg" alt="Member 2" className="aspect-square w-full object-cover" />
-              </div>
-              <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-                <img src="/slumart-ui/gallery/art-5.jpg" alt="Member 3" className="aspect-square w-full object-cover" />
-              </div>
+            <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white">
+              <img
+                src="/slumart-ui/largest-comic-gwr.jpg"
+                alt="Largest Collaborative Comic Book — Guinness World Records Official Attempt by Adetunwase Adenle"
+                className="w-full h-auto object-cover"
+              />
             </div>
             <h2 className="pt-2 text-[31px] leading-[37px] tracking-[0.36px] font-medium text-[#111111]">
               Three friends. Instant unlock.
