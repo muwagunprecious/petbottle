@@ -8,7 +8,7 @@ const serverEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_APP_URL: z.url().default('http://localhost:3000'),
 
-  DATABASE_URL: z.string().min(1),
+  DATABASE_URL: z.string().optional(),
   DIRECT_DATABASE_URL: z.string().optional(),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
   DB_STATEMENT_TIMEOUT_MS: z.coerce.number().int().min(500).max(120_000).default(8_000),
