@@ -111,14 +111,15 @@ function RegisterForm() {
               </div>
               <div className="p-7 space-y-4">
                 <h1 className="text-[28px] leading-[34px] font-bold text-white">
-                  Join in 30 seconds.
+                  Stand with a child in 30 seconds.
                 </h1>
                 <p className="text-sm leading-6 text-white/80">
-                  Enter your name, email, and an 8-letter or number PIN to go straight to payment.
+                  Enter your name, email, and an 8-letter or number PIN to donate ₦1,000/month or
+                  ₦12,000/year.
                 </p>
                 <div className="flex items-center gap-3 pt-1">
                   <SpeakButton
-                    text="Step 1. Type your full name, your email address, and any 8 characters for your password. Then tap the yellow button to pay 1,000 naira."
+                    text="Step 1. Type your full name, your email address, and any 8 characters for your password. Then tap Next to donate 1,000 naira per month or 12,000 naira for the year."
                     label="Hear step 1"
                   />
                 </div>
@@ -246,7 +247,7 @@ function RegisterForm() {
                 disabled={loading}
                 className="mt-7 inline-flex w-full min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
               >
-                {loading ? 'Saving account...' : 'Next: Pay ₦1,000 →'}
+                {loading ? 'Saving account...' : 'Next: Donate ₦1,000 →'}
               </button>
             </form>
           </div>

@@ -14,9 +14,9 @@ interface LandingConfig {
 }
 
 const DEFAULT_LANDING: LandingConfig = {
-  heroHeadline: 'More than content.\nA movement you can be part of.',
+  heroHeadline: 'Every child carries greatness.\nYour gift turns bottles into schools.',
   heroSubtext:
-    'Join a creative movement built around stories, culture, sustainable education, and a community of people making a difference.',
+    'Donate ₦1,000 a month and bring 3 friends — together we build 36 PET-bottle schools across Nigeria.',
   heroImages: [
     '/slumart-ui/pet-school-unveiling-1600.jpg',
     '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',
@@ -82,7 +82,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#111111]">
-      <BrandNav primaryHref="/register" primaryLabel="Join movement" />
+      <BrandNav primaryHref="/join-movement" primaryLabel="Donate to Join" />
       <LandingHero
         headline={siteCfg.heroHeadline}
         subtext={siteCfg.heroSubtext}

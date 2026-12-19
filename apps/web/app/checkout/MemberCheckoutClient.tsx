@@ -85,13 +85,13 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
               </div>
               <div className="p-7 space-y-4">
                 <h2 className="text-[24px] leading-[30px] font-bold text-white">
-                  After you pay ₦1,000, get your link right away.
+                  Donate ₦1,000/month or ₦12,000/year to build 36 schools.
                 </h2>
                 <p className="text-sm leading-6 text-white/80">
-                  Share your link with 3 friends on WhatsApp to open movies and tasks.
+                  Right after donating, invite 3 friends to create our caring community.
                 </p>
                 <SpeakButton
-                  text="Step 2. Choose 1,000 naira and tap the yellow Pay button to pay safely with your card or bank transfer. Right after payment, you get your link to share with 3 friends."
+                  text="Step 2. Choose 1,000 naira per month or 12,000 naira for 12 months, and tap the yellow Donate button. Right after donating, invite 3 friends to build 36 PET bottle schools across Nigeria."
                   label="Hear step 2"
                 />
               </div>
@@ -100,7 +100,7 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
             <div className="bg-white p-7 md:p-10 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h1 className="text-[28px] leading-[34px] font-bold text-[#111111]">
-                  Pay ₦1,000 Membership
+                  Donate to a Subscription
                 </h1>
                 <button
                   type="button"
@@ -111,7 +111,7 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
                 </button>
               </div>
               <p className="mt-1 text-sm text-[#525252]">
-                Account: <strong className="text-[#111111]">{profile.fullName}</strong>
+                Donor: <strong className="text-[#111111]">{profile.fullName}</strong>
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -125,11 +125,11 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
                   }`}
                 >
                   <span className={`text-xs ${plan === 'monthly' ? 'text-[#F5A000]' : 'text-[#525252]'}`}>
-                    Standard Entry ✓
+                    Monthly Gift ✓
                   </span>
                   <p className="mt-1 text-[32px] font-bold">₦1,000</p>
                   <p className={`text-xs ${plan === 'monthly' ? 'text-white/75' : 'text-[#525252]'}`}>
-                    Initial fee
+                    Per month · Classroom support
                   </p>
                 </button>
 
@@ -143,11 +143,11 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
                   }`}
                 >
                   <span className={`text-xs ${plan === 'yearly' ? 'text-[#F5A000]' : 'text-[#525252]'}`}>
-                    Full Year Support
+                    12-Month Commitment
                   </span>
                   <p className="mt-1 text-[32px] font-bold">₦12,000</p>
                   <p className={`text-xs ${plan === 'yearly' ? 'text-white/75' : 'text-[#525252]'}`}>
-                    12 months backing
+                    12 months · Full year of care
                   </p>
                 </button>
               </div>
@@ -188,7 +188,7 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
                 disabled={loading}
                 className="mt-7 inline-flex w-full min-h-[54px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
               >
-                {loading ? 'Opening Paystack...' : `Pay ₦${amount.toLocaleString()} Now →`}
+                {loading ? 'Opening Paystack...' : `Donate ₦${amount.toLocaleString()} Now →`}
               </button>
 
               <p className="mt-3 text-center text-xs text-[#525252]">

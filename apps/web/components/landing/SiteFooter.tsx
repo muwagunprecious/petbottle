@@ -23,8 +23,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#mission" className="hover:text-[#F5A000]">
-                  Slum Art Foundation
+                <Link href="/about" className="hover:text-[#F5A000]">
+                  About Slum Art
                 </Link>
               </li>
               <li>
@@ -44,8 +44,8 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-[#F5A000]">Membership</p>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
               <li>
-                <Link href="/register" className="hover:text-[#F5A000]">
-                  Join the Movement
+                <Link href="/join-movement" className="hover:text-[#F5A000]">
+                  Donate to Join
                 </Link>
               </li>
               <li>

@@ -79,7 +79,7 @@ export function CollageGlideSection() {
               Own an original Slum Art portrait.
             </h2>
             <p className="mt-2 text-base text-[#525252]">
-              Tap any gliding collage below to buy for your home or office.
+              Every portrait purchased funds Food Clinic meals, art kits, and safe classrooms.
             </p>
           </div>
           <button

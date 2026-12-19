@@ -1,8 +1,8 @@
 export function OnboardingSteps({ currentStep }: { currentStep: 1 | 2 | 3 }) {
   const steps = [
     { num: 1, title: 'Your details', sub: '30 sec', icon: '👤' },
-    { num: 2, title: 'Pay ₦1,000', sub: '1 min', icon: '💳' },
-    { num: 3, title: 'Share to 3', sub: 'WhatsApp', icon: '🤝' },
+    { num: 2, title: 'Donate ₦1,000', sub: '1 min', icon: '💛' },
+    { num: 3, title: 'Invite 3', sub: 'WhatsApp', icon: '🤝' },
   ];
 
   return (

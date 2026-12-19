@@ -99,15 +99,15 @@ export function MemberReferralClient({
 
               <p className="mt-2 text-sm text-[#525252]">
                 {summary.isActivated
-                  ? 'All 3 qualifying friends have paid.'
-                  : 'Tap the green WhatsApp button to send your link to 3 friends.'}
+                  ? 'All 3 caring friends have donated! Thank you for building classrooms.'
+                  : 'We are building a caring community — share on WhatsApp so 3 friends join and donate ₦1,000.'}
               </p>
 
               {/* Progress bar */}
               <div className="mt-6 rounded-[8px] border border-[#e5e7eb] bg-[#FAFAFA] p-4">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                   <span>
-                    {summary.verifiedCount} of {summary.requiredCount} paid
+                    {summary.verifiedCount} of {summary.requiredCount} donated
                   </span>
                   <span>{summary.progressPercent}%</span>
                 </div>
@@ -209,7 +209,7 @@ export function MemberReferralClient({
                               : 'border border-[#e5e7eb] bg-white text-[#525252]'
                           }`}
                         >
-                          {verified ? 'Paid ✓' : pending ? 'Waiting Pay' : 'Open'}
+                          {verified ? 'Donated ✓' : pending ? 'Waiting Gift' : 'Open'}
                         </span>
                       </div>
                       <p className="mt-3 text-sm font-medium text-[#111111] truncate">{slot.displayName}</p>
