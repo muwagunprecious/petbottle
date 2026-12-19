@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import QRCode from 'qrcode';
+import { SpeakButton } from '@/components/SpeakButton';
 
 const PRESET_AMOUNTS = [1000, 2500, 5000, 10000, 25000, 50000];
 
@@ -29,7 +30,6 @@ export function DonateClient({
       setAmount(String(Math.round(queryAmount)));
     }
 
-    // Warm up Paystack DNS/TLS immediately for instant checkout redirect.
     for (const rel of ['dns-prefetch', 'preconnect'] as const) {
       const link = document.createElement('link');
       link.rel = rel;
@@ -37,14 +37,13 @@ export function DonateClient({
       document.head.appendChild(link);
     }
 
-    // Regenerate QR code if the user is visiting on a custom domain / ngrok URL.
     const liveUrl = `${window.location.origin}/donate`;
     if (liveUrl !== defaultUrl) {
       setFormUrl(liveUrl);
       QRCode.toDataURL(liveUrl, {
         width: 512,
         margin: 2,
-        color: { dark: '#171717', light: '#FFFFFF' },
+        color: { dark: '#111111', light: '#FFFFFF' },
       })
         .then(setQrDataUrl)
         .catch(() => undefined);
@@ -59,7 +58,9 @@ export function DonateClient({
     const parsedAmount = Number(amount);
     if (fullName.trim().length < 2) return setError('Enter your full name.');
     if (!email.trim()) return setError('Enter a valid email address.');
-    if (!Number.isFinite(parsedAmount) || parsedAmount < 100) return setError('Minimum donation is ₦100.');
+    if (!Number.isFinite(parsedAmount) || parsedAmount < 100) {
+      return setError('Minimum donation is ₦100.');
+    }
 
     setSubmitting(true);
     try {
@@ -95,123 +96,184 @@ export function DonateClient({
   }
 
   return (
-    <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
-      <form onSubmit={handleSubmit} className="border-2 border-ink bg-white p-5 sm:p-6 md:p-9 lg:col-span-7">
-        <p className="eyebrow text-amber">Direct donation</p>
-        <h2 className="display mt-2 text-2xl sm:text-3xl md:text-4xl">SUPPORT PET-BOTTLE SCHOOLS.</h2>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Enter your name, email, and any amount you wish to give. No account required — you&apos;ll be taken straight to Paystack secure checkout.
-        </p>
-
-        <div className="mt-6 space-y-5">
-          <label className="block text-sm font-bold">
-            Full name
-            <input
-              type="text"
-              required
-              autoComplete="name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Your full name"
-              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 text-base outline-none focus:bg-white sm:text-sm"
-            />
-          </label>
-
-          <label className="block text-sm font-bold">
-            Email address
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="mt-2 h-12 w-full border border-ink bg-canvas px-4 text-base outline-none focus:bg-white sm:text-sm"
-            />
-          </label>
-
-          <div>
-            <span className="block text-sm font-bold">Donation amount (₦)</span>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {PRESET_AMOUNTS.map((preset) => {
-                const active = Number(amount) === preset;
-                return (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => setAmount(String(preset))}
-                    className={`h-11 border border-ink text-xs font-black transition-colors sm:text-sm ${
-                      active ? 'bg-amber text-ink' : 'bg-canvas hover:bg-amber/30'
-                    }`}
-                  >
-                    ₦{preset.toLocaleString('en-NG')}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-3 flex h-14 border border-ink bg-canvas focus-within:bg-white">
-              <span className="grid w-14 place-items-center border-r border-ink font-black">₦</span>
-              <input
-                aria-label="Custom donation amount"
-                type="number"
-                min="100"
-                step="100"
-                required
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="Enter amount"
-                className="min-w-0 flex-1 bg-transparent px-4 text-base font-bold outline-none"
-              />
-            </div>
-          </div>
+    <div className="grid gap-8 lg:grid-cols-12">
+      {/* Left Donation Card */}
+      <form
+        onSubmit={handleSubmit}
+        className="overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:col-span-7"
+      >
+        <div className="grid grid-cols-2 border-b border-[#e5e7eb]">
+          <img
+            src="/slumart-ui/steps/step-3.jpg"
+            alt="Students smiling at school"
+            className="aspect-[16/9] w-full object-cover object-top"
+          />
+          <img
+            src="/slumart-ui/steps/step-4.jpg"
+            alt="Children creating crayon art"
+            className="aspect-[16/9] w-full object-cover object-top"
+          />
         </div>
 
-        {error && <p className="mt-4 text-sm font-semibold text-red-600">{error}</p>}
-        {redirecting && <p className="mt-4 text-sm font-bold text-ink">Opening Paystack checkout…</p>}
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium text-[#F5A000]">Direct support</p>
+              <h2 className="mt-1 text-[25px] leading-[30px] font-medium text-[#111111]">
+                Support PET-bottle schools
+              </h2>
+            </div>
+            <SpeakButton
+              text="To donate: type your name, your email address, pick an amount, and tap the yellow Donate button to pay safely with Paystack."
+              label="Listen"
+            />
+          </div>
 
-        <button type="submit" disabled={submitting || redirecting} className="btn btn-dark mt-7 w-full">
-          {redirecting
-            ? 'Opening Paystack…'
-            : submitting
-              ? 'Starting checkout…'
-              : `Donate ₦${(Number(amount) || 0).toLocaleString('en-NG')}`}
-        </button>
-        <p className="mt-3 text-center text-xs text-muted">
-          Verified securely via Paystack · Recorded directly in Supabase.
-        </p>
-      </form>
-
-      <aside className="flex flex-col justify-between border-2 border-ink bg-amber p-6 md:p-8 lg:col-span-5">
-        <div>
-          <p className="eyebrow text-ink">Scan to donate</p>
-          <h2 className="display mt-2 text-3xl">DONATION QR CODE.</h2>
-          <p className="mt-2 text-sm leading-6 text-ink/85">
-            Print or display this QR code on the PET-bottle vehicle, flyers, or screens. Anyone who scans it lands straight on this donation form.
+          <p className="mt-2 text-sm text-[#525252]">
+            No account needed — enter your name, email, and any amount below.
           </p>
 
-          <div className="mt-6 flex flex-col items-center border-2 border-ink bg-white p-5">
+          <div className="mt-6 space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="donorName" className="block text-sm font-medium text-[#111111]">
+                  Full name
+                </label>
+                <input
+                  id="donorName"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Your full name"
+                  className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-sm outline-none focus:border-[#111111]"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="donorEmail" className="block text-sm font-medium text-[#111111]">
+                  Email address
+                </label>
+                <input
+                  id="donorEmail"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-sm outline-none focus:border-[#111111]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <span className="block text-sm font-medium text-[#111111]">Choose amount (₦)</span>
+              <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {PRESET_AMOUNTS.map((preset) => {
+                  const active = Number(amount) === preset;
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setAmount(String(preset))}
+                      className={`min-h-[44px] rounded-[6px] border text-sm font-medium transition ${
+                        active
+                          ? 'border-[#111111] bg-[#111111] text-[#F5A000]'
+                          : 'border-[#e5e7eb] bg-[#FAFAFA] text-[#111111] hover:border-[#111111]'
+                      }`}
+                    >
+                      ₦{preset.toLocaleString('en-NG')}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 flex min-h-[48px] overflow-hidden rounded-[6px] border border-[#e5e7eb] bg-white focus-within:border-[#111111]">
+                <span className="grid w-12 place-items-center border-r border-[#e5e7eb] bg-[#FAFAFA] text-sm font-bold text-[#111111]">
+                  ₦
+                </span>
+                <input
+                  aria-label="Custom donation amount"
+                  type="number"
+                  min="100"
+                  step="100"
+                  required
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder="Enter custom amount"
+                  className="min-w-0 flex-1 bg-transparent px-4 text-base font-medium outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {error && (
+            <div className="mt-4 rounded-[6px] border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+              {error}
+            </div>
+          )}
+          {redirecting && (
+            <p className="mt-4 text-sm font-medium text-[#111111]">Opening Paystack checkout…</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting || redirecting}
+            className="mt-6 inline-flex w-full min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
+          >
+            {redirecting
+              ? 'Opening Paystack…'
+              : submitting
+                ? 'Starting checkout…'
+                : `Donate ₦${(Number(amount) || 0).toLocaleString('en-NG')} Now →`}
+          </button>
+
+          <p className="mt-3 text-center text-xs text-[#525252]">
+            Secured by Paystack · 100% direct NGO allocation.
+          </p>
+        </div>
+      </form>
+
+      {/* Right Black + Yellow QR & Share Panel */}
+      <aside className="flex flex-col justify-between rounded-[8px] border border-[#e5e7eb] bg-[#111111] p-6 sm:p-8 text-white lg:col-span-5">
+        <div>
+          <p className="text-xs font-medium text-[#F5A000]">Scan or share</p>
+          <h2 className="mt-1.5 text-[25px] leading-[30px] font-medium text-white">
+            Donation QR code
+          </h2>
+          <p className="mt-2 text-sm text-white/75">
+            Scan this code with any phone camera to open this donation page.
+          </p>
+
+          <div className="mt-6 flex flex-col items-center rounded-[8px] bg-white p-5">
             {qrDataUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={qrDataUrl}
-                alt="QR code linking to The Bottle & The Book donation form"
-                className="h-56 w-56 object-contain"
+                alt="QR code linking to Slum Art Foundation donation form"
+                className="h-52 w-52 object-contain"
               />
             )}
-            <p className="mt-3 break-all text-center font-mono text-xs text-muted">{formUrl}</p>
+            <p className="mt-3 break-all text-center font-mono text-xs text-[#525252]">{formUrl}</p>
           </div>
         </div>
 
         <div className="mt-6 flex flex-col gap-3">
           <a
             href={qrDataUrl}
-            download="bottle-and-book-donation-qr.png"
-            className="btn btn-dark w-full text-center"
+            download="slum-art-donation-qr.png"
+            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-[6px] bg-[#F5A000] px-5 text-sm font-bold text-[#111111] transition hover:bg-[#E09200]"
           >
             Download QR Code (PNG)
           </a>
-          <button type="button" onClick={copyUrl} className="btn w-full bg-white">
-            {copied ? 'Donation link copied!' : 'Copy donation link'}
+          <button
+            type="button"
+            onClick={copyUrl}
+            className="inline-flex w-full min-h-[46px] items-center justify-center rounded-[4px] border border-white/30 bg-transparent px-5 text-sm text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
+          >
+            {copied ? 'Donation link copied ✓' : 'Copy donation link'}
           </button>
         </div>
       </aside>
