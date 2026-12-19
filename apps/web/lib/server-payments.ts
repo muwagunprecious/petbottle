@@ -59,6 +59,8 @@ export async function initializePaystackCheckout(params: {
   fullName: string;
   amountKobo: number;
   appUrl: string;
+  billingPlan?: 'monthly' | 'yearly';
+  monthlyAmountKobo?: number;
 }) {
   const reference = `BB-${params.registrationId.replace(/-/g, '')}-${Date.now().toString(36)}`;
   const res = await fetch('https://api.paystack.co/transaction/initialize', {
@@ -70,7 +72,13 @@ export async function initializePaystackCheckout(params: {
       currency: 'NGN',
       reference,
       callback_url: `${params.appUrl}/referral?registration=${params.registrationId}`,
-      metadata: { type: 'registration', registration_id: params.registrationId, full_name: params.fullName },
+      metadata: {
+        type: 'registration',
+        registration_id: params.registrationId,
+        full_name: params.fullName,
+        billing_plan: params.billingPlan ?? 'monthly',
+        monthly_amount_kobo: params.monthlyAmountKobo ?? params.amountKobo,
+      },
     }),
   });
   const json = await res.json().catch(() => null);

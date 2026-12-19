@@ -14,6 +14,7 @@ const registrationSchema = z.object({
   phone: z.string().trim().max(20).optional().or(z.literal('')),
   country: z.string().trim().min(2).max(80).default('Nigeria'),
   monthlyAmount: z.coerce.number().int().min(1000).max(5000000),
+  billingPlan: z.enum(['monthly', 'yearly']).optional().default('monthly'),
   deliveryType: z.enum(['digital', 'house']),
   deliveryEmail: z.email().trim().toLowerCase().optional(),
   houseAddress: z.string().trim().max(500).optional(),
@@ -49,14 +50,15 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: 'Invalid registration.', details: parsed.error.flatten() }, { status: 400 });
 
     const value = parsed.data;
-    const amountKobo = value.monthlyAmount * 100;
+    const monthlyAmountKobo = value.monthlyAmount * 100;
+    const chargeAmountKobo = value.billingPlan === 'yearly' ? monthlyAmountKobo * 12 : monthlyAmountKobo;
     const { data: registrationId, error } = await supabase().rpc('submit_campaign_registration', {
       payload: {
         full_name: value.fullName,
         email: value.email,
         phone: value.phone || null,
         country: value.country,
-        monthly_amount_kobo: amountKobo,
+        monthly_amount_kobo: monthlyAmountKobo,
         delivery_type: value.deliveryType,
         delivery_email: value.deliveryType === 'digital' ? value.deliveryEmail : null,
         house_address: value.deliveryType === 'house' ? value.houseAddress : null,
@@ -71,7 +73,12 @@ export async function POST(request: NextRequest) {
     }
 
     if (!value.startPayment) {
-      return NextResponse.json({ registration: { id: registrationId } }, { status: 201 });
+      return NextResponse.json({
+        registration: { id: registrationId },
+        billingPlan: value.billingPlan,
+        monthlyAmount: value.monthlyAmount,
+        chargeAmount: chargeAmountKobo / 100,
+      }, { status: 201 });
     }
 
     // Initialize Paystack in the same request — eliminates the second browser round-trip and DB SELECT.
@@ -80,8 +87,10 @@ export async function POST(request: NextRequest) {
       registrationId: String(registrationId),
       email: value.email,
       fullName: value.fullName,
-      amountKobo,
+      amountKobo: chargeAmountKobo,
       appUrl,
+      billingPlan: value.billingPlan,
+      monthlyAmountKobo,
     });
 
     return NextResponse.json({

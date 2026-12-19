@@ -1,8 +1,55 @@
 import { SiteHeader } from '@/components/SiteHeader';
+import { serviceClient } from '@/lib/server-payments';
+import { CheckoutClient, type BillingPlan, type CheckoutPrefill } from './CheckoutClient';
 
-export default function CheckoutPage() {
-  return <><SiteHeader /><main className="container py-16"><div className="grid gap-px border border-ink bg-ink lg:grid-cols-[1fr_380px]">
-    <section className="bg-canvas p-8 md:p-12"><p className="eyebrow">Secure checkout</p><h1 className="display mt-4 text-6xl">CONFIRM YOUR SUPPORT.</h1><div className="mt-10 space-y-5"><label className="block text-sm font-bold">Monthly contribution<div className="mt-2 flex h-14 border border-ink bg-white"><span className="grid w-14 place-items-center border-r border-ink font-black">₦</span><input type="number" min="1000" defaultValue="1000" className="min-w-0 flex-1 px-4 outline-none" /></div></label><label className="flex gap-3 text-sm"><input type="checkbox" defaultChecked />I understand this creates a 12-month subscription with monthly billing.</label></div></section>
-    <aside className="bg-amber p-8"><p className="eyebrow">Subscription summary</p><dl className="mt-8 space-y-4 text-sm"><div className="flex justify-between border-b border-black/20 pb-4"><dt>Monthly contribution</dt><dd className="font-black">₦1,000</dd></div><div className="flex justify-between border-b border-black/20 pb-4"><dt>Duration</dt><dd className="font-black">12 months</dd></div><div className="flex justify-between border-b border-black/20 pb-4"><dt>First payment</dt><dd className="font-black">₦1,000</dd></div><div className="flex justify-between pt-2 text-lg"><dt className="font-bold">12-month commitment</dt><dd className="font-black">₦12,000</dd></div></dl><button className="btn btn-dark mt-8 w-full">Continue to Paystack</button><p className="mt-4 text-xs leading-5">Payment is verified securely by the server. We never receive or store card details.</p></aside>
-  </div></main></>;
+export const dynamic = 'force-dynamic';
+
+export default async function CheckoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ registration?: string; plan?: string; amount?: string }>;
+}) {
+  const params = await searchParams;
+  const regId = typeof params.registration === 'string' ? params.registration.trim() : '';
+  const initialPlan: BillingPlan = params.plan === 'yearly' ? 'yearly' : 'monthly';
+  const queryAmount = Number(params.amount);
+  let initialMonthlyAmount = Number.isFinite(queryAmount) && queryAmount >= 1000 ? Math.round(queryAmount) : 1000;
+
+  let prefill: CheckoutPrefill | undefined;
+
+  if (regId && /^[0-9a-f-]{36}$/i.test(regId)) {
+    try {
+      const { data } = await serviceClient()
+        .from('campaign_registrations')
+        .select('id, full_name, email, monthly_amount_kobo, status')
+        .eq('id', regId)
+        .single();
+      if (data) {
+        prefill = {
+          registrationId: data.id,
+          fullName: data.full_name,
+          email: data.email,
+          alreadyPaid: data.status === 'confirmed',
+        };
+        if (!(Number.isFinite(queryAmount) && queryAmount >= 1000) && data.monthly_amount_kobo) {
+          initialMonthlyAmount = Math.max(1000, Math.round(Number(data.monthly_amount_kobo) / 100));
+        }
+      }
+    } catch {
+      // ignore invalid or unavailable lookup and let user proceed directly
+    }
+  }
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="container py-8 sm:py-16">
+        <CheckoutClient
+          initialPlan={initialPlan}
+          initialMonthlyAmount={initialMonthlyAmount}
+          prefill={prefill}
+        />
+      </main>
+    </>
+  );
 }
