@@ -247,42 +247,37 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 6: DONATE TO SLUM ART FOUNDATION */}
+      {/* SECTION 6: ABOUT SLUM ART FOUNDATION + SLUM ART CHILDREN PHOTO */}
       <section className="bg-white py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container">
           <div className="grid items-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] lg:grid-cols-12">
             <div className="aspect-[16/10] h-full w-full bg-black lg:col-span-6">
               <img
-                src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg"
-                alt="Slum Art Foundation community children"
-                className="h-full w-full object-cover"
+                src="/slumart-ui/pet-school-kids.jpg"
+                alt="Slum Art Foundation children learning and painting inside the PET-bottle school"
+                className="h-full w-full object-cover object-top"
               />
             </div>
 
             <div className="p-8 md:p-12 lg:col-span-6">
               <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
                 <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-                Support Slum Art Foundation
+                About Slum Art Foundation
               </span>
-              <p className="mt-4 text-[2rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-                ₦1,000 / month <span className="text-lg font-normal text-[#475569]">or ₦12,000 / yr</span>
-              </p>
+              <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+                Every child deserves a safe place to create and belong.
+              </h2>
               <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
-                Your donation funds Slum Art programs — feeding children at Food Clinic, putting
-                art and tech tools in their hands, and building safe classrooms.
+                Slum Art Foundation empowers children and young people in underserved communities
+                through visual arts, education, technology, Food Clinic care, and mentorship —
+                helping them discover their gifts and shape a brighter future.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/join-movement"
+                  href="/about"
                   className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
                 >
-                  Donate Now →
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex min-w-[144px] min-h-[48px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
-                >
-                  About Slum Art
+                  Read more →
                 </Link>
               </div>
             </div>
