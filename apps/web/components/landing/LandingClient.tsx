@@ -248,55 +248,12 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 7: SLUM ART FOUNDATION MISSION */}
+      {/* SECTION 7: ON THE GROUND — ASYMMETRIC EDITORIAL SHOWCASE */}
       <section className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
-        <div className="container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-              <img
-                src="/slumart-ui/foundation/pet-bottle-wall-team.jpg"
-                alt="Slum Art Foundation team at the PET-bottle school in Lagos"
-                className="aspect-[4/3] w-full object-cover object-top"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-              Adetunwase Adenle · Founder
-            </span>
-            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-              Slum Art turns neglected streets into places of pride.
-            </h2>
-            <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
-              Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
-              technology, mentorship, and warm community support.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/join-movement"
-                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
-              >
-                Donate to Join
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
-              >
-                Our Story →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: ON THE GROUND — ASYMMETRIC EDITORIAL SHOWCASE */}
-      <section className="bg-white py-16 lg:py-24 px-4 text-[#111111]">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
-              <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+              <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
                 <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
                 13 programs · 6 community initiatives
               </span>
@@ -314,7 +271,7 @@ export function LandingSections() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
             {/* Left Dominant Featured Bento Card */}
-            <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] lg:col-span-7">
+            <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white lg:col-span-7">
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
                 <img
                   src="/slumart-ui/foundation/youth-collage-future.jpg"
@@ -338,7 +295,7 @@ export function LandingSections() {
 
             {/* Right Stacked Spotlight Pair */}
             <div className="grid gap-6 lg:col-span-5">
-              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] sm:grid-cols-12">
+              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white sm:grid-cols-12">
                 <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-[#111111]">
                   <img
                     src="/slumart-ui/pet-school-main.jpg"
@@ -387,6 +344,49 @@ export function LandingSections() {
                   </Link>
                 </div>
               </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: SLUM ART FOUNDATION MISSION */}
+      <section className="bg-white py-16 lg:py-24 px-4 text-[#111111]">
+        <div className="container grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
+              <img
+                src="/slumart-ui/foundation/pet-bottle-wall-team.jpg"
+                alt="Slum Art Foundation team at the PET-bottle school in Lagos"
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
+              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+              Adetunwase Adenle · Founder
+            </span>
+            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+              Slum Art turns neglected streets into places of pride.
+            </h2>
+            <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
+              Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
+              technology, mentorship, and warm community support.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/join-movement"
+                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+              >
+                Donate to Join
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
+              >
+                Our Story →
+              </Link>
             </div>
           </div>
         </div>
