@@ -48,10 +48,11 @@ function RegisterForm() {
   const paidParam = params.get('paid') === '1';
   const callbackRef = (params.get('reference') || params.get('trxref') || '').trim();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [phone, setPhone] = useState('');
 
   const [agreeDonate, setAgreeDonate] = useState(false);
   const [agreeInvite, setAgreeInvite] = useState(false);
@@ -161,12 +162,26 @@ function RegisterForm() {
     setStep(3);
   }
 
+  function handlePledgeNext(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (checkedCount < 2) {
+      setError('Please check at least 2 of the agreements above to continue.');
+      return;
+    }
+    setStep(4);
+  }
+
   async function handleDonate(e: React.FormEvent) {
     e.preventDefault();
     setError('');
 
     if (checkedCount < 2) {
       setError('Please check at least 2 of the agreements above before donating.');
+      return;
+    }
+    if (phone.trim().length < 7) {
+      setError('Please enter a valid phone number.');
       return;
     }
 
@@ -184,6 +199,7 @@ function RegisterForm() {
           fullName,
           email: email.trim(),
           password,
+          phone: phone.trim(),
           country: 'Nigeria',
           referralCode: queryRef,
         }),
@@ -335,10 +351,10 @@ function RegisterForm() {
     <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
       <BrandNav primaryHref="/login" primaryLabel="Login" />
 
-      <main className="container py-10 md:py-16">
+      <main className="container py-4 md:py-14">
         <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] lg:grid-cols-12">
-          {/* Left Campaign Showcase */}
-          <div className="flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
+          {/* Campaign Showcase (below form on mobile so form shows without scrolling) */}
+          <div className="order-2 lg:order-1 flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
             <div className="aspect-[16/11] w-full bg-black">
               <img
                 src="/slumart-ui/pet-glide/pet-1.jpg"
@@ -346,11 +362,11 @@ function RegisterForm() {
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <div className="p-7 space-y-3">
+            <div className="p-6 sm:p-7 space-y-3">
               <span className="inline-block rounded-full bg-[#F5A000]/20 border border-[#F5A000]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#F5A000]">
-                Step {step} of 3
+                Step {step} of 4
               </span>
-              <h2 className="text-2xl font-bold leading-tight text-white">
+              <h2 className="text-xl sm:text-2xl font-bold leading-tight text-white">
                 Help build 36 PET bottle schools across Nigeria.
               </h2>
               <p className="text-sm leading-6 text-white/75">
@@ -359,8 +375,8 @@ function RegisterForm() {
             </div>
           </div>
 
-          {/* Right Progressive 3-Step Form */}
-          <div className="p-7 sm:p-10 lg:col-span-7 flex flex-col justify-center">
+          {/* Progressive 4-Step Form (first on mobile, zero scroll needed) */}
+          <div className="order-1 lg:order-2 p-5 sm:p-10 lg:col-span-7 flex flex-col justify-center">
             {referrerBanner && (
               <div className="mb-5 rounded-xl border border-[#F5A000]/40 bg-[#FEF3C7]/40 px-4 py-2.5 text-xs font-semibold text-[#92400E]">
                 {referrerBanner}
@@ -375,7 +391,7 @@ function RegisterForm() {
 
             {/* STEP 1: Email + Get Started */}
             {step === 1 && (
-              <form onSubmit={handleGetStarted} className="space-y-5">
+              <form key="reg-step-1" onSubmit={handleGetStarted} className="space-y-4 sm:space-y-5">
                 <div>
                   <h1 className="text-2xl sm:text-[1.85rem] font-bold tracking-[-0.02em] text-[#111111]">
                     Join the Movement
@@ -418,7 +434,7 @@ function RegisterForm() {
 
             {/* STEP 2: Password + Next */}
             {step === 2 && (
-              <form onSubmit={handlePasswordNext} className="space-y-5">
+              <form key="reg-step-2" onSubmit={handlePasswordNext} className="space-y-4 sm:space-y-5">
                 <div>
                   <h1 className="text-2xl sm:text-[1.85rem] font-bold tracking-[-0.02em] text-[#111111]">
                     Create your password
@@ -474,21 +490,21 @@ function RegisterForm() {
               </form>
             )}
 
-            {/* STEP 3: 2 Mandatory + 1 Optional Checkboxes + Donate (Paystack) */}
+            {/* STEP 3: 2 Mandatory + 1 Optional Checkboxes + Next */}
             {step === 3 && (
-              <form onSubmit={handleDonate} className="space-y-5">
+              <form key="reg-step-3" onSubmit={handlePledgeNext} className="space-y-4">
                 <div>
-                  <h1 className="text-2xl sm:text-[1.95rem] font-extrabold tracking-[-0.02em] text-black">
+                  <h1 className="text-xl sm:text-[1.95rem] font-extrabold tracking-[-0.02em] text-black">
                     Confirm Your Pledge
                   </h1>
-                  <p className="mt-1.5 text-[15px] font-medium text-[#111111]">
-                    Tick at least two agreements below to donate with Paystack (any one is optional).
+                  <p className="mt-1 text-sm sm:text-[15px] font-medium text-[#111111]">
+                    Tick at least two agreements below (any one is optional).
                   </p>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <label
-                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                    className={`flex items-start gap-3 rounded-xl border-2 p-3 sm:p-3.5 text-sm sm:text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
                       agreeDonate
                         ? 'border-[#111111] bg-[#FFFBEB]'
                         : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
@@ -507,7 +523,7 @@ function RegisterForm() {
                   </label>
 
                   <label
-                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                    className={`flex items-start gap-3 rounded-xl border-2 p-3 sm:p-3.5 text-sm sm:text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
                       agreeInvite
                         ? 'border-[#111111] bg-[#FFFBEB]'
                         : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
@@ -523,7 +539,7 @@ function RegisterForm() {
                   </label>
 
                   <label
-                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                    className={`flex items-start gap-3 rounded-xl border-2 p-3 sm:p-3.5 text-sm sm:text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
                       agreeCampaign
                         ? 'border-[#111111] bg-[#FFFBEB]'
                         : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
@@ -539,11 +555,11 @@ function RegisterForm() {
                   </label>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setPlan('monthly')}
-                    className={`rounded-xl border-2 p-3.5 text-left text-sm sm:text-[15px] transition ${
+                    className={`rounded-xl border-2 p-3 text-left text-xs sm:text-[15px] transition ${
                       plan === 'monthly'
                         ? 'border-[#F5A000] bg-[#111111] text-white'
                         : 'border-[#CBD5E1] bg-white text-black hover:border-[#111111]'
@@ -554,7 +570,7 @@ function RegisterForm() {
                   <button
                     type="button"
                     onClick={() => setPlan('yearly')}
-                    className={`rounded-xl border-2 p-3.5 text-left text-sm sm:text-[15px] transition ${
+                    className={`rounded-xl border-2 p-3 text-left text-xs sm:text-[15px] transition ${
                       plan === 'yearly'
                         ? 'border-[#F5A000] bg-[#111111] text-white'
                         : 'border-[#CBD5E1] bg-white text-black hover:border-[#111111]'
@@ -564,7 +580,7 @@ function RegisterForm() {
                   </button>
                 </div>
 
-                <div className="rounded-xl border-2 border-[#F5A000]/60 bg-[#FFFDF5] px-4 py-3.5 text-sm leading-6 font-medium text-black">
+                <div className="rounded-xl border-2 border-[#F5A000]/60 bg-[#FFFDF5] px-3.5 py-2.5 text-xs sm:text-sm leading-5 font-medium text-black">
                   As part of our appreciation for your donation and invitation, we would be giving
                   you <strong className="font-extrabold text-black">premium access to SlumFilms movies</strong>,
                   where you can watch our content.
@@ -577,6 +593,56 @@ function RegisterForm() {
                       setError('');
                       setStep(2);
                     }}
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
+                  >
+                    ← Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={checkedCount < 2}
+                    className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-black transition hover:bg-[#E09200] disabled:opacity-50"
+                  >
+                    Next →
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* STEP 4: Phone Number + Donate (Paystack) */}
+            {step === 4 && (
+              <form key="reg-step-4" onSubmit={handleDonate} className="space-y-4 sm:space-y-5">
+                <div>
+                  <h1 className="text-2xl sm:text-[1.95rem] font-extrabold tracking-[-0.02em] text-black">
+                    Enter your phone number
+                  </h1>
+                  <p className="mt-1.5 text-sm sm:text-[15px] font-medium text-[#111111]">
+                    Almost done — enter your phone number to complete your{' '}
+                    <strong>₦{plan === 'yearly' ? '12,000' : '1,000'}</strong> donation with Paystack.
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-bold text-[#111111]">
+                    Phone Number
+                  </label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+234 800 000 0000"
+                    className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-[#CBD5E1] bg-white px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
+                  />
+                </div>
+
+                <div className="flex items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError('');
+                      setStep(3);
+                    }}
                     disabled={loading}
                     className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
                   >
@@ -584,7 +650,7 @@ function RegisterForm() {
                   </button>
                   <button
                     type="submit"
-                    disabled={loading || checkedCount < 2}
+                    disabled={loading}
                     className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-black transition hover:bg-[#E09200] disabled:opacity-50"
                   >
                     {loading
