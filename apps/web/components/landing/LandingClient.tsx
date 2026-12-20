@@ -252,20 +252,20 @@ export function LandingSections() {
               <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] sm:grid-cols-12">
                 <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-[#111111]">
                   <img
-                    src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg"
-                    alt="Slum Art PET-bottle mobile classroom truck"
+                    src="/slumart-ui/pet-school-main.jpg"
+                    alt="Student inside the Slum Art PET Bottle School in Ijora Badia, Lagos"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="p-5 sm:col-span-7 flex flex-col justify-center">
                   <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                    Outreach Vehicle
+                    Ijora Badia, Lagos
                   </p>
                   <h3 className="mt-1.5 text-lg leading-[1.25] font-bold text-[#111111]">
-                    PET-Bottle Classrooms On Wheels
+                    Slum Art PET Bottle School
                   </h3>
                   <p className="mt-2 text-sm leading-[1.5] text-[#475569]">
-                    Bringing books, paints, and mentors straight into Lagos slums.
+                    Recycled plastic bottles turned into a bright, lasting school for children in Ijora Badia.
                   </p>
                 </div>
               </article>
