@@ -22,8 +22,9 @@ const config: Config = {
         muted: '#475569',
       },
       fontFamily: {
-        sans: ['"Inter"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        display: ['"Inter"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        sans: ['var(--font-heading)', '"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['var(--font-heading)', '"Plus Jakarta Sans"', 'sans-serif'],
+        heading: ['var(--font-heading)', '"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       borderRadius: {

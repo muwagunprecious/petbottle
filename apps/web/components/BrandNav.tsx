@@ -12,8 +12,6 @@ interface BrandNavProps {
 }
 
 export function BrandNav({
-  loggedInEmail,
-  role,
   primaryHref = '/donate',
   primaryLabel = 'Donate',
 }: BrandNavProps) {
@@ -36,8 +34,6 @@ export function BrandNav({
     { href: '/contact', label: 'Contact' },
   ];
 
-  const accountHref = role === 'admin' ? '/admin' : loggedInEmail ? '/dashboard' : '/login';
-  const accountLabel = role === 'admin' ? 'Admin' : loggedInEmail ? 'My Account' : 'Login';
   const resolvedPrimaryHref = primaryHref === '/register' ? '/join-movement' : primaryHref;
   const resolvedPrimaryLabel = primaryLabel === 'Join movement' ? 'Donate to Join' : primaryLabel;
 
@@ -65,13 +61,7 @@ export function BrandNav({
             ))}
           </nav>
 
-          <div className="flex items-center gap-3 pl-2">
-            <Link
-              href={accountHref}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000]"
-            >
-              {accountLabel}
-            </Link>
+          <div className="flex items-center pl-2">
             <Link
               href={resolvedPrimaryHref}
               className="inline-flex min-w-[132px] min-h-[42px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -113,13 +103,6 @@ export function BrandNav({
               </Link>
             ))}
             <div className="mt-2 flex flex-col gap-2.5 pt-3 border-t border-white/10">
-              <Link
-                href={accountHref}
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white"
-              >
-                {accountLabel}
-              </Link>
               <Link
                 href={resolvedPrimaryHref}
                 onClick={() => setMobileOpen(false)}

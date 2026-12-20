@@ -77,23 +77,17 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
         <path d="M0 10C48 34 86 70 132 120H98C56 76 26 48 0 34V10Z" />
       </svg>
 
-      <div className="relative container flex min-h-[620px] lg:min-h-[700px] flex-col justify-between px-4 py-14 md:py-20">
-        <div className="max-w-2xl pt-4 md:pt-8">
-          {/* Eyebrow pill matching screenshot */}
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white/90">
-            <span className="h-2 w-2 rounded-full bg-[#F5A000]" />
-            <span>Education &bull; Art &bull; Opportunity</span>
-          </div>
-
+      <div className="relative container flex min-h-[580px] lg:min-h-[650px] flex-col justify-center px-4 py-14 md:py-20">
+        <div className="max-w-2xl">
           <h1 className="text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] leading-[1.06] font-extrabold tracking-[-0.025em] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
             {renderFormattedHeadline(headline)}
           </h1>
 
-          <p className="mt-5 max-w-lg text-base sm:text-lg leading-[1.6] font-normal text-white/85">
+          <p className="mt-4 max-w-lg text-base sm:text-lg leading-[1.6] font-normal text-white/85">
             {subtext}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center gap-3.5">
             <Link
               href="/join-movement"
               className="inline-flex min-w-[176px] min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F5A000] px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -111,8 +105,8 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
           </div>
         </div>
 
-        {/* Bottom row: Nigerian icon beside 36 States + Official Attempt PNG logo */}
-        <div className="relative mt-12 flex flex-wrap items-center justify-between gap-6">
+        {/* Bottom row closer beneath hero buttons */}
+        <div className="relative mt-6 flex flex-wrap items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6 sm:gap-10">
             <div className="flex items-center gap-3">
               {/* Nigerian Flag SVG Icon */}

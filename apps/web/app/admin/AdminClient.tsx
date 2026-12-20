@@ -132,7 +132,9 @@ export function AdminClient({
 
   // Campaign CMS state
   const [heroHeadline, setHeroHeadline] = useState('Every Child Deserves the Chance to Become Great');
-  const [heroSubtext, setHeroSubtext] = useState('Your support unlocks a child’s greatness.');
+  const [heroSubtext, setHeroSubtext] = useState(
+    "Through art, education and innovation, we're building brighter futures for every Nigerian child."
+  );
   const [heroImagesText, setHeroImagesText] = useState(
     '/slumart-ui/pet-school-unveiling-1600.jpg\n/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg\n/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.38%20PM.jpeg'
   );
