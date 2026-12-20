@@ -193,10 +193,10 @@ export function LandingSections() {
 
           <div className="mt-7 flex items-center justify-center">
             <Link
-              href="/donate"
+              href="/guiness-world-record"
               className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full border border-white bg-transparent px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              Donate
+              Join the Movement
             </Link>
           </div>
         </div>
