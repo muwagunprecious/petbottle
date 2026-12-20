@@ -73,10 +73,10 @@ export default function GuinnessWorldRecordPage() {
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <BrandNav primaryHref="/donate" primaryLabel="Donate" />
 
-      {/* Frameless Carousel Stage Sized Comfortably Inside Viewport with Side Arrows */}
-      <main className="relative flex-1 w-full flex flex-col items-center justify-center py-8 sm:py-10 px-14 sm:px-20 bg-white">
+      {/* Frameless Carousel Stage Filling Almost Whole Screen Without Scrolling */}
+      <main className="relative flex-1 w-full flex flex-col items-center justify-center py-4 sm:py-5 px-14 sm:px-20 lg:px-24 bg-white overflow-x-hidden">
         {/* Top Floating Progress Indicator */}
-        <div className="mb-5 flex items-center justify-center">
+        <div className="mb-3 sm:mb-4 flex items-center justify-center shrink-0">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-1.5">
             <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#F5A000]">
               Slide {slide} of 4
@@ -119,53 +119,53 @@ export default function GuinnessWorldRecordPage() {
           →
         </button>
 
-        {/* SLIDE 1: Reduced Height & Width Comic Cover */}
+        {/* SLIDE 1: Large Comic Cover Fitting Whole Viewport Comfortably */}
         {slide === 1 && (
-          <div className="mx-auto w-full max-w-xl overflow-hidden bg-[#FFA800]">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-center overflow-hidden bg-[#FFA800] md:h-[74vh] md:max-h-[660px]">
             <img
               src="/slumart-ui/gwr/slide-1-cover.jpg"
               alt="Guinness World Records Official Attempt: Largest Collaborative Comic Book by Adetunwase Adenle"
-              className="max-h-[420px] w-full object-contain"
+              className="max-h-[74vh] md:h-full w-full object-contain"
             />
           </div>
         )}
 
-        {/* SLIDE 2: Meet Adetunwase (Slightly Bigger Section & Bigger Partner Logos) */}
+        {/* SLIDE 2: Meet Adetunwase (Large Screen-Filling Proportions + Big Partner Logos) */}
         {slide === 2 && (
-          <div className="mx-auto w-full max-w-5xl bg-white">
-            <div className="px-2 sm:px-6 pt-2 pb-6">
-              <div className="mx-auto max-w-lg text-center">
-                <h1 className="text-[2.1rem] sm:text-[3.1rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-[#111111]">
+          <div className="mx-auto flex w-full max-w-7xl flex-col justify-between bg-white md:min-h-[74vh] md:max-h-[680px]">
+            <div className="px-2 sm:px-8 pt-2 pb-4 my-auto">
+              <div className="mx-auto max-w-xl text-center">
+                <h1 className="text-[2.25rem] sm:text-[3.5rem] leading-[1.04] font-extrabold tracking-[-0.03em] text-[#111111]">
                   Meet Adetunwase
                 </h1>
-                <div className="mt-1.5 flex justify-end pr-4">
-                  <svg viewBox="0 0 180 14" className="h-3.5 w-36 sm:w-44" aria-hidden="true">
+                <div className="mt-1.5 flex justify-end pr-6">
+                  <svg viewBox="0 0 180 14" className="h-3.5 w-40 sm:w-48" aria-hidden="true">
                     <path d="M4 9 C60 2, 130 2, 174 6 C145 13, 62 12, 4 9 Z" fill="#FFA800" />
                   </svg>
                 </div>
               </div>
 
-              <div className="mt-8 grid items-center gap-10 md:grid-cols-12">
+              <div className="mt-7 sm:mt-10 grid items-center gap-10 md:grid-cols-12">
                 <div className="md:col-span-5 flex justify-center">
-                  <div className="relative h-[265px] w-[250px] sm:h-[310px] sm:w-[290px] bg-[#FFA800] pt-4 px-3 flex items-end justify-center shadow-[10px_10px_0_#8B0000]">
+                  <div className="relative h-[280px] w-[265px] sm:h-[360px] sm:w-[340px] bg-[#FFA800] pt-4 px-3 flex items-end justify-center shadow-[12px_12px_0_#8B0000]">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-5 top-3 h-6 w-16 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
+                      className="absolute -left-5 top-3 h-7 w-18 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute -right-5 bottom-3 h-6 w-16 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
+                      className="absolute -right-5 bottom-3 h-7 w-18 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
                     />
                     <img
                       src="/slumart-ui/gwr/adetunwase-cutout.png"
                       alt="Adetunwase Adenle"
-                      className="max-h-[275px] w-auto object-contain"
+                      className="max-h-[250px] sm:max-h-[330px] w-auto object-contain"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-7 space-y-6">
-                  <p className="text-base sm:text-xl leading-[1.65] text-[#111111]">
+                  <p className="text-base sm:text-[1.35rem] leading-[1.6] text-[#111111]">
                     My name is <strong>Adetunwase Adenle</strong>, a 4x Guinness World Records
                     holder, artist, and art educator. Through Slum Art Foundation and Animation
                     Hub, I am on a mission to build 36 sustainable PET bottle schools across
@@ -176,7 +176,7 @@ export default function GuinnessWorldRecordPage() {
               </div>
             </div>
 
-            <div className="relative mt-4 h-7 w-full overflow-hidden bg-white">
+            <div className="relative mt-2 h-7 sm:h-9 w-full overflow-hidden bg-white shrink-0">
               <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
                 <path d="M0 18 Q120 4 240 16 T480 14 T720 18 T960 12 T1200 18 L1200 40 L0 40 Z" fill="#9C4D22" />
                 <path d="M0 24 Q180 14 360 24 T720 22 T1080 26 L1200 24 L1200 40 L0 40 Z" fill="#7A3614" />
@@ -185,28 +185,28 @@ export default function GuinnessWorldRecordPage() {
           </div>
         )}
 
-        {/* SLIDE 3: Why are we doing this? (Smaller Width + Text Shifted Upward) */}
+        {/* SLIDE 3: Why are we doing this? (Large Screen-Filling Proportions + Upward Copy) */}
         {slide === 3 && (
-          <div className="mx-auto grid w-full max-w-4xl md:grid-cols-12 overflow-hidden">
-            <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] px-6 sm:px-8 pt-6 pb-7 text-[#111111]">
+          <div className="mx-auto grid w-full max-w-6xl md:grid-cols-12 md:h-[74vh] md:max-h-[660px] overflow-hidden">
+            <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] px-7 sm:px-10 pt-7 sm:pt-9 pb-7 text-[#111111]">
               <div>
-                <h1 className="text-[1.85rem] sm:text-[2.35rem] leading-[1.06] font-extrabold tracking-[-0.02em] text-white">
+                <h1 className="text-[2rem] sm:text-[2.95rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-white">
                   Why are we
                   <br />
                   doing this?
                 </h1>
-                <svg viewBox="0 0 120 10" className="mt-1.5 h-2 w-24" aria-hidden="true">
+                <svg viewBox="0 0 120 10" className="mt-2 h-2.5 w-28" aria-hidden="true">
                   <path d="M2 7 C40 2, 85 2, 118 6 C85 8, 40 9, 2 7 Z" fill="#FFFFFF" />
                 </svg>
 
-                <div className="mt-3 relative pl-5 pr-1">
+                <div className="mt-4 relative pl-6 pr-2">
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 -top-1.5 font-serif text-3xl font-black leading-none text-[#111111]"
+                    className="absolute left-0 -top-2 font-serif text-4xl font-black leading-none text-[#111111]"
                   >
                     “
                   </span>
-                  <p className="text-sm sm:text-[15px] leading-[1.58] font-medium text-[#111111]">
+                  <p className="text-sm sm:text-[1.12rem] leading-[1.6] font-medium text-[#111111]">
                     As a fine art and animation teacher for over two decades, I realised that many
                     children in underserved communities, villages, and low-income families lack
                     access to quality education. This inspired us to build affordable,{' '}
@@ -215,7 +215,7 @@ export default function GuinnessWorldRecordPage() {
                     education, creativity, and digital skills, regardless of where they live.
                     <span
                       aria-hidden="true"
-                      className="ml-1 inline-block align-bottom font-serif text-xl font-black leading-none text-[#111111]"
+                      className="ml-1 inline-block align-bottom font-serif text-2xl font-black leading-none text-[#111111]"
                     >
                       ”
                     </span>
@@ -228,23 +228,23 @@ export default function GuinnessWorldRecordPage() {
               </div>
             </div>
 
-            <div className="md:col-span-6 min-h-[260px] sm:min-h-[370px] bg-[#111111]">
+            <div className="md:col-span-6 min-h-[280px] md:h-full bg-[#111111]">
               <img
                 src="/slumart-ui/gwr/slide-3-pet-school.jpg"
                 alt="Slum Art sustainable PET bottle school"
-                className="h-full w-full max-h-[430px] object-cover object-center"
+                className="h-full w-full object-cover object-center"
               />
             </div>
           </div>
         )}
 
-        {/* SLIDE 4: Why Should You Join Us? (Comfortable Size inside Viewport) */}
+        {/* SLIDE 4: Why Should You Join Us? (Large Screen-Filling Proportions) */}
         {slide === 4 && (
-          <div className="mx-auto grid w-full max-w-4xl md:grid-cols-12 overflow-hidden">
-            <div className="relative md:col-span-6 flex min-h-[300px] sm:min-h-[400px] items-end justify-center overflow-hidden bg-[#FFA800] px-6 pt-16">
+          <div className="mx-auto grid w-full max-w-6xl md:grid-cols-12 md:h-[74vh] md:max-h-[660px] overflow-hidden">
+            <div className="relative md:col-span-6 flex min-h-[320px] md:h-full items-end justify-center overflow-hidden bg-[#FFA800] px-6 pt-16">
               <svg
                 viewBox="0 0 380 320"
-                className="pointer-events-none absolute inset-x-0 top-6 mx-auto w-[280px] sm:w-[320px]"
+                className="pointer-events-none absolute inset-x-0 top-6 sm:top-10 mx-auto w-[300px] sm:w-[390px]"
                 aria-hidden="true"
               >
                 <defs>
@@ -265,19 +265,19 @@ export default function GuinnessWorldRecordPage() {
                 <img
                   src="/slumart-ui/gwr/adetunwase-profile.png"
                   alt="Adetunwase Akanni Adenle profile"
-                  className="max-h-[265px] sm:max-h-[320px] w-auto object-contain [filter:drop-shadow(5px_0_0_#ffffff)_drop-shadow(-5px_0_0_#ffffff)_drop-shadow(0_-5px_0_#ffffff)_drop-shadow(10px_-5px_0_#8B0000)]"
+                  className="max-h-[290px] sm:max-h-[450px] w-auto object-contain [filter:drop-shadow(5px_0_0_#ffffff)_drop-shadow(-5px_0_0_#ffffff)_drop-shadow(0_-5px_0_#ffffff)_drop-shadow(10px_-5px_0_#8B0000)]"
                 />
               </div>
             </div>
 
-            <div className="md:col-span-6 flex flex-col justify-center bg-white p-6 sm:p-10 text-[#111111]">
-              <h1 className="text-[1.9rem] sm:text-[2.45rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#111111]">
+            <div className="md:col-span-6 flex flex-col justify-center bg-white p-6 sm:p-12 text-[#111111]">
+              <h1 className="text-[2.1rem] sm:text-[3rem] leading-[1.06] font-extrabold tracking-[-0.02em] text-[#111111]">
                 Why Should{' '}
                 <br />
                 You Join Us?
               </h1>
 
-              <div className="mt-5 space-y-3.5 text-sm sm:text-base leading-[1.6] text-[#111111]">
+              <div className="mt-6 space-y-4 text-base sm:text-[1.15rem] leading-[1.65] text-[#111111]">
                 <p>
                   We cannot do this alone. We need your voice, your action, and your impact to
                   build a brighter future for the next generation.

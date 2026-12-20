@@ -169,12 +169,12 @@ export default function VolunteersPage() {
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <BrandNav primaryHref="/guiness-world-record" primaryLabel="Donate to Join" />
 
-      {/* Full-Width Frameless Stage with Left & Right Side Navigation Arrows */}
-      <main className="relative flex-1 w-full overflow-hidden flex flex-col bg-white">
+      {/* Near Full-Screen Frameless Stage Sized Comfortably Inside Viewport */}
+      <main className="relative flex-1 w-full flex flex-col items-center justify-center py-4 sm:py-5 px-14 sm:px-20 lg:px-24 bg-white overflow-x-hidden">
         {/* Top Floating Step Indicator */}
         {!(step === 6 && formSubStep === 'done') && (
-          <div className="pointer-events-none absolute top-4 left-0 right-0 z-30 flex items-center justify-center">
-            <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#111111]/85 px-4 py-1.5 backdrop-blur-sm">
+          <div className="mb-3 sm:mb-4 flex items-center justify-center shrink-0">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-1.5">
               <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#F5A000]">
                 {step <= 4
                   ? VOLUNTEER_SLIDES[step - 1]?.badge
@@ -238,15 +238,15 @@ export default function VolunteersPage() {
           </button>
         )}
 
-        {/* SLIDES 1 - 4: Full Screen Width Frameless (Text Left + Cropped Photo Right) */}
+        {/* SLIDES 1 - 4: Large Viewport-Fitted Frameless Layout (Text Left + Cropped Photo Right) */}
         {currentStory && (
-          <div className="grid flex-1 w-full md:grid-cols-12 min-h-[calc(100vh-76px)]">
-            <div className="flex flex-col justify-center bg-white pl-14 pr-14 sm:pl-24 sm:pr-12 pt-20 pb-12 text-[#111111] md:col-span-6">
+          <div className="mx-auto grid w-full max-w-6xl md:grid-cols-12 md:h-[74vh] md:max-h-[660px] overflow-hidden bg-white">
+            <div className="flex flex-col justify-center bg-white pr-4 sm:pr-10 py-6 text-[#111111] md:col-span-6">
               <div className="max-w-xl">
-                <h1 className="text-[2rem] sm:text-[2.65rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111111]">
+                <h1 className="text-[1.9rem] sm:text-[2.65rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111111]">
                   {currentStory.heading}
                 </h1>
-                <div className="mt-5 space-y-4 text-sm sm:text-base leading-[1.7] text-[#1E293B]">
+                <div className="mt-4 space-y-3.5 text-sm sm:text-base leading-[1.68] text-[#1E293B]">
                   {currentStory.paragraphs.map((p, idx) => (
                     <p key={idx}>
                       {p.title && (
@@ -261,7 +261,7 @@ export default function VolunteersPage() {
               </div>
             </div>
 
-            <div className="min-h-[340px] bg-[#111111] md:col-span-6">
+            <div className="min-h-[300px] md:h-full bg-[#111111] md:col-span-6">
               <img
                 src={currentStory.image}
                 alt={currentStory.alt}
@@ -271,9 +271,9 @@ export default function VolunteersPage() {
           </div>
         )}
 
-        {/* SLIDE 5: YOUR FIRST THREE DAYS (Full Screen Width Frameless) */}
+        {/* SLIDE 5: YOUR FIRST THREE DAYS */}
         {step === 5 && (
-          <div className="flex flex-1 flex-col justify-center bg-white pl-14 pr-14 sm:pl-24 sm:pr-24 pt-20 pb-14 text-[#111111] min-h-[calc(100vh-76px)]">
+          <div className="mx-auto flex w-full max-w-6xl flex-col justify-center bg-white py-2 text-[#111111] md:min-h-[72vh]">
             <div className="mx-auto w-full max-w-6xl">
               <h1 className="text-[2rem] sm:text-[2.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#111111]">
                 YOUR FIRST THREE DAYS
@@ -328,7 +328,7 @@ export default function VolunteersPage() {
 
         {/* STEP 6: Progressive Form (Name -> Next -> Email -> Auto WhatsApp DM Redirect) */}
         {step === 6 && (
-          <div className="flex flex-1 items-center justify-center bg-white px-14 sm:px-24 py-16 min-h-[calc(100vh-76px)]">
+          <div className="flex flex-1 items-center justify-center bg-white py-10 min-h-[65vh]">
             <div className="w-full max-w-md">
               {error && (
                 <div className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
