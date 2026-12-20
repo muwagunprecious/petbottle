@@ -173,8 +173,8 @@ export function LandingSections() {
 
       {/* SECTION 4: BUILDING PET-BOTTLE SCHOOLS — GLIDING VULNERABLE COMMUNITY PHOTOS */}
       <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
-        <div className="container px-4">
-          <div className="max-w-3xl">
+        <div className="container px-4 text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="text-[2rem] sm:text-[2.75rem] leading-[1.1] tracking-[-0.02em] font-bold text-white">
               Building PET-bottle schools across Nigeria.
             </h2>
@@ -185,7 +185,7 @@ export function LandingSections() {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-start gap-5">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/donate"
               className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
