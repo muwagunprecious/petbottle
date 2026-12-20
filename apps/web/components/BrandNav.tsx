@@ -28,12 +28,12 @@ export function BrandNav({
   const navLinks = [
     { href: '/about', label: 'About' },
     { href: '/projects', label: 'Our Projects' },
-    { href: '/join-movement', label: 'Get Involved' },
+    { href: '/guiness-world-record', label: 'Get Involved' },
     { href: '/#collages', label: 'Collages' },
     { href: '/contact', label: 'Contact' },
   ];
 
-  const resolvedPrimaryHref = primaryHref === '/register' ? '/join-movement' : primaryHref;
+  const resolvedPrimaryHref = primaryHref === '/register' ? '/guiness-world-record' : primaryHref;
   const resolvedPrimaryLabel = primaryLabel === 'Join movement' ? 'Donate to Join' : primaryLabel;
 
   return (

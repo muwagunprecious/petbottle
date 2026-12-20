@@ -166,7 +166,7 @@ export function LandingSections() {
                 Read More →
               </Link>
               <Link
-                href="/join-movement"
+                href="/guiness-world-record"
                 className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
               >
                 Donate to Join
@@ -404,7 +404,7 @@ export function LandingSections() {
               </p>
             </div>
             <Link
-              href="/join-movement"
+              href="/guiness-world-record"
               className="inline-flex min-w-[172px] min-h-[48px] shrink-0 items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-semibold tracking-[0.01em] text-white transition hover:bg-[#1E293B]"
             >
               Join &amp; Donate →

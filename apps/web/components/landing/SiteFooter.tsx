@@ -44,7 +44,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-[#F5A000]">Membership</p>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
               <li>
-                <Link href="/join-movement" className="hover:text-[#F5A000]">
+                <Link href="/guiness-world-record" className="hover:text-[#F5A000]">
                   Donate to Join
                 </Link>
               </li>

@@ -93,7 +93,7 @@ export const metadata = {
 export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-white text-[#111111]">
-      <BrandNav primaryHref="/join-movement" primaryLabel="Donate to Join" />
+      <BrandNav primaryHref="/guiness-world-record" primaryLabel="Donate to Join" />
 
       {/* Photo Header */}
       <section className="relative min-h-[340px] md:min-h-[420px] overflow-hidden bg-[#111111] text-white">
@@ -165,7 +165,7 @@ export default function ProjectsPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/join-movement"
+                href="/guiness-world-record"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-[6px] bg-[#111111] px-6 text-sm font-bold text-white"
               >
                 Donate to Join →

@@ -89,7 +89,7 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3.5">
             <Link
-              href="/join-movement"
+              href="/guiness-world-record"
               className="inline-flex min-w-[176px] min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F5A000] px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Join Our Mission</span>

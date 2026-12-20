@@ -10,7 +10,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-[#111111]">
-      <BrandNav primaryHref="/join-movement" primaryLabel="Donate to Join" />
+      <BrandNav primaryHref="/guiness-world-record" primaryLabel="Donate to Join" />
 
       {/* Photo Header */}
       <section className="relative min-h-[380px] md:min-h-[460px] overflow-hidden bg-[#111111] text-white">
