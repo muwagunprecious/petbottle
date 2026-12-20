@@ -47,11 +47,12 @@ export function CnnStoryVideoSection() {
       <div className="container">
         <div className="grid items-center gap-8 rounded-2xl border border-[#E2E8F0] bg-[#111111] p-6 sm:p-10 text-white lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#CC0000]/15 border border-[#CC0000]/45 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-white">
-              <span className="h-2 w-2 rounded-full bg-[#CC0000]" />
-              CNN International · #MyFreedomDay
-            </span>
-            <h2 className="mt-3 text-[1.5rem] sm:text-[1.875rem] leading-[1.2] tracking-[-0.015em] font-bold text-white">
+            <img
+              src="/slumart-ui/cnn/cnn-logo.png"
+              alt="CNN"
+              className="h-6 sm:h-7 w-auto object-contain"
+            />
+            <h2 className="mt-4 text-[1.5rem] sm:text-[1.875rem] leading-[1.2] tracking-[-0.015em] font-bold text-white">
               Nigerian children honor CNN with handcrafted portraits
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-[1.6] text-white/75">
