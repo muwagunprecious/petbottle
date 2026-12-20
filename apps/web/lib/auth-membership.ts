@@ -233,7 +233,7 @@ export function isMemberEntitled(profile: AuthenticatedProfile): boolean {
 
 export function resolvePostAuthRedirect(profile: AuthenticatedProfile): string {
   if (profile.role === 'admin') return '/admin';
-  if (isMemberEntitled(profile)) return '/dashboard';
+  if (isMemberEntitled(profile)) return '/slumfilms';
   if (
     profile.membership_status === 'PAID_PENDING_REFERRALS' ||
     profile.membership_status === 'REFERRALS_IN_PROGRESS' ||

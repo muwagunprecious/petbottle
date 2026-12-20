@@ -131,7 +131,7 @@ export function TaskCentreClient({
             </h1>
           </div>
           <Link
-            href="/dashboard"
+            href="/slumfilms"
             className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-white/25 px-4 text-xs text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
           >
             ← Back to Cinema

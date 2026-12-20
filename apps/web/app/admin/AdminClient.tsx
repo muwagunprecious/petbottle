@@ -403,7 +403,7 @@ export function AdminClient({
 
           <div className="flex items-center gap-3 text-xs font-medium">
             <Link
-              href="/dashboard"
+              href="/slumfilms"
               className="rounded-[4px] border border-white/25 px-3.5 py-2 hover:border-[#F5A000] hover:text-[#F5A000]"
             >
               Preview Streaming Dashboard

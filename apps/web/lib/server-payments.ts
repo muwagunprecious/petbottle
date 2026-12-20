@@ -155,10 +155,12 @@ export async function initializeMembershipCheckout(params: {
   plan: 'monthly' | 'yearly';
   amountKobo: number;
   appUrl: string;
+  callbackPath?: string;
 }) {
   const shortId = params.profileId.replace(/-/g, '').slice(0, 12);
   const reference = `BBM-${shortId}-${Date.now().toString(36)}`;
   const paymentType = params.plan === 'yearly' ? 'yearly' : 'initial';
+  const callbackPath = params.callbackPath || '/slumfilms?verify=1';
 
   const res = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',
@@ -168,7 +170,7 @@ export async function initializeMembershipCheckout(params: {
       amount: params.amountKobo,
       currency: 'NGN',
       reference,
-      callback_url: `${params.appUrl}/referral?verify=1`,
+      callback_url: `${params.appUrl}${callbackPath}`,
       metadata: {
         type: 'membership',
         user_id: params.profileId,
@@ -182,7 +184,12 @@ export async function initializeMembershipCheckout(params: {
   if (!res.ok || !json?.status || !json?.data?.authorization_url) {
     throw new Error(json?.message || 'Could not start membership payment.');
   }
-  return { authorizationUrl: json.data.authorization_url as string, reference, paymentType };
+  return {
+    authorizationUrl: json.data.authorization_url as string,
+    accessCode: (json.data.access_code as string) || null,
+    reference,
+    paymentType,
+  };
 }
 
 export async function handleMembershipRefund(reference: string) {

@@ -4,31 +4,66 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
-import { JoinNoticeModal } from '@/components/JoinNoticeModal';
-import { OnboardingSteps } from '@/components/OnboardingSteps';
-import { SpeakButton } from '@/components/SpeakButton';
+
+declare global {
+  interface Window {
+    PaystackPop?: {
+      new (): {
+        resumeTransaction(
+          accessCode: string,
+          callbacks?: {
+            onSuccess?: (tx: { reference?: string }) => void;
+            onCancel?: () => void;
+          }
+        ): void;
+      };
+    };
+  }
+}
+
+function loadPaystackInlineScript(): Promise<boolean> {
+  if (typeof window === 'undefined') return Promise.resolve(false);
+  if (window.PaystackPop) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    const existing = document.querySelector('script[data-paystack-inline="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(Boolean(window.PaystackPop)));
+      existing.addEventListener('error', () => resolve(false));
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://js.paystack.co/v2/inline.js';
+    script.async = true;
+    script.setAttribute('data-paystack-inline', '1');
+    script.onload = () => resolve(Boolean(window.PaystackPop));
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 function RegisterForm() {
   const router = useRouter();
   const params = useSearchParams();
   const queryRef = (params.get('ref') || '').trim().toUpperCase();
-  const alreadyConfirmed = params.get('confirmed') === '1';
 
-  const [noticeOpen, setNoticeOpen] = useState(!alreadyConfirmed);
-  const [fullName, setFullName] = useState('');
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
-  const [referralCode, setReferralCode] = useState(queryRef);
-  const [showExtra, setShowExtra] = useState(false);
+
+  const [agreeDonate, setAgreeDonate] = useState(false);
+  const [agreeInvite, setAgreeInvite] = useState(false);
+  const [agreeCampaign, setAgreeCampaign] = useState(false);
+  const [plan, setPlan] = useState<'monthly' | 'yearly'>('monthly');
+
   const [referrerBanner, setReferrerBanner] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [statusNote, setStatusNote] = useState('');
 
   useEffect(() => {
     if (!queryRef) return;
-    setReferralCode(queryRef);
     const sidKey = 'bb_ref_sid';
     let sessionId = '';
     try {
@@ -49,122 +84,199 @@ function RegisterForm() {
       .then((r) => r.json())
       .then((res) => {
         if (res?.valid) {
-          setReferrerBanner(`Invited by ${res.referrerFirstName} · Code ${res.code} ready.`);
+          setReferrerBanner(`Invited by ${res.referrerFirstName} · Code ${res.code}`);
         }
       })
       .catch(() => undefined);
   }, [queryRef]);
 
-  async function onSubmit(e: React.FormEvent) {
+  function handleGetStarted(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    const trimmed = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setStep(2);
+  }
+
+  function handlePasswordNext(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    setStep(3);
+  }
+
+  async function handleDonate(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+
+    if (!agreeDonate || !agreeInvite || !agreeCampaign) {
+      setError('Please check all three agreements above before donating.');
+      return;
+    }
+
     setLoading(true);
+    setStatusNote('Creating your supporter account...');
+
     try {
-      const res = await fetch('/api/auth/register', {
+      const derivedNameBase = email.trim().split('@')[0]?.replace(/[._-]+/g, ' ').trim() || '';
+      const fullName = derivedNameBase.length >= 2 ? derivedNameBase : 'Slum Art Supporter';
+
+      const regRes = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName,
-          email,
-          phone,
-          country: 'Nigeria',
+          email: email.trim(),
           password,
-          referralCode: referralCode.trim().toUpperCase(),
+          country: 'Nigeria',
+          referralCode: queryRef,
         }),
       });
-      const json = await res.json().catch(() => null);
-      if (!res.ok) {
-        setError(json?.error || 'Unable to create account.');
+
+      if (regRes.status === 409) {
+        // Existing supporter returning — authenticate cleanly with their email & password.
+        const loginRes = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.trim(), password }),
+        });
+        if (!loginRes.ok) {
+          const lj = await loginRes.json().catch(() => null);
+          throw new Error(lj?.error || 'Account already exists. Please use your correct password or log in.');
+        }
+      } else if (!regRes.ok) {
+        const rj = await regRes.json().catch(() => null);
+        throw new Error(rj?.error || 'Unable to create account.');
+      }
+
+      setStatusNote('Opening Paystack payment...');
+      const chkRes = await fetch('/api/membership/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan,
+          referralCode: queryRef,
+        }),
+      });
+      const chkJson = await chkRes.json().catch(() => null);
+
+      if (!chkRes.ok) {
+        throw new Error(chkJson?.error || 'Unable to start Paystack payment.');
+      }
+
+      if (chkJson?.alreadyPaid) {
+        router.push('/slumfilms?welcome=1');
+        router.refresh();
         return;
       }
-      router.push(json?.redirectTo || '/checkout');
-      router.refresh();
-    } catch {
-      setError('Network error. Please try again.');
-    } finally {
+
+      const accessCode = chkJson?.accessCode as string | undefined;
+      const authorizationUrl = chkJson?.authorizationUrl as string | undefined;
+      const reference = chkJson?.reference as string | undefined;
+
+      if (accessCode) {
+        const loaded = await loadPaystackInlineScript();
+        if (loaded && window.PaystackPop) {
+          setLoading(false);
+          setStatusNote('');
+          const popup = new window.PaystackPop();
+          popup.resumeTransaction(accessCode, {
+            onSuccess: async (tx) => {
+              const refToVerify = tx?.reference || reference;
+              if (refToVerify) {
+                await fetch('/api/payments/verify', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ reference: refToVerify }),
+                }).catch(() => undefined);
+              }
+              router.push('/slumfilms?welcome=1');
+              router.refresh();
+            },
+            onCancel: () => {
+              setError('Payment window was closed. Click Donate when ready to complete.');
+            },
+          });
+          return;
+        }
+      }
+
+      if (authorizationUrl) {
+        window.location.assign(authorizationUrl);
+        return;
+      }
+
+      throw new Error('Paystack checkout session could not be initialized.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
       setLoading(false);
+      setStatusNote('');
     }
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111111]">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
       <BrandNav primaryHref="/login" primaryLabel="Login" />
 
-      <JoinNoticeModal
-        open={noticeOpen}
-        onConfirm={() => setNoticeOpen(false)}
-      />
-
-      <main className="container py-10 md:py-14">
-        <div className="mx-auto max-w-5xl">
-          <OnboardingSteps currentStep={1} />
-
-          <div className="grid overflow-hidden rounded-[8px] border border-[#e5e7eb] lg:grid-cols-12">
-            {/* Photo visual left panel — max 2 crisp lines */}
-            <div className="flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
-              <div className="aspect-[16/11] w-full bg-black">
-                <img
-                  src="/slumart-ui/pet-school-kids.jpg"
-                  alt="Students at Slum Art Foundation classroom"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="p-7 space-y-4">
-                <h1 className="text-[28px] leading-[34px] font-bold text-white">
-                  Stand with a child in 30 seconds.
-                </h1>
-                <p className="text-sm leading-6 text-white/80">
-                  Enter your name, email, and an 8-letter or number PIN to donate ₦1,000/month or
-                  ₦12,000/year.
-                </p>
-                <div className="flex items-center gap-3 pt-1">
-                  <SpeakButton
-                    text="Step 1. Type your full name, your email address, and any 8 characters for your password. Then tap Next to donate 1,000 naira per month or 12,000 naira for the year."
-                    label="Hear step 1"
-                  />
-                </div>
-              </div>
+      <main className="container py-10 md:py-16">
+        <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] lg:grid-cols-12">
+          {/* Left Campaign Showcase */}
+          <div className="flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
+            <div className="aspect-[16/11] w-full bg-black">
+              <img
+                src="/slumart-ui/pet-glide/pet-1.jpg"
+                alt="Slum Art sustainable PET bottle school"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
+            <div className="p-7 space-y-3">
+              <span className="inline-block rounded-full bg-[#F5A000]/20 border border-[#F5A000]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#F5A000]">
+                Step {step} of 3
+              </span>
+              <h2 className="text-2xl font-bold leading-tight text-white">
+                Help build 36 PET bottle schools across Nigeria.
+              </h2>
+              <p className="text-sm leading-6 text-white/75">
+                Every ₦1,000 commitment puts crayons, classrooms, and creative dignity into a child&apos;s hands — and opens SlumFilms cinema.
+              </p>
+            </div>
+          </div>
 
-            <form onSubmit={onSubmit} className="bg-white p-7 md:p-10 text-[#111111] lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[25px] leading-[30px] font-medium">Create your account</h2>
-                <Link href="/login" className="text-xs underline text-[#525252] hover:text-[#111111]">
-                  Already a member? Login
-                </Link>
+          {/* Right Progressive 3-Step Form */}
+          <div className="p-7 sm:p-10 lg:col-span-7 flex flex-col justify-center">
+            {referrerBanner && (
+              <div className="mb-5 rounded-xl border border-[#F5A000]/40 bg-[#FEF3C7]/40 px-4 py-2.5 text-xs font-semibold text-[#92400E]">
+                {referrerBanner}
               </div>
+            )}
 
-              {referrerBanner && (
-                <div className="mt-4 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#111111]">
-                  {referrerBanner}
-                </div>
-              )}
+            {error && (
+              <div className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+                {error}
+              </div>
+            )}
 
-              {error && (
-                <div className="mt-4 rounded-[8px] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-                  {error}
-                </div>
-              )}
-
-              <div className="mt-6 space-y-4">
+            {/* STEP 1: Email + Get Started */}
+            {step === 1 && (
+              <form onSubmit={handleGetStarted} className="space-y-5">
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-[#111111]">
-                    1. Your Full Name
-                  </label>
-                  <input
-                    id="fullName"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="E.g. Adaobi Okafor"
-                    className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-base outline-none focus:border-[#111111]"
-                  />
+                  <h1 className="text-2xl sm:text-[1.85rem] font-bold tracking-[-0.02em] text-[#111111]">
+                    Join the Movement
+                  </h1>
+                  <p className="mt-1.5 text-sm text-[#475569]">
+                    Enter your email address to get started.
+                  </p>
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-[#111111]">
-                    2. Your Email Address
+                  <label htmlFor="email" className="block text-sm font-semibold text-[#111111]">
+                    Email address
                   </label>
                   <input
                     id="email"
@@ -173,15 +285,43 @@ function RegisterForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1.5 min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-base outline-none focus:border-[#111111]"
+                    className="mt-2 min-h-[48px] w-full rounded-xl border border-[#CBD5E1] bg-white px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
                   />
                 </div>
 
+                <button
+                  type="submit"
+                  className="inline-flex w-full min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200]"
+                >
+                  Get Started →
+                </button>
+
+                <p className="text-center text-xs text-[#64748B]">
+                  Already joined?{' '}
+                  <Link href="/login" className="font-semibold text-[#111111] underline">
+                    Log in here
+                  </Link>
+                </p>
+              </form>
+            )}
+
+            {/* STEP 2: Password + Next */}
+            {step === 2 && (
+              <form onSubmit={handlePasswordNext} className="space-y-5">
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-[#111111]">
-                    3. Create Password (8+ characters or numbers)
+                  <h1 className="text-2xl sm:text-[1.85rem] font-bold tracking-[-0.02em] text-[#111111]">
+                    Create your password
+                  </h1>
+                  <p className="mt-1.5 text-sm text-[#475569]">
+                    Account email: <strong className="text-[#111111]">{email}</strong>
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="password" className="block text-sm font-semibold text-[#111111]">
+                    Password (8+ characters)
                   </label>
-                  <div className="mt-1.5 flex gap-2">
+                  <div className="mt-2 flex gap-2">
                     <input
                       id="password"
                       type={showPass ? 'text' : 'password'}
@@ -189,67 +329,142 @@ function RegisterForm() {
                       minLength={8}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="E.g. 12345678"
-                      className="min-h-[48px] w-full rounded-[6px] border border-[#e5e7eb] bg-white px-4 text-base outline-none focus:border-[#111111]"
+                      placeholder="Enter your password"
+                      className="min-h-[48px] w-full rounded-xl border border-[#CBD5E1] bg-white px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPass((v) => !v)}
-                      className="min-h-[48px] shrink-0 rounded-[6px] border border-[#e5e7eb] px-4 text-xs font-medium text-[#111111]"
+                      className="min-h-[48px] shrink-0 rounded-xl border border-[#CBD5E1] px-4 text-xs font-semibold text-[#111111]"
                     >
                       {showPass ? 'Hide' : 'Show'}
                     </button>
                   </div>
                 </div>
 
-                {!showExtra ? (
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => setShowExtra(true)}
-                    className="text-xs underline text-[#525252] hover:text-[#111111]"
+                    onClick={() => {
+                      setError('');
+                      setStep(1);
+                    }}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-sm font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
                   >
-                    + Add phone number or friend referral code (optional)
+                    ← Back
                   </button>
-                ) : (
-                  <div className="grid gap-3 pt-1 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="phone" className="block text-xs text-[#525252]">
-                        Phone Number
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+234 800 000 0000"
-                        className="mt-1 min-h-[44px] w-full rounded-[6px] border border-[#e5e7eb] px-3 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="referralCode" className="block text-xs text-[#525252]">
-                        Friend&apos;s Referral Code
-                      </label>
-                      <input
-                        id="referralCode"
-                        type="text"
-                        value={referralCode}
-                        onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                        placeholder="ABCD1234"
-                        className="mt-1 min-h-[44px] w-full rounded-[6px] border border-[#e5e7eb] px-3 text-sm uppercase"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+                  <button
+                    type="submit"
+                    className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Next →
+                  </button>
+                </div>
+              </form>
+            )}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="mt-7 inline-flex w-full min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
-              >
-                {loading ? 'Saving account...' : 'Next: Donate ₦1,000 →'}
-              </button>
-            </form>
+            {/* STEP 3: 3 Commitments Checkboxes + Donate (Paystack) */}
+            {step === 3 && (
+              <form onSubmit={handleDonate} className="space-y-5">
+                <div>
+                  <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#111111]">
+                    Confirm Your Pledge
+                  </h1>
+                  <p className="mt-1 text-sm text-[#475569]">
+                    Tick all three agreements below to donate with Paystack.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreeDonate}
+                      onChange={(e) => setAgreeDonate(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                    />
+                    <span>
+                      I agree to donate a sum of ₦1,000 per month for 12 months towards the building
+                      of 36 PET bottle schools across Nigeria
+                    </span>
+                  </label>
+
+                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreeInvite}
+                      onChange={(e) => setAgreeInvite(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                    />
+                    <span>I agree to invite 3 friends to join the movement</span>
+                  </label>
+
+                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreeCampaign}
+                      onChange={(e) => setAgreeCampaign(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                    />
+                    <span>I agree to join the 6 months social media campaign</span>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPlan('monthly')}
+                    className={`rounded-xl border p-3 text-left text-xs transition ${
+                      plan === 'monthly'
+                        ? 'border-[#F5A000] bg-[#111111] text-white'
+                        : 'border-[#E2E8F0] bg-white text-[#111111]'
+                    }`}
+                  >
+                    <span className="font-semibold">₦1,000 / month</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPlan('yearly')}
+                    className={`rounded-xl border p-3 text-left text-xs transition ${
+                      plan === 'yearly'
+                        ? 'border-[#F5A000] bg-[#111111] text-white'
+                        : 'border-[#E2E8F0] bg-white text-[#111111]'
+                    }`}
+                  >
+                    <span className="font-semibold">₦12,000 / 12 months</span>
+                  </button>
+                </div>
+
+                <div className="rounded-xl border border-[#111111]/10 bg-[#FCFBF7] px-4 py-3 text-xs leading-5 text-[#475569]">
+                  As part of our appreciation for your donation and invitation, we would be giving
+                  you <strong className="text-[#111111]">premium access to SlumFilms movies</strong>,
+                  where you can watch our content.
+                </div>
+
+                <div className="flex items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError('');
+                      setStep(2);
+                    }}
+                    disabled={loading}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-sm font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
+                  >
+                    ← Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={loading || !agreeDonate || !agreeInvite || !agreeCampaign}
+                    className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-50"
+                  >
+                    {loading
+                      ? statusNote || 'Opening Paystack...'
+                      : `Donate ₦${plan === 'yearly' ? '12,000' : '1,000'} →`}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </main>
@@ -259,7 +474,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" />}>
       <RegisterForm />
     </Suspense>
   );

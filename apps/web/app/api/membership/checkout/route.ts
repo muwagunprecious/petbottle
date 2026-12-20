@@ -68,6 +68,7 @@ export async function POST(request: Request) {
 
   let reference: string;
   let authorizationUrl: string | null = null;
+  let accessCode: string | null = null;
   let paymentType: string = parsed.data.plan === 'yearly' ? 'yearly' : 'initial';
 
   if (allowMock) {
@@ -84,6 +85,7 @@ export async function POST(request: Request) {
       });
       reference = init.reference;
       authorizationUrl = init.authorizationUrl;
+      accessCode = init.accessCode;
       paymentType = init.paymentType;
     } catch (err) {
       return NextResponse.json(
@@ -121,6 +123,8 @@ export async function POST(request: Request) {
     ok: true,
     reference,
     authorizationUrl,
+    accessCode,
+    paystackPublicKey: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY || '',
     amountNgn,
     plan: parsed.data.plan,
     mocked: allowMock,

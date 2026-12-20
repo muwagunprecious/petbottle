@@ -61,7 +61,7 @@ export default async function CheckoutPage({
     redirect('/login?next=/checkout');
   }
   if (isMemberEntitled(profile)) {
-    redirect('/dashboard');
+    redirect('/slumfilms');
   }
   if (profile.member_access.verified_initial_payment) {
     redirect('/referral');

@@ -63,8 +63,8 @@ export function MemberReferralClient({
       <BrandNav
         loggedInEmail={profile.email}
         role={profile.role}
-        primaryHref={summary.isActivated ? '/dashboard' : '/referral'}
-        primaryLabel={summary.isActivated ? 'Enter dashboard' : `${summary.verifiedCount}/3 Paid`}
+        primaryHref={summary.isActivated ? '/slumfilms' : '/referral'}
+        primaryLabel={summary.isActivated ? 'Enter SlumFilms' : `${summary.verifiedCount}/3 Paid`}
       />
 
       <main className="container py-10 md:py-14">
@@ -122,7 +122,7 @@ export function MemberReferralClient({
               {summary.isActivated && (
                 <div className="mt-6">
                   <Link
-                    href="/dashboard"
+                    href="/slumfilms"
                     className="inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center rounded-[6px] bg-[#F5A000] px-8 text-base font-bold text-[#111111] transition hover:bg-[#E09200]"
                   >
                     Open Movies &amp; Tasks →

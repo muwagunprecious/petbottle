@@ -1,21 +1,7 @@
 import { redirect } from 'next/navigation';
-import { requireActiveMember } from '@/lib/auth-membership';
-import { TaskCentreClient } from './TaskCentreClient';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DashboardTasksPage() {
-  const auth = await requireActiveMember();
-  if (!auth.ok) redirect(auth.redirectTo);
-
-  return (
-    <TaskCentreClient
-      profile={{
-        id: auth.profile.id,
-        fullName: auth.profile.full_name,
-        email: auth.profile.email,
-        role: auth.profile.role,
-      }}
-    />
-  );
+export default function DashboardTasksRedirectPage() {
+  redirect('/slumfilms/tasks');
 }

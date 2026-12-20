@@ -34,7 +34,7 @@ function LoginForm() {
       const target =
         nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//')
           ? nextPath
-          : json?.redirectTo || '/dashboard';
+          : json?.redirectTo || '/slumfilms';
       router.push(target);
       router.refresh();
     } catch {

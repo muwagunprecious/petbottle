@@ -10,7 +10,7 @@ export default async function AdminPage() {
     redirect('/login?next=/admin');
   }
   if (profile.role !== 'admin') {
-    redirect('/dashboard');
+    redirect('/slumfilms');
   }
 
   return <AdminClient adminName={profile.full_name} adminEmail={profile.email} />;
