@@ -121,11 +121,11 @@ export default function GuinnessWorldRecordPage() {
 
         {/* SLIDE 1: Reduced Height & Width Comic Cover */}
         {slide === 1 && (
-          <div className="mx-auto w-full max-w-2xl overflow-hidden bg-[#FFA800]">
+          <div className="mx-auto w-full max-w-xl overflow-hidden bg-[#FFA800]">
             <img
               src="/slumart-ui/gwr/slide-1-cover.jpg"
               alt="Guinness World Records Official Attempt: Largest Collaborative Comic Book by Adetunwase Adenle"
-              className="max-h-[340px] sm:max-h-[390px] w-full object-cover object-center"
+              className="max-h-[420px] w-full object-contain"
             />
           </div>
         )}
