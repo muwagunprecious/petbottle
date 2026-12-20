@@ -248,30 +248,23 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 7: ON THE GROUND — ASYMMETRIC EDITORIAL SHOWCASE */}
+      {/* SECTION 7: WHERE EVERY CHILD GETS TO DREAM — TOP IMAGE, BOTTOM TEXT GRID */}
       <section className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-                <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-                13 programs · 6 community initiatives
-              </span>
-              <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-                Real classrooms. Real joy.
-              </h2>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+              Where Every Child Gets to Dream
+            </h2>
             <Link
               href="/about"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#111111] bg-[#111111] px-6 text-sm font-semibold text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
-              See all 19 initiatives →
+              See all initiatives
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-12">
-            {/* Left Dominant Featured Bento Card */}
-            <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white lg:col-span-7">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
                 <img
                   src="/slumart-ui/foundation/youth-collage-future.jpg"
@@ -279,72 +272,61 @@ export function LandingSections() {
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <div className="p-6 sm:p-8">
+              <div className="flex-1 p-6">
                 <span className="inline-flex items-center rounded-full bg-[#F5A000] px-3 py-1 text-xs font-semibold text-[#111111]">
-                  13 Creative &amp; Tech Programs
+                  Creative &amp; Tech Programs
                 </span>
-                <h3 className="mt-3 text-[1.375rem] sm:text-[1.625rem] leading-[1.2] font-bold tracking-[-0.015em] text-[#111111]">
+                <h3 className="mt-3 text-xl leading-[1.25] font-bold tracking-[-0.015em] text-[#111111]">
                   Art-surance, Film, Design &amp; Coding for Every Child
                 </h3>
-                <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#475569]">
+                <p className="mt-2 text-sm leading-[1.6] text-[#475569]">
                   Slum Art, Music, Film, Dance, Photography, Skate, Poetry, Fashion, Animation,
                   Theatre, Designs, Evangelism &amp; Slum Tech.
                 </p>
               </div>
             </article>
 
-            {/* Right Stacked Spotlight Pair */}
-            <div className="grid gap-6 lg:col-span-5">
-              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white sm:grid-cols-12">
-                <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-[#111111]">
-                  <img
-                    src="/slumart-ui/pet-school-main.jpg"
-                    alt="Student inside the Slum Art PET Bottle School in Ijora Badia, Lagos"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-5 sm:col-span-7 flex flex-col justify-center">
-                  <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                    Ijora Badia, Lagos
-                  </p>
-                  <h3 className="mt-1.5 text-lg leading-[1.25] font-bold text-[#111111]">
-                    Slum Art PET Bottle School
-                  </h3>
-                  <p className="mt-2 text-sm leading-[1.5] text-[#475569]">
-                    Recycled plastic bottles turned into a bright, lasting school for children in Ijora Badia.
-                  </p>
-                </div>
-              </article>
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+                <img
+                  src="/slumart-ui/pet-school-main.jpg"
+                  alt="Student inside the Slum Art PET Bottle School in Ijora Badia, Lagos"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="flex-1 p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                  Ijora Badia, Lagos
+                </p>
+                <h3 className="mt-2 text-xl leading-[1.25] font-bold text-[#111111]">
+                  Slum Art PET Bottle School
+                </h3>
+                <p className="mt-2 text-sm leading-[1.6] text-[#475569]">
+                  Recycled plastic bottles turned into a bright, lasting school for children in Ijora Badia.
+                </p>
+              </div>
+            </article>
 
-              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#111111] text-white sm:grid-cols-12">
-                <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-black">
-                  <img
-                    src="/slumart-ui/foundation/slumart-youth-smile.jpg"
-                    alt="Smiling Slum Art youth mentor"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-5 sm:col-span-7 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                      6 Community Care Initiatives
-                    </p>
-                    <h3 className="mt-1.5 text-lg leading-[1.25] font-bold text-white">
-                      Food Clinic, Hair-Port &amp; Mentorship
-                    </h3>
-                    <p className="mt-2 text-sm leading-[1.5] text-white/75">
-                      Warm meals, dignity care, Jollof Rice Party, Garri Fiesta &amp; mentorship.
-                    </p>
-                  </div>
-                  <Link
-                    href="/donate"
-                    className="mt-4 inline-flex w-fit items-center rounded-full bg-[#F5A000] px-4 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                  >
-                    Support a child →
-                  </Link>
-                </div>
-              </article>
-            </div>
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#111111] text-white">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-black">
+                <img
+                  src="/slumart-ui/foundation/slumart-youth-smile.jpg"
+                  alt="Smiling Slum Art youth mentor"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="flex-1 p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                  Community Care Initiatives
+                </p>
+                <h3 className="mt-2 text-xl leading-[1.25] font-bold text-white">
+                  Food Clinic, Hair-Port &amp; Mentorship
+                </h3>
+                <p className="mt-2 text-sm leading-[1.6] text-white/75">
+                  Warm meals, dignity care, Jollof Rice Party, Garri Fiesta &amp; mentorship.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
