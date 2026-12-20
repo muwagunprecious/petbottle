@@ -173,7 +173,7 @@ export function LandingSections() {
 
       {/* SECTION 4: BUILDING PET-BOTTLE SCHOOLS — GLIDING VULNERABLE COMMUNITY PHOTOS */}
       <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
-        <div className="container px-4 flex flex-wrap items-end justify-between gap-6">
+        <div className="container px-4">
           <div className="max-w-3xl">
             <h2 className="text-[2rem] sm:text-[2.75rem] leading-[1.1] tracking-[-0.02em] font-bold text-white">
               Building PET-bottle schools across Nigeria.
@@ -184,12 +184,21 @@ export function LandingSections() {
               waste into classrooms and hope into a brighter future for thousands of children
             </p>
           </div>
-          <Link
-            href="/donate"
-            className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
-          >
-            Donate
-          </Link>
+
+          <div className="mt-7 flex flex-wrap items-center justify-start gap-5">
+            <img
+              src="/slumart-ui/gwr-official-attempt-white.png"
+              alt="Guinness World Records Official Attempt"
+              className="h-16 sm:h-20 w-auto object-contain"
+            />
+            <span aria-hidden="true" className="h-10 w-px bg-white/30" />
+            <Link
+              href="/donate"
+              className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+            >
+              Donate
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 w-full overflow-hidden">
