@@ -27,7 +27,7 @@ export function BrandNav({
 
   const navLinks = [
     { href: '/about', label: 'About' },
-    { href: '/#content', label: 'Our Projects' },
+    { href: '/projects', label: 'Our Projects' },
     { href: '/join-movement', label: 'Get Involved' },
     { href: '/#collages', label: 'Collages' },
     { href: '/contact', label: 'Contact' },

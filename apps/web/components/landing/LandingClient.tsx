@@ -330,7 +330,7 @@ export function LandingSections() {
 
           <div className="mt-10 flex justify-center">
             <Link
-              href="/about"
+              href="/projects"
               className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#111111] bg-[#111111] px-7 text-sm font-semibold text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
               See all initiatives
