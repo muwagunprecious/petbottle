@@ -14,8 +14,8 @@ interface BrandNavProps {
 export function BrandNav({
   loggedInEmail,
   role,
-  primaryHref = '/join-movement',
-  primaryLabel = 'Donate to Join',
+  primaryHref = '/donate',
+  primaryLabel = 'Donate',
 }: BrandNavProps) {
   const [compact, setCompact] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -28,11 +28,12 @@ export function BrandNav({
   }, []);
 
   const navLinks = [
-    { href: '/about', label: 'About Slum Art' },
-    { href: '/#content', label: 'Our Impact' },
+    { href: '/about', label: 'About' },
+    { href: '/#story', label: 'Our Impact' },
+    { href: '/#content', label: 'Our Projects' },
+    { href: '/join-movement', label: 'Get Involved' },
     { href: '/#collages', label: 'Collages' },
-    { href: '/join-movement', label: 'How It Works' },
-    { href: '/donate', label: 'Donate' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   const accountHref = role === 'admin' ? '/admin' : loggedInEmail ? '/dashboard' : '/login';

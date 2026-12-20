@@ -52,7 +52,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#111111]">
-      <BrandNav primaryHref="/join-movement" primaryLabel="Donate to Join" />
+      <BrandNav primaryHref="/donate" primaryLabel="Donate" />
       <LandingHero
         headline={siteCfg.heroHeadline}
         subtext={siteCfg.heroSubtext}
