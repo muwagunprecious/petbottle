@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { GALLERY_ARTWORKS, type ArtworkItem } from '@/components/slumart/artworks';
 import { cnnReporters, type CnnReporter } from '@/components/slumart/cnnReporters';
 
@@ -39,6 +39,12 @@ export function CollageGlideSection() {
     setError('');
     setPurchaseOpen(true);
   }
+
+  useEffect(() => {
+    const handler = () => openPurchase(null);
+    window.addEventListener('slumart:open-portrait-purchase', handler);
+    return () => window.removeEventListener('slumart:open-portrait-purchase', handler);
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -151,62 +157,6 @@ export function CollageGlideSection() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* CNN International Video Feature */}
-        <div className="container mt-14">
-          <div className="grid items-center gap-8 rounded-2xl border border-[#E2E8F0] bg-[#111111] p-6 sm:p-10 text-white lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                CNN International · #MyFreedomDay
-              </span>
-              <h3 className="mt-3 text-[1.5rem] sm:text-[1.875rem] leading-[1.2] tracking-[-0.015em] font-bold text-white">
-                Nigerian children honor CNN with handcrafted portraits
-              </h3>
-              <p className="mt-3 text-sm sm:text-base leading-[1.6] text-white/75">
-                Watch CNN cover how Slum Art Foundation youth created recycled paper mosaic
-                portraits of CNN anchors and reporters to build safe PET-bottle classrooms.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => openPurchase(null)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Get Your Own Portrait
-                </button>
-                <a
-                  href="https://edition.cnn.com/2026/04/14/world/video/mfd-lagos-art"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
-                >
-                  Watch on CNN.com →
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-xl border border-white/15 bg-black">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster="/slumart-ui/foundation/lagos-freedom-collage.jpg"
-                  className="aspect-video w-full"
-                >
-                  <source
-                    src="/slumart-ui/cnn/cnn_myfreedomday_slumart.mp4"
-                    type="video/mp4"
-                  />
-                  <source
-                    src="https://clips-mp4-aka.warnermediacdn.com/cnn/clips/2026-04/2227833-3478c2c60e024eebbd46c000d096f04d/mp4/mfd-lagos-art-2227833-1920x1080_8000k.mp4"
-                    type="video/mp4"
-                  />
-                </video>
-              </div>
-            </div>
           </div>
         </div>
       </section>

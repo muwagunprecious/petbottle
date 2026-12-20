@@ -95,13 +95,18 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
               <span>Join Our Mission</span>
               <span aria-hidden="true">→</span>
             </Link>
-            <Link
-              href="/#collages"
-              className="inline-flex min-w-[170px] min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/60 bg-black/35 px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000]"
+            <button
+              type="button"
+              onClick={() => {
+                const target = document.getElementById('cnn-story-video');
+                target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                window.dispatchEvent(new CustomEvent('slumart:play-story-video'));
+              }}
+              className="inline-flex min-w-[170px] min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/60 bg-black/35 px-6 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-white transition hover:border-[#CC0000] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0000]"
             >
-              <span aria-hidden="true" className="text-xs">▶</span>
+              <span aria-hidden="true" className="text-xs text-[#CC0000]">▶</span>
               <span>Watch Our Story</span>
-            </Link>
+            </button>
           </div>
         </div>
 

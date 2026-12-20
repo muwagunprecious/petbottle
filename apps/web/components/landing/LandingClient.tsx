@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
+import { CnnStoryVideoSection } from '@/components/landing/CnnStoryVideoSection';
 
 const VULNERABLE_COMMUNITY_PHOTOS = [
   {
@@ -166,6 +167,9 @@ export function LandingSections() {
           </div>
         </div>
       </section>
+
+      {/* SECTION 3 (VIDEO): CNN INTERNATIONAL STORY VIDEO */}
+      <CnnStoryVideoSection />
 
       {/* SECTION 4: SEND A CHILD TO SCHOOL — GLIDING VULNERABLE COMMUNITY PHOTOS */}
       <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
