@@ -367,21 +367,27 @@ function RegisterForm() {
             {step === 3 && (
               <form onSubmit={handleDonate} className="space-y-5">
                 <div>
-                  <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#111111]">
+                  <h1 className="text-2xl sm:text-[1.95rem] font-extrabold tracking-[-0.02em] text-black">
                     Confirm Your Pledge
                   </h1>
-                  <p className="mt-1 text-sm text-[#475569]">
+                  <p className="mt-1.5 text-[15px] font-medium text-[#111111]">
                     Tick all three agreements below to donate with Paystack.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                  <label
+                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                      agreeDonate
+                        ? 'border-[#111111] bg-[#FFFBEB]'
+                        : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
+                    }`}
+                  >
                     <input
                       type="checkbox"
                       checked={agreeDonate}
                       onChange={(e) => setAgreeDonate(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#F5A000]"
                     />
                     <span>
                       I agree to donate a sum of ₦1,000 per month for 12 months towards the building
@@ -389,22 +395,34 @@ function RegisterForm() {
                     </span>
                   </label>
 
-                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                  <label
+                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                      agreeInvite
+                        ? 'border-[#111111] bg-[#FFFBEB]'
+                        : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
+                    }`}
+                  >
                     <input
                       type="checkbox"
                       checked={agreeInvite}
                       onChange={(e) => setAgreeInvite(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#F5A000]"
                     />
                     <span>I agree to invite 3 friends to join the movement</span>
                   </label>
 
-                  <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-snug text-[#111111] cursor-pointer">
+                  <label
+                    className={`flex items-start gap-3.5 rounded-xl border-2 p-4 text-[15px] leading-snug font-semibold text-black cursor-pointer transition ${
+                      agreeCampaign
+                        ? 'border-[#111111] bg-[#FFFBEB]'
+                        : 'border-[#CBD5E1] bg-white hover:border-[#94A3B8]'
+                    }`}
+                  >
                     <input
                       type="checkbox"
                       checked={agreeCampaign}
                       onChange={(e) => setAgreeCampaign(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#F5A000]"
                     />
                     <span>I agree to join the 6 months social media campaign</span>
                   </label>
@@ -414,30 +432,30 @@ function RegisterForm() {
                   <button
                     type="button"
                     onClick={() => setPlan('monthly')}
-                    className={`rounded-xl border p-3 text-left text-xs transition ${
+                    className={`rounded-xl border-2 p-3.5 text-left text-sm sm:text-[15px] transition ${
                       plan === 'monthly'
                         ? 'border-[#F5A000] bg-[#111111] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#111111]'
+                        : 'border-[#CBD5E1] bg-white text-black hover:border-[#111111]'
                     }`}
                   >
-                    <span className="font-semibold">₦1,000 / month</span>
+                    <span className="font-bold">₦1,000 / month</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setPlan('yearly')}
-                    className={`rounded-xl border p-3 text-left text-xs transition ${
+                    className={`rounded-xl border-2 p-3.5 text-left text-sm sm:text-[15px] transition ${
                       plan === 'yearly'
                         ? 'border-[#F5A000] bg-[#111111] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#111111]'
+                        : 'border-[#CBD5E1] bg-white text-black hover:border-[#111111]'
                     }`}
                   >
-                    <span className="font-semibold">₦12,000 / 12 months</span>
+                    <span className="font-bold">₦12,000 / 12 months</span>
                   </button>
                 </div>
 
-                <div className="rounded-xl border border-[#111111]/10 bg-[#FCFBF7] px-4 py-3 text-xs leading-5 text-[#475569]">
+                <div className="rounded-xl border-2 border-[#F5A000]/60 bg-[#FFFDF5] px-4 py-3.5 text-sm leading-6 font-medium text-black">
                   As part of our appreciation for your donation and invitation, we would be giving
-                  you <strong className="text-[#111111]">premium access to SlumFilms movies</strong>,
+                  you <strong className="font-extrabold text-black">premium access to SlumFilms movies</strong>,
                   where you can watch our content.
                 </div>
 
@@ -449,14 +467,14 @@ function RegisterForm() {
                       setStep(2);
                     }}
                     disabled={loading}
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-sm font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
                   >
                     ← Back
                   </button>
                   <button
                     type="submit"
                     disabled={loading || !agreeDonate || !agreeInvite || !agreeCampaign}
-                    className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-bold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-50"
+                    className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-black transition hover:bg-[#E09200] disabled:opacity-50"
                   >
                     {loading
                       ? statusNote || 'Opening Paystack...'
