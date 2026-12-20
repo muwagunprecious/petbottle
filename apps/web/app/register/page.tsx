@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
 
@@ -43,9 +43,10 @@ function loadPaystackInlineScript(): Promise<boolean> {
 }
 
 function RegisterForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const queryRef = (params.get('ref') || '').trim().toUpperCase();
+  const paidParam = params.get('paid') === '1';
+  const callbackRef = (params.get('reference') || params.get('trxref') || '').trim();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState('');
@@ -61,6 +62,55 @@ function RegisterForm() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [statusNote, setStatusNote] = useState('');
+
+  // Post-payment success-only state
+  const [paidSuccess, setPaidSuccess] = useState(paidParam);
+  const [referralLink, setReferralLink] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const checkedCount = [agreeDonate, agreeInvite, agreeCampaign].filter(Boolean).length;
+
+  async function finalizeSuccessState(refToVerify?: string) {
+    let directCode: string | null = null;
+    if (refToVerify) {
+      try {
+        const vRes = await fetch('/api/payments/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reference: refToVerify }),
+        });
+        const vJson = await vRes.json().catch(() => null);
+        if (vJson?.referralCode) directCode = vJson.referralCode;
+      } catch {
+        // ignore
+      }
+    }
+
+    try {
+      const refRes = await fetch('/api/referrals/me', { cache: 'no-store' });
+      const refJson = await refRes.json().catch(() => null);
+      const code = refJson?.summary?.referralCode || directCode;
+      const link =
+        refJson?.summary?.referralLink ||
+        (code && typeof window !== 'undefined' ? `${window.location.origin}/register?ref=${code}` : null);
+      setReferralLink(link);
+    } catch {
+      if (directCode && typeof window !== 'undefined') {
+        setReferralLink(`${window.location.origin}/register?ref=${directCode}`);
+      }
+    }
+
+    setLoading(false);
+    setStatusNote('');
+    setPaidSuccess(true);
+  }
+
+  // Handle hosted Paystack redirect returning to /register?paid=1&reference=...
+  useEffect(() => {
+    if (!paidParam) return;
+    void finalizeSuccessState(callbackRef || undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paidParam, callbackRef]);
 
   useEffect(() => {
     if (!queryRef) return;
@@ -115,8 +165,8 @@ function RegisterForm() {
     e.preventDefault();
     setError('');
 
-    if (!agreeDonate || !agreeInvite || !agreeCampaign) {
-      setError('Please check all three agreements above before donating.');
+    if (checkedCount < 2) {
+      setError('Please check at least 2 of the agreements above before donating.');
       return;
     }
 
@@ -140,7 +190,6 @@ function RegisterForm() {
       });
 
       if (regRes.status === 409) {
-        // Existing supporter returning — authenticate cleanly with their email & password.
         const loginRes = await fetch('/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -148,7 +197,9 @@ function RegisterForm() {
         });
         if (!loginRes.ok) {
           const lj = await loginRes.json().catch(() => null);
-          throw new Error(lj?.error || 'Account already exists. Please use your correct password or log in.');
+          throw new Error(
+            lj?.error || 'Account already exists. Please use your correct password or log in.'
+          );
         }
       } else if (!regRes.ok) {
         const rj = await regRes.json().catch(() => null);
@@ -171,8 +222,7 @@ function RegisterForm() {
       }
 
       if (chkJson?.alreadyPaid) {
-        router.push('/slumfilms?welcome=1');
-        router.refresh();
+        await finalizeSuccessState();
         return;
       }
 
@@ -189,15 +239,7 @@ function RegisterForm() {
           popup.resumeTransaction(accessCode, {
             onSuccess: async (tx) => {
               const refToVerify = tx?.reference || reference;
-              if (refToVerify) {
-                await fetch('/api/payments/verify', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ reference: refToVerify }),
-                }).catch(() => undefined);
-              }
-              router.push('/slumfilms?welcome=1');
-              router.refresh();
+              await finalizeSuccessState(refToVerify);
             },
             onCancel: () => {
               setError('Payment window was closed. Click Donate when ready to complete.');
@@ -218,6 +260,75 @@ function RegisterForm() {
       setLoading(false);
       setStatusNote('');
     }
+  }
+
+  async function copyReferralLink() {
+    if (!referralLink) return;
+    try {
+      await navigator.clipboard.writeText(referralLink);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
+  // Post-Payment: Clean Success Message ONLY + Referral Link + Enter SlumFilms button
+  if (paidSuccess) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
+        <BrandNav primaryHref="/slumfilms" primaryLabel="Enter SlumFilms" />
+
+        <main className="container py-14 md:py-24">
+          <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#111111] bg-white p-8 sm:p-10 text-center shadow-[0_14px_40px_rgba(17,17,17,0.08)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FEF3C7] text-3xl font-black text-[#111111]">
+              ✓
+            </div>
+
+            <h1 className="mt-5 text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
+              Payment Successful!
+            </h1>
+            <p className="mt-2.5 text-base font-medium leading-relaxed text-[#1E293B]">
+              Thank you for joining the movement to build 36 PET-bottle schools across Nigeria.
+            </p>
+
+            {/* Unique Referral Link */}
+            <div className="mt-7 rounded-xl border-2 border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left">
+              <p className="text-xs font-extrabold uppercase tracking-[0.04em] text-[#92400E]">
+                Your Referral Link
+              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={referralLink || 'Generating your referral link...'}
+                  aria-label="Your unique referral link"
+                  className="min-h-[42px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#111111] outline-none"
+                />
+                {referralLink && (
+                  <button
+                    type="button"
+                    onClick={copyReferralLink}
+                    className="min-h-[42px] shrink-0 rounded-lg bg-[#111111] px-4 text-xs font-bold text-white transition hover:bg-[#F5A000] hover:text-[#111111]"
+                  >
+                    {copied ? 'Copied!' : 'Copy'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                href="/slumfilms?welcome=1"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+              >
+                Enter SlumFilms →
+              </Link>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   return (
@@ -363,7 +474,7 @@ function RegisterForm() {
               </form>
             )}
 
-            {/* STEP 3: 3 Commitments Checkboxes + Donate (Paystack) */}
+            {/* STEP 3: 2 Mandatory + 1 Optional Checkboxes + Donate (Paystack) */}
             {step === 3 && (
               <form onSubmit={handleDonate} className="space-y-5">
                 <div>
@@ -371,7 +482,7 @@ function RegisterForm() {
                     Confirm Your Pledge
                   </h1>
                   <p className="mt-1.5 text-[15px] font-medium text-[#111111]">
-                    Tick all three agreements below to donate with Paystack.
+                    Tick at least two agreements below to donate with Paystack (any one is optional).
                   </p>
                 </div>
 
@@ -473,7 +584,7 @@ function RegisterForm() {
                   </button>
                   <button
                     type="submit"
-                    disabled={loading || !agreeDonate || !agreeInvite || !agreeCampaign}
+                    disabled={loading || checkedCount < 2}
                     className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-black transition hover:bg-[#E09200] disabled:opacity-50"
                   >
                     {loading

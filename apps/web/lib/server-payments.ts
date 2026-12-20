@@ -160,7 +160,7 @@ export async function initializeMembershipCheckout(params: {
   const shortId = params.profileId.replace(/-/g, '').slice(0, 12);
   const reference = `BBM-${shortId}-${Date.now().toString(36)}`;
   const paymentType = params.plan === 'yearly' ? 'yearly' : 'initial';
-  const callbackPath = params.callbackPath || '/slumfilms?verify=1';
+  const callbackPath = params.callbackPath || '/register?paid=1';
 
   const res = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',

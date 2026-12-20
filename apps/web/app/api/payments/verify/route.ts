@@ -9,5 +9,5 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: 'Invalid reference.' }, { status: 400 });
   const result = await verifyAndConfirm(parsed.data.reference);
   if (!result.ok) return NextResponse.json({ error: result.reason }, { status: 422 });
-  return NextResponse.json({ confirmed: true });
+  return NextResponse.json({ confirmed: true, referralCode: result.referralCode ?? null });
 }

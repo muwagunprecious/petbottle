@@ -1,26 +1,25 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
 
 function PartnerMarksBand() {
   return (
-    <div className="flex flex-wrap items-center gap-3.5">
+    <div className="flex flex-wrap items-center gap-4">
       <img
         src="/slumart-ui/slumart-logo-dark-ink.png"
         alt="Slum Art Mentorship & Support"
-        className="h-6 w-auto object-contain"
+        className="h-7 w-auto object-contain"
       />
       <img
         src="/slumart-ui/gwr-official-attempt.png"
         alt="Guinness World Records Official Attempt"
-        className="h-6 w-auto object-contain"
+        className="h-7 w-auto object-contain"
       />
-      <div className="inline-flex items-center gap-1 text-[11px] font-black tracking-tight text-[#111111]">
+      <div className="inline-flex items-center gap-1 text-xs font-black tracking-tight text-[#111111]">
         <span>ANIMATION</span>
-        <span className="rounded bg-[#F97316] px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+        <span className="rounded bg-[#F97316] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
           HUB
         </span>
       </div>
@@ -33,17 +32,31 @@ export default function GuinnessWorldRecordPage() {
   const [slide, setSlide] = useState<1 | 2 | 3 | 4>(1);
   const [joinPromptOpen, setJoinPromptOpen] = useState(false);
 
+  function goPrev() {
+    if (slide > 1) {
+      setSlide((s) => (s - 1) as 1 | 2 | 3 | 4);
+    }
+  }
+
+  function goNext() {
+    if (slide < 4) {
+      setSlide((s) => (s + 1) as 1 | 2 | 3 | 4);
+    } else {
+      setJoinPromptOpen(true);
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <BrandNav primaryHref="/donate" primaryLabel="Donate" />
 
-      <main className="container py-6 md:py-10">
-        {/* Compact Frame (max-w-2xl) */}
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_10px_28px_rgba(17,17,17,0.06)]">
-          {/* Carousel Header & Step Dots */}
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#111111] px-5 py-3 text-white">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#F5A000]">
-              Slide {slide} of 4 · Guinness World Records
+      {/* Full-Width Frameless Carousel Stage with Side Arrows */}
+      <main className="relative flex-1 w-full overflow-hidden flex flex-col justify-between bg-white">
+        {/* Top Floating Progress Indicator */}
+        <div className="pointer-events-none absolute top-4 left-0 right-0 z-30 flex items-center justify-center">
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#111111]/85 px-4 py-1.5 backdrop-blur-sm">
+            <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#F5A000]">
+              Slide {slide} of 4
             </span>
             <div className="flex items-center gap-1.5">
               {([1, 2, 3, 4] as const).map((n) => (
@@ -52,262 +65,213 @@ export default function GuinnessWorldRecordPage() {
                   type="button"
                   aria-label={`Slide ${n}`}
                   onClick={() => setSlide(n)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    slide === n ? 'w-7 bg-[#F5A000]' : 'w-2 bg-white/30 hover:bg-white/60'
+                  className={`h-2 rounded-full transition-all ${
+                    slide === n ? 'w-6 bg-[#F5A000]' : 'w-2 bg-white/40 hover:bg-white/75'
                   }`}
                 />
               ))}
             </div>
           </div>
+        </div>
 
-          {/* CAROUSEL 1: Comic Cover Hero */}
-          {slide === 1 && (
-            <div>
-              <div className="w-full bg-[#FFA800]">
-                <img
-                  src="/slumart-ui/gwr/slide-1-cover.jpg"
-                  alt="Guinness World Records Official Attempt: Largest Collaborative Comic Book by Adetunwase Adenle"
-                  className="max-h-[380px] w-full object-cover"
-                />
-              </div>
+        {/* Left Side Back Arrow */}
+        {slide > 1 && (
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="fixed left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+          >
+            ←
+          </button>
+        )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                <Link
-                  href="/about"
-                  className="inline-flex min-h-[40px] items-center rounded-full border border-[#CBD5E1] px-4 text-xs font-semibold text-[#111111] transition hover:border-[#111111]"
-                >
-                  Read Slum Art story
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSlide(2)}
-                  className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
-          )}
+        {/* Right Side Next Arrow */}
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label={slide === 4 ? 'Continue' : 'Next slide'}
+          className="fixed right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+        >
+          →
+        </button>
 
-          {/* CAROUSEL 2: Meet Adetunwase */}
-          {slide === 2 && (
-            <div>
-              <div className="bg-white px-5 pt-6 pb-5 sm:px-8">
-                <div className="mx-auto max-w-sm text-center">
-                  <h1 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#111111]">
-                    Meet Adetunwase
-                  </h1>
-                  <div className="mt-1 flex justify-end pr-2">
-                    <svg viewBox="0 0 180 14" className="h-3 w-28 sm:w-36" aria-hidden="true">
-                      <path d="M4 9 C60 2, 130 2, 174 6 C145 13, 62 12, 4 9 Z" fill="#FFA800" />
-                    </svg>
-                  </div>
-                </div>
+        {/* SLIDE 1: Full-Width Comic Cover Hero */}
+        {slide === 1 && (
+          <div className="flex flex-1 w-full items-center justify-center bg-[#FFA800]">
+            <img
+              src="/slumart-ui/gwr/slide-1-cover.jpg"
+              alt="Guinness World Records Official Attempt: Largest Collaborative Comic Book by Adetunwase Adenle"
+              className="max-h-[calc(100vh-76px)] w-full object-contain sm:object-cover object-center"
+            />
+          </div>
+        )}
 
-                <div className="mt-5 grid items-center gap-6 md:grid-cols-12">
-                  <div className="md:col-span-5 flex justify-center">
-                    <div className="relative h-[200px] w-[190px] sm:h-[215px] sm:w-[205px] bg-[#FFA800] pt-3 px-2 flex items-end justify-center shadow-[7px_7px_0_#8B0000]">
-                      <span
-                        aria-hidden="true"
-                        className="absolute -left-4 top-2.5 h-5 w-12 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="absolute -right-4 bottom-2.5 h-5 w-12 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
-                      />
-                      <img
-                        src="/slumart-ui/gwr/adetunwase-cutout.png"
-                        alt="Adetunwase Adenle"
-                        className="max-h-[188px] w-auto object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-7 space-y-4">
-                    <p className="text-sm sm:text-[15px] leading-[1.55] text-[#111111]">
-                      My name is <strong>Adetunwase Adenle</strong>, a 4x Guinness World Records
-                      holder, artist, and art educator. Through Slum Art Foundation and Animation
-                      Hub, I am on a mission to build 36 sustainable PET bottle schools across
-                      Nigeria, transforming children&apos;s lives through creativity and education.
-                    </p>
-                    <PartnerMarksBand />
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative h-6 w-full overflow-hidden bg-white">
-                <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
-                  <path d="M0 18 Q120 4 240 16 T480 14 T720 18 T960 12 T1200 18 L1200 40 L0 40 Z" fill="#9C4D22" />
-                  <path d="M0 24 Q180 14 360 24 T720 22 T1080 26 L1200 24 L1200 40 L0 40 Z" fill="#7A3614" />
-                </svg>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                <button
-                  type="button"
-                  onClick={() => setSlide(1)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-xs font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSlide(3)}
-                  className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* CAROUSEL 3: Why are we doing this? */}
-          {slide === 3 && (
-            <div>
-              <div className="grid md:grid-cols-12">
-                <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] p-6 sm:p-7 text-[#111111]">
-                  <div>
-                    <h1 className="text-[1.65rem] sm:text-[2.1rem] leading-[1.06] font-extrabold tracking-[-0.02em] text-white">
-                      Why are we
-                      <br />
-                      doing this?
-                    </h1>
-                    <svg viewBox="0 0 120 10" className="mt-1.5 h-2 w-24" aria-hidden="true">
-                      <path d="M2 7 C40 2, 85 2, 118 6 C85 8, 40 9, 2 7 Z" fill="#FFFFFF" />
-                    </svg>
-
-                    <div className="mt-4 relative pl-5 pr-1">
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 -top-2 font-serif text-3xl font-black leading-none text-[#111111]"
-                      >
-                        “
-                      </span>
-                      <p className="text-[13px] sm:text-[14px] leading-[1.55] font-medium text-[#111111]">
-                        As a fine art and animation teacher for over two decades, I realised that
-                        many children in underserved communities, villages, and low-income families
-                        lack access to quality education. This inspired us to build affordable,{' '}
-                        <strong className="font-extrabold">sustainable PET bottle schools</strong>{' '}
-                        and create an online learning platform to give more children access to
-                        education, creativity, and digital skills, regardless of where they live.
-                        <span
-                          aria-hidden="true"
-                          className="ml-1 inline-block align-bottom font-serif text-xl font-black leading-none text-[#111111]"
-                        >
-                          ”
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5">
-                    <PartnerMarksBand />
-                  </div>
-                </div>
-
-                <div className="md:col-span-6 min-h-[260px] sm:min-h-[360px] bg-[#111111]">
-                  <img
-                    src="/slumart-ui/gwr/slide-3-pet-school.jpg"
-                    alt="Slum Art sustainable PET bottle school"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                <button
-                  type="button"
-                  onClick={() => setSlide(2)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-xs font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSlide(4)}
-                  className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* CAROUSEL 4: Why Should You Join Us? */}
-          {slide === 4 && (
-            <div>
-              <div className="grid md:grid-cols-12">
-                <div className="relative md:col-span-6 flex min-h-[300px] sm:min-h-[370px] items-end justify-center overflow-hidden bg-[#FFA800] px-4 pt-16">
-                  <svg
-                    viewBox="0 0 380 320"
-                    className="pointer-events-none absolute inset-x-0 top-2 mx-auto w-[300px] sm:w-[330px]"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <path
-                        id="joinArcPath"
-                        d="M 22,290 A 168,168 0 1,1 358,290"
-                        fill="none"
-                      />
-                    </defs>
-                    <text fill="#FFFFFF" fontSize="20" fontWeight="900" letterSpacing="1.2">
-                      <textPath href="#joinArcPath" startOffset="50%" textAnchor="middle">
-                        Adetunwase · Akanni · Adenle
-                      </textPath>
-                    </text>
+        {/* SLIDE 2: Meet Adetunwase (Full-Screen Frameless) */}
+        {slide === 2 && (
+          <div className="flex flex-1 flex-col justify-between bg-white pt-16">
+            <div className="mx-auto my-auto w-full max-w-6xl px-14 sm:px-20 lg:px-24 py-8">
+              <div className="mx-auto max-w-md text-center">
+                <h1 className="text-[2rem] sm:text-[3rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-[#111111]">
+                  Meet Adetunwase
+                </h1>
+                <div className="mt-1.5 flex justify-end pr-4">
+                  <svg viewBox="0 0 180 14" className="h-3.5 w-36 sm:w-44" aria-hidden="true">
+                    <path d="M4 9 C60 2, 130 2, 174 6 C145 13, 62 12, 4 9 Z" fill="#FFA800" />
                   </svg>
+                </div>
+              </div>
 
-                  <div className="relative z-10 flex items-end justify-center">
+              <div className="mt-10 grid items-center gap-10 md:grid-cols-12">
+                <div className="md:col-span-5 flex justify-center">
+                  <div className="relative h-[250px] w-[235px] sm:h-[300px] sm:w-[280px] bg-[#FFA800] pt-4 px-3 flex items-end justify-center shadow-[10px_10px_0_#8B0000]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-5 top-3 h-6 w-16 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -right-5 bottom-3 h-6 w-16 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
+                    />
                     <img
-                      src="/slumart-ui/gwr/adetunwase-profile.png"
-                      alt="Adetunwase Akanni Adenle profile"
-                      className="max-h-[245px] sm:max-h-[275px] w-auto object-contain [filter:drop-shadow(4px_0_0_#ffffff)_drop-shadow(-4px_0_0_#ffffff)_drop-shadow(0_-4px_0_#ffffff)_drop-shadow(8px_-4px_0_#8B0000)]"
+                      src="/slumart-ui/gwr/adetunwase-cutout.png"
+                      alt="Adetunwase Adenle"
+                      className="max-h-[265px] w-auto object-contain"
                     />
                   </div>
                 </div>
 
-                <div className="md:col-span-6 flex flex-col justify-center bg-white p-6 sm:p-8 text-[#111111]">
-                  <h1 className="text-[1.65rem] sm:text-[2.1rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#111111]">
-                    Why Should{' '}
-                    <br />
-                    You Join Us?
-                  </h1>
+                <div className="md:col-span-7 space-y-6">
+                  <p className="text-base sm:text-lg leading-[1.65] text-[#111111]">
+                    My name is <strong>Adetunwase Adenle</strong>, a 4x Guinness World Records
+                    holder, artist, and art educator. Through Slum Art Foundation and Animation
+                    Hub, I am on a mission to build 36 sustainable PET bottle schools across
+                    Nigeria, transforming children&apos;s lives through creativity and education.
+                  </p>
+                  <PartnerMarksBand />
+                </div>
+              </div>
+            </div>
 
-                  <div className="mt-4 space-y-3 text-sm leading-[1.55] text-[#111111]">
-                    <p>
-                      We cannot do this alone. We need your voice, your action, and your impact to
-                      build a brighter future for the next generation.
-                    </p>
-                    <p>
-                      Together, we can turn hope into opportunity and give more children access to
-                      education.
-                    </p>
-                    <p>
-                      Be the change you have always dreamed of being in the life of another child.
-                    </p>
-                  </div>
+            <div className="relative h-8 w-full overflow-hidden bg-white">
+              <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
+                <path d="M0 18 Q120 4 240 16 T480 14 T720 18 T960 12 T1200 18 L1200 40 L0 40 Z" fill="#9C4D22" />
+                <path d="M0 24 Q180 14 360 24 T720 22 T1080 26 L1200 24 L1200 40 L0 40 Z" fill="#7A3614" />
+              </svg>
+            </div>
+          </div>
+        )}
+
+        {/* SLIDE 3: Why are we doing this? (Full-Screen Frameless) */}
+        {slide === 3 && (
+          <div className="grid flex-1 w-full md:grid-cols-12 min-h-[calc(100vh-76px)]">
+            <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] pl-14 pr-8 sm:pl-24 sm:pr-12 pt-20 pb-12 text-[#111111]">
+              <div className="my-auto max-w-xl">
+                <h1 className="text-[2.1rem] sm:text-[2.85rem] leading-[1.05] font-extrabold tracking-[-0.02em] text-white">
+                  Why are we
+                  <br />
+                  doing this?
+                </h1>
+                <svg viewBox="0 0 120 10" className="mt-2 h-2.5 w-28" aria-hidden="true">
+                  <path d="M2 7 C40 2, 85 2, 118 6 C85 8, 40 9, 2 7 Z" fill="#FFFFFF" />
+                </svg>
+
+                <div className="mt-6 relative pl-6 pr-2">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 -top-2 font-serif text-4xl font-black leading-none text-[#111111]"
+                  >
+                    “
+                  </span>
+                  <p className="text-base sm:text-lg leading-[1.65] font-medium text-[#111111]">
+                    As a fine art and animation teacher for over two decades, I realised that many
+                    children in underserved communities, villages, and low-income families lack
+                    access to quality education. This inspired us to build affordable,{' '}
+                    <strong className="font-extrabold">sustainable PET bottle schools</strong>{' '}
+                    and create an online learning platform to give more children access to
+                    education, creativity, and digital skills, regardless of where they live.
+                    <span
+                      aria-hidden="true"
+                      className="ml-1 inline-block align-bottom font-serif text-2xl font-black leading-none text-[#111111]"
+                    >
+                      ”
+                    </span>
+                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                <button
-                  type="button"
-                  onClick={() => setSlide(3)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-xs font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setJoinPromptOpen(true)}
-                  className="inline-flex min-w-[168px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Continue →
-                </button>
+              <div className="mt-8">
+                <PartnerMarksBand />
               </div>
             </div>
-          )}
-        </div>
+
+            <div className="md:col-span-6 min-h-[320px] bg-[#111111]">
+              <img
+                src="/slumart-ui/gwr/slide-3-pet-school.jpg"
+                alt="Slum Art sustainable PET bottle school"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* SLIDE 4: Why Should You Join Us? (Full-Screen Frameless) */}
+        {slide === 4 && (
+          <div className="grid flex-1 w-full md:grid-cols-12 min-h-[calc(100vh-76px)]">
+            <div className="relative md:col-span-6 flex min-h-[360px] items-end justify-center overflow-hidden bg-[#FFA800] px-14 sm:px-20 pt-20">
+              <svg
+                viewBox="0 0 380 320"
+                className="pointer-events-none absolute inset-x-0 top-12 mx-auto w-[310px] sm:w-[370px]"
+                aria-hidden="true"
+              >
+                <defs>
+                  <path
+                    id="joinArcPath"
+                    d="M 22,290 A 168,168 0 1,1 358,290"
+                    fill="none"
+                  />
+                </defs>
+                <text fill="#FFFFFF" fontSize="20" fontWeight="900" letterSpacing="1.2">
+                  <textPath href="#joinArcPath" startOffset="50%" textAnchor="middle">
+                    Adetunwase · Akanni · Adenle
+                  </textPath>
+                </text>
+              </svg>
+
+              <div className="relative z-10 flex items-end justify-center">
+                <img
+                  src="/slumart-ui/gwr/adetunwase-profile.png"
+                  alt="Adetunwase Akanni Adenle profile"
+                  className="max-h-[340px] sm:max-h-[420px] w-auto object-contain [filter:drop-shadow(5px_0_0_#ffffff)_drop-shadow(-5px_0_0_#ffffff)_drop-shadow(0_-5px_0_#ffffff)_drop-shadow(10px_-5px_0_#8B0000)]"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-6 flex flex-col justify-center bg-white pl-14 pr-14 sm:pl-14 sm:pr-24 py-16 text-[#111111]">
+              <div className="max-w-lg">
+                <h1 className="text-[2.1rem] sm:text-[2.9rem] leading-[1.06] font-extrabold tracking-[-0.02em] text-[#111111]">
+                  Why Should{' '}
+                  <br />
+                  You Join Us?
+                </h1>
+
+                <div className="mt-6 space-y-4 text-base sm:text-lg leading-[1.65] text-[#111111]">
+                  <p>
+                    We cannot do this alone. We need your voice, your action, and your impact to
+                    build a brighter future for the next generation.
+                  </p>
+                  <p>
+                    Together, we can turn hope into opportunity and give more children access to
+                    education.
+                  </p>
+                  <p className="font-semibold">
+                    Be the change you have always dreamed of being in the life of another child.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
 
       {/* Post-Carousel Confirmation Popup ("Would you love to join the movement?" -> Yes / No) */}

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { BrandNav } from '@/components/BrandNav';
 
@@ -108,11 +107,12 @@ const THREE_DAY_PLAN = [
 ];
 
 export default function VolunteersPage() {
-  // 1..4 = Story slides, 5 = Your First Three Days, 6 = Form (Name -> Next -> Email -> Done)
+  // 1..4 = Story slides, 5 = Your First Three Days, 6 = Form (Name -> Next -> Email -> Auto WhatsApp DM)
   const [step, setStep] = useState<number>(1);
   const [formSubStep, setFormSubStep] = useState<'name' | 'email' | 'done'>('name');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -148,7 +148,12 @@ export default function VolunteersPage() {
       if (!res.ok) {
         throw new Error(json?.error || 'Could not submit volunteer form.');
       }
+
+      const msg = `Hello Slum Art Foundation! My name is ${fullName.trim()} (${email.trim()}). I just completed the volunteer registration form and would love to join the WhatsApp group.`;
+      const wa = `https://wa.me/2347052075263?text=${encodeURIComponent(msg)}`;
+      setWhatsappUrl(wa);
       setFormSubStep('done');
+      window.location.assign(wa);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit right now. Please try again.');
     } finally {
@@ -157,172 +162,174 @@ export default function VolunteersPage() {
   }
 
   const currentStory = step >= 1 && step <= 4 ? VOLUNTEER_SLIDES[step - 1] : null;
+  const showSideNext = step <= 5;
+  const showSideBack = step > 1 && !(step === 6 && formSubStep === 'done');
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <BrandNav primaryHref="/guiness-world-record" primaryLabel="Donate to Join" />
 
-      <main className="container py-8 md:py-12">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_14px_40px_rgba(17,17,17,0.08)]">
-          {/* Top Progress Header Strip */}
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#111111] px-5 py-3 text-white">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#F5A000]">
-              {step <= 4
-                ? VOLUNTEER_SLIDES[step - 1]?.badge
-                : step === 5
-                ? 'Slide 5 of 5 · 3-Day Onboarding'
-                : formSubStep === 'done'
-                ? 'Volunteer Application Confirmed'
-                : 'Volunteer Sign-Up'}
-            </span>
-            <div className="flex items-center gap-1.5" aria-label="Volunteer steps">
-              {[1, 2, 3, 4, 5, 6].map((idx) => (
-                <span
-                  key={idx}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === step
-                      ? 'w-5 bg-[#F5A000]'
-                      : idx < step
-                      ? 'w-2 bg-[#F5A000]/55'
-                      : 'w-2 bg-white/30'
-                  }`}
-                />
-              ))}
+      {/* Full-Width Frameless Stage with Left & Right Side Navigation Arrows */}
+      <main className="relative flex-1 w-full overflow-hidden flex flex-col bg-white">
+        {/* Top Floating Step Indicator */}
+        {!(step === 6 && formSubStep === 'done') && (
+          <div className="pointer-events-none absolute top-4 left-0 right-0 z-30 flex items-center justify-center">
+            <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#111111]/85 px-4 py-1.5 backdrop-blur-sm">
+              <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#F5A000]">
+                {step <= 4
+                  ? VOLUNTEER_SLIDES[step - 1]?.badge
+                  : step === 5
+                  ? 'Slide 5 of 5 · First 3 Days'
+                  : 'Volunteer Sign-Up'}
+              </span>
+              <div className="flex items-center gap-1.5" aria-label="Volunteer steps">
+                {[1, 2, 3, 4, 5, 6].map((idx) => (
+                  <span
+                    key={idx}
+                    className={`h-2 rounded-full transition-all ${
+                      idx === step
+                        ? 'w-5 bg-[#F5A000]'
+                        : idx < step
+                        ? 'w-2 bg-[#F5A000]/55'
+                        : 'w-2 bg-white/35'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
+        )}
 
-          {/* SLIDES 1 - 4: Text by the Left, Cropped Photo by the Right + Next button */}
-          {currentStory && (
-            <div>
-              <div className="grid md:grid-cols-12">
-                <div className="flex flex-col justify-center bg-white p-6 sm:p-8 text-[#111111] md:col-span-7">
-                  <h1 className="text-2xl sm:text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#111111]">
-                    {currentStory.heading}
-                  </h1>
-                  <div className="mt-4 space-y-3 text-sm leading-[1.6] text-[#1E293B]">
-                    {currentStory.paragraphs.map((p, idx) => (
-                      <p key={idx}>
-                        {p.title && (
-                          <strong className="mr-1.5 font-extrabold text-[#111111]">
-                            {p.title}
-                          </strong>
-                        )}
-                        {p.body}
-                      </p>
-                    ))}
-                  </div>
+        {/* Side Back Arrow */}
+        {showSideBack && (
+          <button
+            type="button"
+            onClick={() => {
+              if (step === 6 && formSubStep === 'email') {
+                setError('');
+                setFormSubStep('name');
+              } else {
+                setStep((s) => Math.max(1, s - 1));
+              }
+            }}
+            aria-label="Previous slide"
+            className="fixed left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+          >
+            ←
+          </button>
+        )}
+
+        {/* Side Next Arrow */}
+        {showSideNext && (
+          <button
+            type="button"
+            onClick={() => {
+              if (step === 5) {
+                setStep(6);
+                setFormSubStep('name');
+              } else {
+                setStep((s) => s + 1);
+              }
+            }}
+            aria-label="Next slide"
+            className="fixed right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+          >
+            →
+          </button>
+        )}
+
+        {/* SLIDES 1 - 4: Full Screen Width Frameless (Text Left + Cropped Photo Right) */}
+        {currentStory && (
+          <div className="grid flex-1 w-full md:grid-cols-12 min-h-[calc(100vh-76px)]">
+            <div className="flex flex-col justify-center bg-white pl-14 pr-14 sm:pl-24 sm:pr-12 pt-20 pb-12 text-[#111111] md:col-span-6">
+              <div className="max-w-xl">
+                <h1 className="text-[2rem] sm:text-[2.65rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111111]">
+                  {currentStory.heading}
+                </h1>
+                <div className="mt-5 space-y-4 text-sm sm:text-base leading-[1.7] text-[#1E293B]">
+                  {currentStory.paragraphs.map((p, idx) => (
+                    <p key={idx}>
+                      {p.title && (
+                        <strong className="mr-1.5 font-extrabold text-[#111111]">
+                          {p.title}
+                        </strong>
+                      )}
+                      {p.body}
+                    </p>
+                  ))}
                 </div>
+              </div>
+            </div>
 
-                <div className="min-h-[260px] sm:min-h-[360px] bg-[#111111] md:col-span-5">
+            <div className="min-h-[340px] bg-[#111111] md:col-span-6">
+              <img
+                src={currentStory.image}
+                alt={currentStory.alt}
+                className={`h-full w-full object-cover ${currentStory.imgPos || 'object-center'}`}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* SLIDE 5: YOUR FIRST THREE DAYS (Full Screen Width Frameless) */}
+        {step === 5 && (
+          <div className="flex flex-1 flex-col justify-center bg-white pl-14 pr-14 sm:pl-24 sm:pr-24 pt-20 pb-14 text-[#111111] min-h-[calc(100vh-76px)]">
+            <div className="mx-auto w-full max-w-6xl">
+              <h1 className="text-[2rem] sm:text-[2.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#111111]">
+                YOUR FIRST THREE DAYS
+              </h1>
+              <p className="mt-2 text-base font-medium text-[#475569]">
+                After onboarding, you will receive three days of training to prepare you for the project.
+              </p>
+
+              <div className="mt-8 grid gap-5 md:grid-cols-2">
+                {THREE_DAY_PLAN.map((block) => (
+                  <div
+                    key={block.day}
+                    className="overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#111111] text-white"
+                  >
+                    <div className="flex items-stretch h-full">
+                      <div className="flex w-20 shrink-0 flex-col items-center justify-center bg-[#F5A000] px-2 py-5 text-center text-[#111111]">
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider">
+                          DAY
+                        </span>
+                        <span className="text-4xl font-black leading-none">{block.day}</span>
+                      </div>
+                      <div className="p-5">
+                        <h2 className="text-sm font-extrabold uppercase tracking-[0.04em] text-[#F5A000]">
+                          {block.title}
+                        </h2>
+                        <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-white/90">
+                          {block.items.map((item) => (
+                            <li key={item}>* {item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Cropped training photograph alongside Day 3 summary */}
+                <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                  <p className="text-sm sm:text-base font-semibold leading-6 text-[#111111]">
+                    By the end of the training, you should be ready to create and share content
+                    that supports our mission.
+                  </p>
                   <img
-                    src={currentStory.image}
-                    alt={currentStory.alt}
-                    className={`h-full w-full object-cover ${currentStory.imgPos || 'object-center'}`}
+                    src="/slumart-ui/volunteers/slide-5.jpg"
+                    alt="Volunteer camera and storytelling team preparing field videos"
+                    className="mt-4 h-36 w-full rounded-lg object-cover object-top"
                   />
                 </div>
               </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                {step > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setStep((s) => Math.max(1, s - 1))}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-xs font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
-                  >
-                    ← Back
-                  </button>
-                ) : (
-                  <span />
-                )}
-                <button
-                  type="button"
-                  onClick={() => setStep((s) => s + 1)}
-                  className="inline-flex min-w-[140px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-bold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Next →
-                </button>
-              </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* SLIDE 5: YOUR FIRST THREE DAYS */}
-          {step === 5 && (
-            <div>
-              <div className="p-6 sm:p-8 bg-white text-[#111111]">
-                <h1 className="text-2xl sm:text-[1.95rem] font-extrabold leading-tight tracking-[-0.02em] text-[#111111]">
-                  YOUR FIRST THREE DAYS
-                </h1>
-                <p className="mt-1.5 text-sm font-medium text-[#475569]">
-                  After onboarding, you will receive three days of training to prepare you for the project.
-                </p>
-
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  {THREE_DAY_PLAN.map((block) => (
-                    <div
-                      key={block.day}
-                      className="overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#111111] text-white"
-                    >
-                      <div className="flex items-stretch">
-                        <div className="flex w-16 shrink-0 flex-col items-center justify-center bg-[#F5A000] px-2 py-4 text-center text-[#111111]">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider">
-                            DAY
-                          </span>
-                          <span className="text-3xl font-black leading-none">{block.day}</span>
-                        </div>
-                        <div className="p-4">
-                          <h2 className="text-xs font-extrabold uppercase tracking-[0.04em] text-[#F5A000]">
-                            {block.title}
-                          </h2>
-                          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-white/90">
-                            {block.items.map((item) => (
-                              <li key={item}>* {item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* Cropped training photograph alongside Day 3 summary */}
-                  <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                    <p className="text-xs sm:text-sm font-semibold leading-5 text-[#111111]">
-                      By the end of the training, you should be ready to create and share content
-                      that supports our mission.
-                    </p>
-                    <img
-                      src="/slumart-ui/volunteers/slide-5.jpg"
-                      alt="Volunteer camera and storytelling team preparing field videos"
-                      className="mt-3 h-28 w-full rounded-lg object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-white px-5 py-4">
-                <button
-                  type="button"
-                  onClick={() => setStep(4)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-xs font-semibold text-[#475569] hover:border-[#111111] hover:text-[#111111]"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStep(6);
-                    setFormSubStep('name');
-                  }}
-                  className="inline-flex min-w-[168px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-extrabold text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* STEP 6: Progressive Form (Name -> Next -> Email -> Thank You WhatsApp Group message) */}
-          {step === 6 && (
-            <div className="p-7 sm:p-10">
+        {/* STEP 6: Progressive Form (Name -> Next -> Email -> Auto WhatsApp DM Redirect) */}
+        {step === 6 && (
+          <div className="flex flex-1 items-center justify-center bg-white px-14 sm:px-24 py-16 min-h-[calc(100vh-76px)]">
+            <div className="w-full max-w-md">
               {error && (
                 <div className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
                   {error}
@@ -330,16 +337,16 @@ export default function VolunteersPage() {
               )}
 
               {formSubStep === 'name' && (
-                <form onSubmit={handleNameNext} className="mx-auto max-w-md space-y-5">
+                <form key="vol-name-form" onSubmit={handleNameNext} className="space-y-5">
                   <div>
                     <span className="inline-block rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.04em] text-[#92400E]">
                       Step 1 of 2
                     </span>
-                    <h1 className="mt-3 text-2xl font-extrabold text-[#111111]">
+                    <h1 className="mt-3 text-3xl font-extrabold text-[#111111]">
                       What is your name?
                     </h1>
-                    <p className="mt-1 text-sm font-medium text-[#475569]">
-                      Enter your full name to register as a Slum Art volunteer.
+                    <p className="mt-1.5 text-sm font-medium text-[#475569]">
+                      Enter your full name to join Slum Art volunteers.
                     </p>
                   </div>
 
@@ -358,36 +365,26 @@ export default function VolunteersPage() {
                     />
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setStep(5)}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
-                    >
-                      ← Back
-                    </button>
-                    <button
-                      type="submit"
-                      className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-extrabold text-[#111111] transition hover:bg-[#E09200]"
-                    >
-                      Next →
-                    </button>
-                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Next →
+                  </button>
                 </form>
               )}
 
               {formSubStep === 'email' && (
-                <form onSubmit={handleEmailSubmit} className="mx-auto max-w-md space-y-5">
+                <form key="vol-email-form" onSubmit={handleEmailSubmit} className="space-y-5">
                   <div>
                     <span className="inline-block rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.04em] text-[#92400E]">
                       Step 2 of 2
                     </span>
-                    <h1 className="mt-3 text-2xl font-extrabold text-[#111111]">
+                    <h1 className="mt-3 text-3xl font-extrabold text-[#111111]">
                       Enter your email address
                     </h1>
-                    <p className="mt-1 text-sm font-medium text-[#475569]">
-                      Hello <strong className="text-[#111111]">{fullName}</strong> — where can we reach
-                      you?
+                    <p className="mt-1.5 text-sm font-medium text-[#475569]">
+                      Hello <strong className="text-[#111111]">{fullName}</strong> — submit to connect on WhatsApp right away.
                     </p>
                   </div>
 
@@ -406,31 +403,18 @@ export default function VolunteersPage() {
                     />
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      disabled={submitting}
-                      onClick={() => {
-                        setError('');
-                        setFormSubStep('name');
-                      }}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
-                    >
-                      ← Back
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-extrabold text-white transition hover:bg-[#F5A000] hover:text-[#111111] disabled:opacity-60"
-                    >
-                      {submitting ? 'Submitting...' : 'Submit Application'}
-                    </button>
-                  </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-[#111111] px-6 text-base font-extrabold text-white transition hover:bg-[#F5A000] hover:text-[#111111] disabled:opacity-60"
+                  >
+                    {submitting ? 'Submitting & Opening WhatsApp...' : 'Submit & Open WhatsApp →'}
+                  </button>
                 </form>
               )}
 
               {formSubStep === 'done' && (
-                <div className="mx-auto max-w-md py-4 text-center">
+                <div className="py-4 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF3C7] text-2xl font-black text-[#111111]">
                     ✓
                   </div>
@@ -438,29 +422,23 @@ export default function VolunteersPage() {
                     Thank You, {fullName}!
                   </h1>
                   <p className="mt-3 text-base leading-relaxed font-medium text-[#1E293B]">
-                    Thank you for signing up as a volunteer! We will get back to you via email ({email})
-                    and you will be added to the WhatsApp group.
+                    Redirecting you to our WhatsApp DM (+234 705 207 5263)... We will also get back
+                    to you via email ({email}) and add you to the volunteer WhatsApp group.
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                    <Link
-                      href="/"
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                  <div className="mt-7">
+                    <a
+                      href={whatsappUrl || 'https://wa.me/2347052075263'}
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#16A34A] px-6 text-sm font-extrabold text-white transition hover:bg-[#15803D]"
                     >
-                      Back to Home
-                    </Link>
-                    <Link
-                      href="/about"
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-6 text-sm font-bold text-[#111111] hover:border-[#111111]"
-                    >
-                      Explore About Us
-                    </Link>
+                      Open WhatsApp DM (+234 705 207 5263) →
+                    </a>
                   </div>
                 </div>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </main>
     </div>
   );
