@@ -251,16 +251,15 @@ export function LandingSections() {
       {/* SECTION 7: WHERE EVERY CHILD GETS TO DREAM — TOP IMAGE, BOTTOM TEXT GRID */}
       <section className="bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-3xl">
             <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               Where Every Child Gets to Dream
             </h2>
-            <Link
-              href="/about"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#111111] bg-[#111111] px-6 text-sm font-semibold text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-            >
-              See all initiatives
-            </Link>
+            <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
+              Through art, education, technology, and community care, we nurture children&apos;s
+              talents, restore hope, and create safe spaces where every child can learn, grow, and
+              dream of a brighter future
+            </p>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -273,10 +272,10 @@ export function LandingSections() {
                 />
               </div>
               <div className="flex-1 p-6">
-                <span className="inline-flex items-center rounded-full bg-[#F5A000] px-3 py-1 text-xs font-semibold text-[#111111]">
+                <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
                   Creative &amp; Tech Programs
-                </span>
-                <h3 className="mt-3 text-xl leading-[1.25] font-bold tracking-[-0.015em] text-[#111111]">
+                </p>
+                <h3 className="mt-2 text-xl leading-[1.25] font-bold tracking-[-0.015em] text-[#111111]">
                   Art-surance, Film, Design &amp; Coding for Every Child
                 </h3>
                 <p className="mt-2 text-sm leading-[1.6] text-[#475569]">
@@ -307,8 +306,8 @@ export function LandingSections() {
               </div>
             </article>
 
-            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#111111] text-white">
-              <div className="aspect-[16/10] w-full overflow-hidden bg-black">
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-[#111111]">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
                 <img
                   src="/slumart-ui/foundation/slumart-youth-smile.jpg"
                   alt="Smiling Slum Art youth mentor"
@@ -319,14 +318,23 @@ export function LandingSections() {
                 <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
                   Community Care Initiatives
                 </p>
-                <h3 className="mt-2 text-xl leading-[1.25] font-bold text-white">
+                <h3 className="mt-2 text-xl leading-[1.25] font-bold text-[#111111]">
                   Food Clinic, Hair-Port &amp; Mentorship
                 </h3>
-                <p className="mt-2 text-sm leading-[1.6] text-white/75">
+                <p className="mt-2 text-sm leading-[1.6] text-[#475569]">
                   Warm meals, dignity care, Jollof Rice Party, Garri Fiesta &amp; mentorship.
                 </p>
               </div>
             </article>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/about"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#111111] bg-[#111111] px-7 text-sm font-semibold text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            >
+              See all initiatives
+            </Link>
           </div>
         </div>
       </section>
@@ -345,12 +353,8 @@ export function LandingSections() {
           </div>
 
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-              Adetunwase Adenle · Founder
-            </span>
-            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-              Slum Art turns neglected streets into places of pride.
+            <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+              A Foundation Built on Creativity, Dignity &amp; Hope
             </h2>
             <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
               Founded by Adetunwase Adenle, Slum Art Foundation believes every child deserves art,
@@ -358,16 +362,16 @@ export function LandingSections() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/join-movement"
-                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+                href="/donate"
+                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
               >
-                Donate to Join
+                Donate
               </Link>
               <Link
                 href="/about"
                 className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111]"
               >
-                Our Story →
+                About us
               </Link>
             </div>
           </div>

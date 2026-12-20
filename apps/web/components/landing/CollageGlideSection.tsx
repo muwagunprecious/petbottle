@@ -90,14 +90,15 @@ export function CollageGlideSection() {
         className="overflow-hidden border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-24 px-4 text-[#111111]"
       >
         <div className="container mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
+          <div className="max-w-3xl">
+            <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               CNN #MyFreedomDay Collage Collection
-            </span>
-            <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-              Buy a Collage Portrait and Send a Kid to School
             </h2>
+            <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
+              Handcrafted recycled-paper mosaic portraits of CNN anchors and reporters, created by
+              Slum Art Foundation youth as a celebration of creativity, freedom, and the power of
+              art to change lives.
+            </p>
           </div>
           <button
             type="button"
