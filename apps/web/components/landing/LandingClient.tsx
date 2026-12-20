@@ -306,7 +306,7 @@ export function LandingSections() {
       {/* GLIDING COLLAGE PORTRAITS MARKETPLACE */}
       <CollageGlideSection />
 
-      {/* SECTION 9: FINAL EMOTIONAL DONATION BANNER */}
+      {/* SECTION 9: FINAL EMOTIONAL DONATION BANNER (HERO-INSPIRED) */}
       <section className="bg-[#F5A000] py-16 px-4 text-[#111111]">
         <div className="container grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -318,18 +318,21 @@ export function LandingSections() {
           </div>
           <div className="lg:col-span-7 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-md">
-              <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
-                Give a child hope today.
+              <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]/80">
+                Guinness World Records · Official Attempt
+              </p>
+              <h2 className="mt-2 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+                Unlock a Child&apos;s Greatness Today.
               </h2>
               <p className="mt-2 text-base leading-[1.6] text-[#111111]/85">
-                Donate ₦1,000 a month and invite 3 friends to build 36 schools.
+                Every child deserves the chance to become great — your support helps build 36 schools across Nigeria.
               </p>
             </div>
             <Link
               href="/join-movement"
-              className="inline-flex min-w-[168px] min-h-[48px] shrink-0 items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-semibold tracking-[0.01em] text-white transition hover:bg-[#1E293B]"
+              className="inline-flex min-w-[172px] min-h-[48px] shrink-0 items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-semibold tracking-[0.01em] text-white transition hover:bg-[#1E293B]"
             >
-              Donate to Join
+              Join &amp; Donate →
             </Link>
           </div>
         </div>
