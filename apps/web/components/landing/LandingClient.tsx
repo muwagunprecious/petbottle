@@ -235,11 +235,7 @@ export function LandingSections() {
             </div>
 
             <div className="p-8 md:p-12 lg:col-span-6">
-              <span className="inline-flex items-center rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-                <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-                About Slum Art Foundation
-              </span>
-              <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+              <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
                 Every child deserves a safe place to create and belong.
               </h2>
               <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-[#475569]">
@@ -247,14 +243,6 @@ export function LandingSections() {
                 through visual arts, education, technology, Food Clinic care, and mentorship —
                 helping them discover their gifts and shape a brighter future.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/about"
-                  className="inline-flex min-w-[160px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
-                >
-                  Read more →
-                </Link>
-              </div>
             </div>
           </div>
         </div>
