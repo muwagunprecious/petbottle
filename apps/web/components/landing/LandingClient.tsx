@@ -175,6 +175,11 @@ export function LandingSections() {
       <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
         <div className="container px-4 text-center">
           <div className="mx-auto max-w-3xl">
+            <img
+              src="/slumart-ui/gwr-official-attempt-white.png"
+              alt="Guinness World Records Official Attempt"
+              className="mx-auto mb-3 h-28 sm:h-32 w-auto object-contain"
+            />
             <h2 className="text-[2rem] sm:text-[2.75rem] leading-[1.1] tracking-[-0.02em] font-bold text-white">
               Building PET-bottle schools across Nigeria.
             </h2>
@@ -185,19 +190,13 @@ export function LandingSections() {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
+          <div className="mt-7 flex items-center justify-center">
             <Link
               href="/donate"
-              className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+              className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full border border-white bg-transparent px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Donate
             </Link>
-            <span aria-hidden="true" className="h-12 w-px bg-white/30" />
-            <img
-              src="/slumart-ui/gwr-official-attempt-white.png"
-              alt="Guinness World Records Official Attempt"
-              className="h-24 sm:h-28 w-auto object-contain"
-            />
           </div>
         </div>
 
