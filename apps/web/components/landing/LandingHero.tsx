@@ -105,61 +105,31 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
           </div>
         </div>
 
-        {/* Bottom row closer beneath hero buttons */}
-        <div className="relative mt-6 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            <div className="flex items-center gap-3">
-              {/* Nigerian Flag SVG Icon */}
-              <span
-                aria-hidden="true"
-                className="inline-flex h-8 w-11 shrink-0 overflow-hidden rounded-[4px] border border-white/30"
-              >
-                <svg viewBox="0 0 36 24" className="h-full w-full">
-                  <rect width="12" height="24" x="0" fill="#008751" />
-                  <rect width="12" height="24" x="12" fill="#FFFFFF" />
-                  <rect width="12" height="24" x="24" fill="#008751" />
-                </svg>
-              </span>
-              <div className="leading-tight">
-                <p className="text-sm sm:text-base font-bold text-white">36 States</p>
-                <p className="text-xs text-white/75">Across Nigeria</p>
-              </div>
+        {/* Bottom controls beneath hero buttons */}
+        <div className="relative mt-8 flex items-center justify-end gap-4">
+          <a
+            href="#story"
+            aria-label="Scroll down to story"
+            className="hidden sm:inline-flex h-10 w-7 items-center justify-center rounded-full border border-white/45 text-xs text-white/85 transition hover:border-[#F5A000] hover:text-[#F5A000]"
+          >
+            ↓
+          </a>
+
+          {slides.length > 1 && (
+            <div className="flex items-center gap-2">
+              {slides.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Show slide ${idx + 1}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === activeIndex ? 'w-8 bg-[#F5A000]' : 'w-3 bg-white/40 hover:bg-white/70'
+                  }`}
+                />
+              ))}
             </div>
-
-            <div className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-1.5 border border-white/80">
-              <img
-                src="/slumart-ui/gwr-official-attempt.png"
-                alt="Official Attempt"
-                className="h-8 w-auto object-contain"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="#story"
-              aria-label="Scroll down to story"
-              className="hidden sm:inline-flex h-10 w-7 items-center justify-center rounded-full border border-white/45 text-xs text-white/85 transition hover:border-[#F5A000] hover:text-[#F5A000]"
-            >
-              ↓
-            </a>
-
-            {slides.length > 1 && (
-              <div className="flex items-center gap-2">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    aria-label={`Show slide ${idx + 1}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      idx === activeIndex ? 'w-8 bg-[#F5A000]' : 'w-3 bg-white/40 hover:bg-white/70'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </section>
