@@ -6,40 +6,44 @@ import { CnnStoryVideoSection } from '@/components/landing/CnnStoryVideoSection'
 
 const PET_SCHOOL_GLIDE_PHOTOS = [
   {
-    src: '/slumart-ui/pet-glide/pet-1.jpg',
-    alt: 'Slum Art PET-bottle school built with recycled bottles and yellow tricycle front',
-  },
-  {
-    src: '/slumart-ui/pet-glide/pet-2.jpg',
-    alt: 'Adetunwase Adenle in hard hat in front of Build With Me PET-bottle wall',
-  },
-  {
-    src: '/slumart-ui/pet-glide/pet-3.jpg',
-    alt: 'Adetunwase Adenle in front of 36 PET Bottle Schools Across Nigeria sign',
+    src: '/slumart-ui/pet-glide/pet-9.jpg',
+    alt: 'Children seated inside a full PET-bottle classroom in Nigeria',
   },
   {
     src: '/slumart-ui/pet-glide/pet-4.jpg',
     alt: 'Mobile PET-bottle classroom vehicle side view',
   },
   {
+    src: '/slumart-ui/pet-glide/pet-2.jpg',
+    alt: 'Adetunwase Adenle in hard hat in front of Build With Me PET-bottle wall',
+  },
+  {
+    src: '/slumart-ui/pet-glide/pet-10.jpg',
+    alt: 'Slum Art mentors and artists standing with paintings outside the PET-bottle school',
+  },
+  {
     src: '/slumart-ui/pet-glide/pet-5.jpg',
     alt: 'Mobile PET-bottle classroom vehicle front and side view',
-  },
-  {
-    src: '/slumart-ui/pet-glide/pet-6.jpg',
-    alt: 'Mobile PET-bottle classroom vehicle rear recycled wall view',
-  },
-  {
-    src: '/slumart-ui/pet-glide/pet-7.jpg',
-    alt: 'Mobile PET-bottle classroom vehicle front view',
   },
   {
     src: '/slumart-ui/pet-glide/pet-8.jpg',
     alt: 'Adetunwase Adenle standing before massive mountain of recycled PET bottles',
   },
   {
-    src: '/slumart-ui/pet-glide/pet-9.jpg',
-    alt: 'Children seated inside a full PET-bottle classroom in Nigeria',
+    src: '/slumart-ui/pet-glide/pet-1.jpg',
+    alt: 'Slum Art PET-bottle school built with recycled bottles and yellow tricycle front',
+  },
+  {
+    src: '/slumart-ui/pet-glide/pet-6.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle rear recycled wall view',
+  },
+  {
+    src: '/slumart-ui/pet-glide/pet-3.jpg',
+    alt: 'Adetunwase Adenle in hard hat in front of 36 PET Bottle Schools Across Nigeria sign',
+  },
+  {
+    src: '/slumart-ui/pet-glide/pet-7.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle front view',
   },
 ];
 
