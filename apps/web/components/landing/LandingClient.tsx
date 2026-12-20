@@ -171,15 +171,17 @@ export function LandingSections() {
       {/* SECTION 3 (VIDEO): CNN INTERNATIONAL STORY VIDEO */}
       <CnnStoryVideoSection />
 
-      {/* SECTION 4: SEND A CHILD TO SCHOOL — GLIDING VULNERABLE COMMUNITY PHOTOS */}
+      {/* SECTION 4: BUILDING PET-BOTTLE SCHOOLS — GLIDING VULNERABLE COMMUNITY PHOTOS */}
       <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
         <div className="container px-4 flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <h2 className="text-[2rem] sm:text-[2.75rem] leading-[1.1] tracking-[-0.02em] font-bold text-white">
-              Send a Child to School
+              Building PET-bottle schools across Nigeria.
             </h2>
             <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-white/80">
-              Build 36 PET-bottle schools across Nigeria.
+              Every child deserves a safe place to learn and dream. Join us in our Guinness World
+              Records attempt to build PET-bottle schools across all 36 states of Nigeria, turning
+              waste into classrooms and hope into a brighter future for thousands of children
             </p>
           </div>
           <Link
