@@ -202,7 +202,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 8: ON THE GROUND — SLUM ART PROGRAMS & INITIATIVES */}
+      {/* SECTION 8: ON THE GROUND — ASYMMETRIC EDITORIAL SHOWCASE */}
       <section className="bg-white py-16 lg:py-24 px-4 text-[#111111]">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -217,43 +217,88 @@ export function LandingSections() {
             </div>
             <Link
               href="/about"
-              className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#CBD5E1] px-5 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
             >
               See all 19 initiatives →
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
-            {[
-              {
-                src: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg',
-                caption: 'Slum Art PET-bottle truck reaching underserved neighbourhoods.',
-              },
-              {
-                src: '/slumart-ui/programs/community-1.jpg',
-                caption: 'Food Clinic, Hair-Port, and care for children in Lagos.',
-              },
-              {
-                src: '/campaign/WhatsApp%20Image%202026-12-13%20at%208.53.39%20PM.jpeg',
-                caption: 'Visual arts, music, dance, and mentorship inside safe spaces.',
-              },
-              {
-                src: '/slumart-ui/gallery/art-6.jpg',
-                caption: 'Art-surance turns youth portraits into classrooms.',
-              },
-            ].map((photo) => (
-              <figure
-                key={photo.src}
-                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]"
-              >
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            {/* Left Dominant Featured Bento Card */}
+            <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] lg:col-span-7">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
                 <img
-                  src={photo.src}
-                  alt={photo.caption}
-                  className="aspect-[4/3] w-full object-cover object-top"
+                  src="/slumart-ui/foundation/youth-collage-future.jpg"
+                  alt="Slum Art youth and mentors presenting framed collage art"
+                  className="h-full w-full object-cover object-top"
                 />
-                <figcaption className="p-4 text-sm leading-[1.5] text-[#475569]">{photo.caption}</figcaption>
-              </figure>
-            ))}
+              </div>
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center rounded-full bg-[#F5A000] px-3 py-1 text-xs font-semibold text-[#111111]">
+                  13 Creative &amp; Tech Programs
+                </span>
+                <h3 className="mt-3 text-[1.375rem] sm:text-[1.625rem] leading-[1.2] font-bold tracking-[-0.015em] text-[#111111]">
+                  Art-surance, Film, Design &amp; Coding for Every Child
+                </h3>
+                <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#475569]">
+                  Slum Art, Music, Film, Dance, Photography, Skate, Poetry, Fashion, Animation,
+                  Theatre, Designs, Evangelism &amp; Slum Tech.
+                </p>
+              </div>
+            </article>
+
+            {/* Right Stacked Spotlight Pair */}
+            <div className="grid gap-6 lg:col-span-5">
+              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] sm:grid-cols-12">
+                <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-[#111111]">
+                  <img
+                    src="/campaign/WhatsApp%20Image%202026-12-13%20at%208.52.57%20PM.jpeg"
+                    alt="Slum Art PET-bottle mobile classroom truck"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 sm:col-span-7 flex flex-col justify-center">
+                  <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                    Outreach Vehicle
+                  </p>
+                  <h3 className="mt-1.5 text-lg leading-[1.25] font-bold text-[#111111]">
+                    PET-Bottle Classrooms On Wheels
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.5] text-[#475569]">
+                    Bringing books, paints, and mentors straight into Lagos slums.
+                  </p>
+                </div>
+              </article>
+
+              <article className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#111111] text-white sm:grid-cols-12">
+                <div className="aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-black">
+                  <img
+                    src="/slumart-ui/foundation/slumart-youth-smile.jpg"
+                    alt="Smiling Slum Art youth mentor"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 sm:col-span-7 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
+                      6 Community Care Initiatives
+                    </p>
+                    <h3 className="mt-1.5 text-lg leading-[1.25] font-bold text-white">
+                      Food Clinic, Hair-Port &amp; Mentorship
+                    </h3>
+                    <p className="mt-2 text-sm leading-[1.5] text-white/75">
+                      Warm meals, dignity care, Jollof Rice Party, Garri Fiesta &amp; mentorship.
+                    </p>
+                  </div>
+                  <Link
+                    href="/donate"
+                    className="mt-4 inline-flex w-fit items-center rounded-full bg-[#F5A000] px-4 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Support a child →
+                  </Link>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
