@@ -48,25 +48,12 @@ export function LandingSections() {
         <div className="container grid items-stretch gap-8 lg:gap-10 lg:grid-cols-12">
           {/* Left Collage Grid matching reference layout */}
           <div className="lg:col-span-6 flex flex-col justify-center gap-4">
-            <div className="grid grid-cols-12 items-start gap-4">
-              <div className="col-span-4 flex justify-end pt-1">
-                <div className="flex h-[96px] w-[96px] sm:h-[116px] sm:w-[116px] flex-col items-center justify-center rounded-tl-[52px] rounded-tr-[52px] rounded-bl-[52px] rounded-br-[8px] bg-[#111111] p-3 text-center text-white">
-                  <span className="text-2xl sm:text-[1.75rem] font-bold leading-none text-[#F5A000]">
-                    36
-                  </span>
-                  <span className="mt-1 text-[11px] font-medium leading-tight text-white/90">
-                    States Goal
-                  </span>
-                </div>
-              </div>
-
-              <div className="col-span-8 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
-                <img
-                  src="/slumart-ui/story-pet-school.jpg"
-                  alt="Slum Art PET-bottle classroom built from recycled bottles"
-                  className="aspect-[16/10] w-full object-cover object-[50%_45%]"
-                />
-              </div>
+            <div className="w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+              <img
+                src="/slumart-ui/story-pet-school.jpg"
+                alt="Slum Art PET-bottle classroom built from recycled bottles"
+                className="aspect-[16/10] w-full object-cover object-[50%_45%]"
+              />
             </div>
 
             <div className="grid grid-cols-12 items-stretch gap-4">
@@ -74,15 +61,15 @@ export function LandingSections() {
                 <img
                   src="/slumart-ui/story-children-art.jpg"
                   alt="Adetunwase Adenle and Slum Art children holding recycled collage art"
-                  className="h-full min-h-[210px] sm:min-h-[250px] w-full aspect-[4/3] object-cover object-[50%_22%]"
+                  className="h-full min-h-[220px] sm:min-h-[260px] w-full aspect-[4/3] object-cover object-[50%_22%]"
                 />
               </div>
 
-              <div className="col-span-3 sm:col-span-2 flex flex-col items-center justify-center gap-3 rounded-xl bg-[#F5A000] px-2 py-4 text-[#111111]">
-                <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] sm:text-xs font-semibold leading-tight tracking-tight text-[#111111]/90">
+              <div className="col-span-3 sm:col-span-2 flex flex-col items-center justify-center gap-4 rounded-xl bg-[#F5A000] px-2 py-5 text-[#111111]">
+                <span className="[writing-mode:vertical-rl] rotate-180 text-sm sm:text-base font-bold leading-none tracking-[0.01em] text-[#111111]">
                   Creative Programs
                 </span>
-                <span className="[writing-mode:vertical-rl] rotate-180 text-xl sm:text-[1.6rem] font-bold leading-none text-[#111111]">
+                <span className="[writing-mode:vertical-rl] rotate-180 text-3xl sm:text-[2.4rem] font-extrabold leading-none text-[#111111]">
                   13+
                 </span>
               </div>
