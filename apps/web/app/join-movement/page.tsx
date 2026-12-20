@@ -101,20 +101,6 @@ export default function JoinMovementPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  {[1, 2, 3].map((n) => (
-                    <div
-                      key={n}
-                      className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
-                    >
-                      <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-[#F5A000]">
-                        {n}
-                      </span>
-                      <p className="mt-1.5 text-xs font-semibold text-[#111111]">Friend {n}</p>
-                    </div>
-                  ))}
-                </div>
-
                 <p className="text-base sm:text-lg leading-[1.65] text-[#111111]">
                   And we would love to create a community — please invite{' '}
                   <strong>3 friends</strong> to join and donate to make building{' '}
