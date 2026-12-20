@@ -143,7 +143,7 @@ export default function JoinMovementPage() {
                     Donate to a Subscription
                   </h1>
                   <SpeakButton
-                    text="Donate 1,000 naira per month, or 12,000 naira for 12 months. Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright classroom."
+                    text="Donate 1,000 naira per month, or 12,000 naira for 12 months. Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright classroom. As part of our appreciation for your donation and invitation, we will give you premium access to SlumFilms movies, where you can watch our content."
                     label="Listen"
                   />
                 </div>
@@ -163,6 +163,18 @@ export default function JoinMovementPage() {
                     <p className="mt-1 text-3xl font-bold text-[#111111]">₦12,000 / 12 months</p>
                     <p className="mt-1 text-xs text-[#475569]">One whole year for a young dreamer</p>
                   </div>
+                </div>
+
+                {/* Pre-payment Appreciation Section for SlumFilms */}
+                <div className="rounded-xl border border-[#111111]/15 bg-[#111111] p-5 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F5A000]">
+                    Our Appreciation Gift · SlumFilms Access
+                  </p>
+                  <p className="mt-2 text-sm sm:text-base leading-[1.6] text-white/90">
+                    As part of our appreciation for your donation and invitation, we would be giving
+                    you <strong>premium access to SlumFilms movies</strong>, where you can watch
+                    our content — exclusive stories, documentaries, and films — once activated.
+                  </p>
                 </div>
 
                 <p className="text-base leading-[1.6] text-[#475569]">

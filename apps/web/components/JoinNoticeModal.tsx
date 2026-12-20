@@ -23,7 +23,7 @@ export function JoinNoticeModal({
   if (!open) return null;
 
   const speechText =
-    'You will donate 1,000 naira per month, or 12,000 naira for 12 months. We would love to create a community, so please invite 3 friends to join and donate to make building 36 PET bottle schools across Nigeria happen. Once all 3 donate, your videos and tasks open immediately.';
+    'You will donate 1,000 naira per month, or 12,000 naira for 12 months, and invite 3 friends to join and donate to make building 36 PET bottle schools across Nigeria happen. As part of our appreciation for your donation and invitation, we will give you premium access to SlumFilms movies, where you can watch our content alongside tasks.';
 
   function handleOkay() {
     if (onConfirm) {
@@ -88,7 +88,8 @@ export function JoinNoticeModal({
           <p className="text-base leading-6 text-[#111111]">
             You will <strong>donate ₦1,000</strong> and invite <strong>3 friends</strong> to join
             and donate to make building <strong>36 PET-bottle schools across Nigeria</strong>{' '}
-            happen. Once all 3 donate, your videos and tasks open immediately.
+            happen. As part of our appreciation for your donation and invitation, we will give you{' '}
+            <strong>premium access to SlumFilms movies</strong>, where you can watch our content.
           </p>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

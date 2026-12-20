@@ -182,6 +182,18 @@ export function MemberCheckoutClient({ profile, initialPlan }: MemberCheckoutCli
                 </div>
               )}
 
+              {/* Pre-payment Appreciation Banner for SlumFilms Access */}
+              <div className="mt-6 rounded-[8px] border border-[#111111]/15 bg-[#FCFBF7] p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.04em] text-[#8B7D66]">
+                  Appreciation · SlumFilms Access Included
+                </p>
+                <p className="mt-1.5 text-sm leading-6 text-[#111111]">
+                  As part of our appreciation for your donation and invitation, we would be giving
+                  you <strong>premium access to SlumFilms movies</strong>, where you can watch our
+                  content once your membership is activated.
+                </p>
+              </div>
+
               <button
                 type="button"
                 onClick={handlePaystack}
