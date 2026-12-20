@@ -43,45 +43,137 @@ const GLIDING_COMMUNITY_PHOTOS = [...VULNERABLE_COMMUNITY_PHOTOS, ...VULNERABLE_
 export function LandingSections() {
   return (
     <>
-      {/* SECTION 3: WHO WE ARE — Emotional Slum Art story + Read More -> /about */}
+      {/* SECTION 3: STORY — Collage Grid + Slum Art Impact Card */}
       <section id="story" className="bg-white py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
-        <div className="container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
-              <img
-                src="/slumart-ui/programs/community-1.jpg"
-                alt="Children in underserved Lagos community"
-                className="aspect-[4/3] w-full object-cover object-top"
-              />
+        <div className="container grid items-stretch gap-8 lg:gap-10 lg:grid-cols-12">
+          {/* Left Collage Grid matching reference layout */}
+          <div className="lg:col-span-6 flex flex-col justify-center gap-4">
+            <div className="grid grid-cols-12 items-start gap-4">
+              <div className="col-span-4 flex justify-end pt-1">
+                <div className="flex h-[96px] w-[96px] sm:h-[116px] sm:w-[116px] flex-col items-center justify-center rounded-tl-[52px] rounded-tr-[52px] rounded-bl-[52px] rounded-br-[8px] bg-[#111111] p-3 text-center text-white">
+                  <span className="text-2xl sm:text-[1.75rem] font-bold leading-none text-[#F5A000]">
+                    36
+                  </span>
+                  <span className="mt-1 text-[11px] font-medium leading-tight text-white/90">
+                    States Goal
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-8 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+                <img
+                  src="/slumart-ui/story-pet-school.jpg"
+                  alt="Slum Art PET-bottle classroom built from recycled bottles"
+                  className="aspect-[16/10] w-full object-cover object-[50%_45%]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-12 items-stretch gap-4">
+              <div className="col-span-9 sm:col-span-10 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+                <img
+                  src="/slumart-ui/story-children-art.jpg"
+                  alt="Adetunwase Adenle and Slum Art children holding recycled collage art"
+                  className="h-full min-h-[210px] sm:min-h-[250px] w-full aspect-[4/3] object-cover object-[50%_22%]"
+                />
+              </div>
+
+              <div className="col-span-3 sm:col-span-2 flex flex-col items-center justify-center gap-3 rounded-xl bg-[#F5A000] px-2 py-4 text-[#111111]">
+                <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] sm:text-xs font-semibold leading-tight tracking-tight text-[#111111]/90">
+                  Creative Programs
+                </span>
+                <span className="[writing-mode:vertical-rl] rotate-180 text-xl sm:text-[1.6rem] font-bold leading-none text-[#111111]">
+                  13+
+                </span>
+              </div>
             </div>
           </div>
 
-          <div id="mission" className="lg:col-span-6">
-            <span className="inline-flex items-center rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#111111]">
-              <span className="mr-2 h-2 w-2 rounded-full bg-[#F5A000]" />
-              Who We Are · Slum Art Foundation
-            </span>
-            <h2 className="mt-4 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
+          {/* Right Editorial Summary Card */}
+          <div
+            id="mission"
+            className="lg:col-span-6 flex flex-col justify-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 lg:p-10"
+          >
+            <h2 className="text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-[#111111]">
               Poverty should never steal a child&apos;s canvas.
             </h2>
-            <p className="mt-4 text-base sm:text-[1.125rem] leading-[1.6] font-normal text-[#475569]">
+            <p className="mt-4 text-sm sm:text-base leading-[1.65] font-normal text-[#475569]">
               Behind every recycled plastic bottle is a child hoping for a seat in a safe, bright
               classroom. We reach forgotten children through art, music, film, tech, Food Clinic,
               and mentorship — turning forgotten streets into places of dignity and hope.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/join-movement"
-                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
-              >
-                Donate to Join
-              </Link>
+            {/* Two-column highlight row */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#E2E8F0] bg-white p-4">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEF3C7] text-[#B45309]"
+                >
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <span className="text-sm font-semibold leading-snug text-[#111111]">
+                  Make Your Donation Today
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEF3C7] text-[#B45309]"
+                >
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                  </svg>
+                </span>
+                <span className="text-sm font-semibold leading-snug text-[#111111]">
+                  Send a Gift for Children
+                </span>
+              </div>
+            </div>
+
+            {/* Concise impact checkmarks */}
+            <ul className="mt-5 space-y-2.5 text-sm text-[#475569]">
+              <li className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F5A000] text-[#111111]">
+                  <svg className="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8.5l3 3 6-6" />
+                  </svg>
+                </span>
+                <span>13 creative &amp; tech programs for underserved youth</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F5A000] text-[#111111]">
+                  <svg className="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8.5l3 3 6-6" />
+                  </svg>
+                </span>
+                <span>6 community care initiatives including Food Clinic</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F5A000] text-[#111111]">
+                  <svg className="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8.5l3 3 6-6" />
+                  </svg>
+                </span>
+                <span>Building 36 PET-bottle classrooms across Nigeria</span>
+              </li>
+            </ul>
+
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/about"
-                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
+                className="inline-flex min-w-[144px] min-h-[46px] items-center justify-center rounded-full bg-[#F5A000] px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
               >
-                Read more →
+                Read More →
+              </Link>
+              <Link
+                href="/join-movement"
+                className="inline-flex min-w-[156px] min-h-[46px] items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:border-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A000] focus-visible:ring-offset-2"
+              >
+                Donate to Join
               </Link>
             </div>
           </div>
