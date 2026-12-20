@@ -4,42 +4,46 @@ import Link from 'next/link';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 import { CnnStoryVideoSection } from '@/components/landing/CnnStoryVideoSection';
 
-const VULNERABLE_COMMUNITY_PHOTOS = [
+const PET_SCHOOL_GLIDE_PHOTOS = [
   {
-    src: '/slumart-ui/vulnerable/makoko-children.jpg',
-    alt: 'Children inside waterfront shelter in Lagos, Nigeria',
+    src: '/slumart-ui/pet-glide/pet-1.jpg',
+    alt: 'Slum Art PET-bottle school built with recycled bottles and yellow tricycle front',
   },
   {
-    src: '/slumart-ui/vulnerable/lagos-youth-1.jpg',
-    alt: 'Young children standing in an underserved Lagos waterfront community',
+    src: '/slumart-ui/pet-glide/pet-2.jpg',
+    alt: 'Adetunwase Adenle in hard hat in front of Build With Me PET-bottle wall',
   },
   {
-    src: '/slumart-ui/vulnerable/makoko-boat-1.jpg',
-    alt: 'Child riding wooden boat across Lagos lagoon beside plastic bottles',
+    src: '/slumart-ui/pet-glide/pet-3.jpg',
+    alt: 'Adetunwase Adenle in front of 36 PET Bottle Schools Across Nigeria sign',
   },
   {
-    src: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
-    alt: 'Slum Art children standing in their Lagos neighborhood',
+    src: '/slumart-ui/pet-glide/pet-4.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle side view',
   },
   {
-    src: '/slumart-ui/steps/step-2.jpg',
-    alt: 'Young Nigerian girl sitting at a wooden classroom desk',
+    src: '/slumart-ui/pet-glide/pet-5.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle front and side view',
   },
   {
-    src: '/slumart-ui/vulnerable/makoko-boat-2.jpg',
-    alt: 'Children paddling boats on Lagos lagoon',
+    src: '/slumart-ui/pet-glide/pet-6.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle rear recycled wall view',
   },
   {
-    src: '/slumart-ui/steps/step-4.jpg',
-    alt: 'Children sharing crayons on concrete steps in Nigeria',
+    src: '/slumart-ui/pet-glide/pet-7.jpg',
+    alt: 'Mobile PET-bottle classroom vehicle front view',
   },
   {
-    src: '/slumart-ui/pet-school-kids.jpg',
-    alt: 'Children learning inside a Slum Art PET-bottle classroom',
+    src: '/slumart-ui/pet-glide/pet-8.jpg',
+    alt: 'Adetunwase Adenle standing before massive mountain of recycled PET bottles',
+  },
+  {
+    src: '/slumart-ui/pet-glide/pet-9.jpg',
+    alt: 'Children seated inside a full PET-bottle classroom in Nigeria',
   },
 ];
 
-const GLIDING_COMMUNITY_PHOTOS = [...VULNERABLE_COMMUNITY_PHOTOS, ...VULNERABLE_COMMUNITY_PHOTOS];
+const GLIDING_PET_SCHOOL_PHOTOS = [...PET_SCHOOL_GLIDE_PHOTOS, ...PET_SCHOOL_GLIDE_PHOTOS];
 
 export function LandingSections() {
   return (
@@ -202,12 +206,12 @@ export function LandingSections() {
 
         <div className="mt-10 w-full overflow-hidden">
           <div className="collage-glide-track flex w-max gap-5 px-5">
-            {GLIDING_COMMUNITY_PHOTOS.map((photo, idx) => (
+            {GLIDING_PET_SCHOOL_PHOTOS.map((photo, idx) => (
               <img
                 key={`${photo.src}-${idx}`}
                 src={photo.src}
                 alt={photo.alt}
-                className="h-[240px] w-[320px] sm:h-[300px] sm:w-[400px] shrink-0 rounded-xl object-cover object-top"
+                className="h-[320px] w-[250px] sm:h-[370px] sm:w-[290px] shrink-0 rounded-xl object-cover object-center"
               />
             ))}
           </div>
