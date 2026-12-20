@@ -47,6 +47,14 @@ export function LandingHero({ headline, subtext, images }: LandingHeroProps) {
 
       <div className="relative container flex min-h-[580px] lg:min-h-[680px] flex-col justify-center px-4 py-20 md:py-24">
         <div className="max-w-2xl">
+          <div className="mb-5 inline-flex items-center rounded-full bg-white/95 px-4 py-2 border border-white/80">
+            <img
+              src="/slumart-ui/gwr-official-attempt.png"
+              alt="Guinness World Records Official Attempt"
+              className="h-8 sm:h-10 w-auto object-contain"
+            />
+          </div>
+
           <h1 className="text-[2.25rem] sm:text-[3rem] leading-[1.1] font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
             {lines.map((line, i) => (
               <span key={i} className="block">
