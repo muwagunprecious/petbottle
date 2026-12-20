@@ -3,40 +3,42 @@
 import Link from 'next/link';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 
-const SLUM_ART_FOUNDATION_CARDS = [
+const VULNERABLE_COMMUNITY_PHOTOS = [
   {
-    slot: 'Building Classrooms From Bottles',
-    category: 'PET Bottle Schools',
-    description:
-      'Founder Adetunwase Adenle turning discarded plastic bottles into safe classrooms across Nigeria.',
-    image: '/slumart-ui/foundation/pet-bottle-school-founder.jpg',
-    imgClass: 'object-cover object-[50%_68%]',
+    src: '/slumart-ui/vulnerable/makoko-children.jpg',
+    alt: 'Children inside waterfront shelter in Lagos, Nigeria',
   },
   {
-    slot: 'This Painting Has a Future. So Do I.',
-    category: 'Art-surance & Talent',
-    description:
-      'Children and mentors turning youth collage portraits into school funding and hope.',
-    image: '/slumart-ui/foundation/youth-collage-future.jpg',
-    imgClass: 'object-cover object-top',
+    src: '/slumart-ui/vulnerable/lagos-youth-1.jpg',
+    alt: 'Young children standing in an underserved Lagos waterfront community',
   },
   {
-    slot: 'Courage Seen Across Lagos',
-    category: 'Public Youth Art',
-    description:
-      'Students standing proud beside their monumental collaborative collage mural.',
-    image: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
-    imgClass: 'object-cover object-top',
+    src: '/slumart-ui/vulnerable/makoko-boat-1.jpg',
+    alt: 'Child riding wooden boat across Lagos lagoon beside plastic bottles',
   },
   {
-    slot: 'Mentorship, Joy & Dignity',
-    category: 'Slum Art Community',
-    description:
-      'Empowering young dreamers through art, film, tech, Food Clinic, and mentorship.',
-    image: '/slumart-ui/foundation/slumart-youth-smile.jpg',
-    imgClass: 'object-cover object-top',
+    src: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
+    alt: 'Slum Art children standing in their Lagos neighborhood',
+  },
+  {
+    src: '/slumart-ui/steps/step-2.jpg',
+    alt: 'Young Nigerian girl sitting at a wooden classroom desk',
+  },
+  {
+    src: '/slumart-ui/vulnerable/makoko-boat-2.jpg',
+    alt: 'Children paddling boats on Lagos lagoon',
+  },
+  {
+    src: '/slumart-ui/steps/step-4.jpg',
+    alt: 'Children sharing crayons on concrete steps in Nigeria',
+  },
+  {
+    src: '/slumart-ui/pet-school-kids.jpg',
+    alt: 'Children learning inside a Slum Art PET-bottle classroom',
   },
 ];
+
+const GLIDING_COMMUNITY_PHOTOS = [...VULNERABLE_COMMUNITY_PHOTOS, ...VULNERABLE_COMMUNITY_PHOTOS];
 
 export function LandingSections() {
   return (
@@ -86,61 +88,34 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* SECTION 4: SLUM ART FOUNDATION IN ACTION */}
-      <section id="content" className="bg-[#111111] py-16 lg:py-24 px-4 text-white">
-        <div className="container">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                Slum Art Foundation
-              </span>
-              <h2 className="mt-3 text-[1.75rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] font-bold text-white">
-                Turning overlooked streets into schools, art &amp; brighter futures.
-              </h2>
-              <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-white/75">
-                Led by Adetunwase Adenle, we reach children through PET-bottle classrooms, creative
-                arts, Food Clinic, and mentorship.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/about"
-                className="inline-flex min-w-[148px] min-h-[44px] items-center justify-center rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-semibold tracking-[0.01em] text-white transition hover:border-[#F5A000] hover:text-[#F5A000]"
-              >
-                Read about us →
-              </Link>
-              <Link
-                href="/join-movement"
-                className="inline-flex min-w-[148px] min-h-[44px] items-center justify-center rounded-full bg-[#F5A000] px-5 py-2.5 text-sm font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
-              >
-                Donate to Join
-              </Link>
-            </div>
+      {/* SECTION 4: SEND A CHILD TO SCHOOL — GLIDING VULNERABLE COMMUNITY PHOTOS */}
+      <section id="content" className="overflow-hidden bg-[#111111] py-16 lg:py-24 text-white">
+        <div className="container px-4 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-[2rem] sm:text-[2.75rem] leading-[1.1] tracking-[-0.02em] font-bold text-white">
+              Send a Child to School
+            </h2>
+            <p className="mt-3 text-base sm:text-[1.125rem] leading-[1.6] text-white/80">
+              Build 36 PET-bottle schools across Nigeria.
+            </p>
           </div>
+          <Link
+            href="/donate"
+            className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
+          >
+            Donate
+          </Link>
+        </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {SLUM_ART_FOUNDATION_CARDS.map((card) => (
-              <div
-                key={card.slot}
-                className="overflow-hidden rounded-2xl border border-white/15 bg-[#171717]"
-              >
-                <div className="aspect-[16/11] overflow-hidden bg-black">
-                  <img
-                    src={card.image}
-                    alt={`${card.category} — ${card.slot}`}
-                    className={`h-full w-full ${card.imgClass}`}
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[#F5A000]">
-                    {card.category}
-                  </p>
-                  <h3 className="mt-2 text-lg leading-[1.25] font-semibold tracking-[-0.01em] text-white">
-                    {card.slot}
-                  </h3>
-                  <p className="mt-2 text-sm leading-[1.5] text-white/75">{card.description}</p>
-                </div>
-              </div>
+        <div className="mt-10 w-full overflow-hidden">
+          <div className="collage-glide-track flex w-max gap-5 px-5">
+            {GLIDING_COMMUNITY_PHOTOS.map((photo, idx) => (
+              <img
+                key={`${photo.src}-${idx}`}
+                src={photo.src}
+                alt={photo.alt}
+                className="h-[240px] w-[320px] sm:h-[300px] sm:w-[400px] shrink-0 rounded-xl object-cover object-top"
+              />
             ))}
           </div>
         </div>
