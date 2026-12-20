@@ -55,22 +55,14 @@ export function LandingSections() {
       {/* SECTION 3: STORY — Collage Grid + Slum Art Impact Card */}
       <section id="story" className="bg-white py-16 lg:py-24 px-4 text-[#111111] border-b border-[#E2E8F0]">
         <div className="container grid items-stretch gap-8 lg:gap-10 lg:grid-cols-12">
-          {/* Left Collage Grid matching reference layout */}
-          <div className="lg:col-span-6 flex flex-col justify-center gap-4">
-            <div className="w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
-              <img
-                src="/slumart-ui/story-pet-school.jpg"
-                alt="Slum Art PET-bottle classroom built from recycled bottles"
-                className="aspect-[16/10] w-full object-cover object-[50%_45%]"
-              />
-            </div>
-
-            <div className="grid grid-cols-12 items-stretch gap-4">
+          {/* Left Single Image + Creative Programs Strip */}
+          <div className="lg:col-span-6 flex items-stretch">
+            <div className="grid w-full grid-cols-12 items-stretch gap-4">
               <div className="col-span-9 sm:col-span-10 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
                 <img
                   src="/slumart-ui/story-children-art.jpg"
                   alt="Adetunwase Adenle and Slum Art children holding recycled collage art"
-                  className="h-full min-h-[220px] sm:min-h-[260px] w-full aspect-[4/3] object-cover object-[50%_22%]"
+                  className="h-full min-h-[300px] sm:min-h-[380px] w-full object-cover object-[50%_22%]"
                 />
               </div>
 
@@ -330,7 +322,7 @@ export function LandingSections() {
 
           <div className="mt-10 flex justify-center">
             <Link
-              href="/projects"
+              href="/about#our-projects"
               className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#111111] bg-[#111111] px-7 text-sm font-semibold text-white transition hover:bg-white hover:text-[#111111] active:bg-white active:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
               See all initiatives

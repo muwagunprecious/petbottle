@@ -27,10 +27,8 @@ export function BrandNav({
 
   const navLinks = [
     { href: '/about', label: 'About' },
-    { href: '/projects', label: 'Our Projects' },
     { href: '/guiness-world-record', label: 'Get Involved' },
     { href: '/#collages', label: 'Collages' },
-    { href: '/contact', label: 'Contact' },
   ];
 
   const resolvedPrimaryHref = primaryHref === '/register' ? '/guiness-world-record' : primaryHref;
