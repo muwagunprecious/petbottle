@@ -42,6 +42,42 @@ interface NextTaskSummary {
   assignmentStatus: string;
 }
 
+const SLUMART_SPOTLIGHT_SLIDES = [
+  {
+    eyebrow: 'SLUMFILMS ORIGINAL · DOCUMENTARY',
+    title: 'Bottles to Classrooms',
+    description:
+      'Step inside Ijora Badia and follow Adetunwase Adenle as Slum Art youth turn discarded plastic bottles into radiant schools, film studios, and safe futures.',
+    image: '/slumart-ui/pet-school-unveiling-1600.jpg',
+    creator: 'Slum Art Foundation',
+  },
+  {
+    eyebrow: 'SLUMFILMS · YOUTH VOICES',
+    title: 'Art That Reclaims the Street',
+    description:
+      'Paintbrushes, cameras, skateboards, and recycled collages give forgotten children in Lagos a global voice through SlumFilms storytelling.',
+    image: '/slumart-ui/foundation/youth-collage-future.jpg',
+    creator: 'Slum Art Studios',
+  },
+  {
+    eyebrow: 'SLUMFILMS · #MYFREEDOMDAY',
+    title: 'Portraits of Freedom',
+    description:
+      'Behind the lens of our global CNN feature: young Slum Art storytellers crafting portraits of hope to build 36 PET-bottle schools across Nigeria.',
+    image: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
+    creator: 'Slum Art Documentary Unit',
+  },
+];
+
+const FALLBACK_POSTER_COVERS = [
+  '/slumart-ui/pet-glide/pet-9.jpg',
+  '/slumart-ui/pet-glide/pet-1.jpg',
+  '/slumart-ui/pet-glide/pet-10.jpg',
+  '/slumart-ui/pet-school-kids.jpg',
+  '/slumart-ui/foundation/pet-bottle-wall-team.jpg',
+  '/slumart-ui/story-children-art.jpg',
+];
+
 function formatDuration(sec: number): string {
   if (!sec || sec <= 0) return 'Feature';
   const m = Math.round(sec / 60);
@@ -51,8 +87,19 @@ function formatDuration(sec: number): string {
   return `${h}h ${rem}m`;
 }
 
-function MediaCard({ item, showProgress = false }: { item: MediaItem; showProgress?: boolean }) {
-  const cover = item.thumbnail_url || item.poster_url || '/slumart-ui/pet-school-unveiling-1600.jpg';
+function PosterCard({
+  item,
+  index = 0,
+  isResume = false,
+}: {
+  item: MediaItem;
+  index?: number;
+  isResume?: boolean;
+}) {
+  const cover =
+    item.poster_url ||
+    item.thumbnail_url ||
+    FALLBACK_POSTER_COVERS[index % FALLBACK_POSTER_COVERS.length]!;
   const pct =
     item.watchProgress && item.duration_seconds > 0
       ? Math.min(100, Math.round((item.watchProgress.progressSeconds / item.duration_seconds) * 100))
@@ -63,46 +110,55 @@ function MediaCard({ item, showProgress = false }: { item: MediaItem; showProgre
       : 0;
 
   return (
-    <Link
-      href={`/dashboard/content/${item.slug}`}
-      className="group flex w-[250px] sm:w-[276px] shrink-0 flex-col overflow-hidden rounded-[12px] border border-[#E7DFD0] bg-white shadow-[0_10px_30px_rgba(17,17,17,0.08)] transition-colors duration-200 hover:border-[#8B7D66]"
-    >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F1E8]">
+    <div className="group flex w-[184px] sm:w-[214px] shrink-0 flex-col">
+      <Link
+        href={`/dashboard/content/${item.slug}`}
+        className="relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#121212] transition duration-200 group-hover:border-[#F5A000]"
+      >
         <img
           src={cover}
           alt={item.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
         />
-        <span
-          aria-hidden="true"
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#FCFBF7]/95 text-[11px] text-[#111111] shadow-[0_4px_12px_rgba(17,17,17,0.12)]"
-        >
-          ▶
-        </span>
-      </div>
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-      {(showProgress || pct > 0) && (
-        <div className="h-1 w-full bg-[#F5F1E8]">
-          <div className="h-full bg-[#E7C86E]" style={{ width: `${Math.max(pct, 8)}%` }} />
-        </div>
-      )}
-
-      <div className="flex flex-1 flex-col justify-between p-4">
-        <div>
-          <span className="inline-block rounded-full bg-[#F5F1E8] px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-[#5B4F40]">
-            {showProgress && remainingMin > 0
-              ? `${remainingMin} min left`
-              : item.category?.name || item.content_type.replace(/_/g, ' ')}
+        {item.featured && !isResume && (
+          <span className="absolute left-0 top-3 bg-[#E50914] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
+            ORIGINAL
           </span>
-          <h3 className="mt-2 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-lg font-semibold leading-[1.2] tracking-[-0.02em] text-[#111111] line-clamp-1">
-            {item.title}
-          </h3>
+        )}
+        {isResume && (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-black/80 border border-[#F5A000]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F5A000]">
+            {remainingMin > 0 ? `${remainingMin}m left` : `${Math.max(pct, 5)}%`}
+          </span>
+        )}
+
+        {(isResume || pct > 0) && (
+          <div className="absolute inset-x-0 bottom-0 h-1.5 bg-white/20">
+            <div className="h-full bg-[#E50914]" style={{ width: `${Math.max(pct, 10)}%` }} />
+          </div>
+        )}
+      </Link>
+
+      <div className="mt-2.5 flex items-center gap-2">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1C1C1C] text-[10px] font-bold text-[#F5A000] border border-white/15">
+          S
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-sm font-bold text-white">{item.title}</h3>
+          <p className="truncate text-[11px] text-white/55">
+            {item.category?.name || item.content_type.replace(/_/g, ' ')} · {formatDuration(item.duration_seconds)}
+          </p>
         </div>
-        <p className="mt-3 text-xs font-medium underline text-[#111111] group-hover:text-[#8B7D66]">
-          Watch film
-        </p>
       </div>
-    </Link>
+
+      <Link
+        href={`/dashboard/content/${item.slug}`}
+        className="mt-2.5 inline-flex h-9 w-full items-center justify-center rounded-full bg-[#E50914] text-xs font-bold text-white transition hover:bg-[#C70812]"
+      >
+        {isResume ? 'Resume' : 'Watch Now'}
+      </Link>
+    </div>
   );
 }
 
@@ -130,10 +186,18 @@ export function DashboardClient({
   const [items, setItems] = useState<MediaItem[]>([]);
   const [nextTask, setNextTask] = useState<NextTaskSummary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [heroIdx, setHeroIdx] = useState(0);
 
   useEffect(() => {
     setSelectedType(initialType);
   }, [initialType]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % SLUMART_SPOTLIGHT_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -158,7 +222,7 @@ export function DashboardClient({
         }
         if (taskJson?.ok && Array.isArray(taskJson.tasks)) {
           const open = taskJson.tasks.find(
-            (t: { submission_status?: string; assignment_status?: string; task_status?: string }) =>
+            (t: { submission_status?: string; assignment_status?: string }) =>
               t.assignment_status !== 'COMPLETED' && t.submission_status !== 'APPROVED'
           );
           if (open) {
@@ -183,8 +247,15 @@ export function DashboardClient({
     };
   }, [searchQuery, selectedType]);
 
-  const featuredBackdrop =
-    featured?.poster_url || featured?.thumbnail_url || '/slumart-ui/foundation/youth-collage-future.jpg';
+  const currentSlide = SLUMART_SPOTLIGHT_SLIDES[heroIdx]!;
+  const heroTitle = featured ? featured.title : currentSlide.title;
+  const heroDesc = featured ? featured.description : currentSlide.description;
+  const heroEyebrow = featured
+    ? `${featured.category?.name || featured.content_type.replace(/_/g, ' ')} · ${formatDuration(featured.duration_seconds)}`
+    : currentSlide.eyebrow;
+  const heroBackdrop = featured
+    ? featured.poster_url || featured.thumbnail_url || currentSlide.image
+    : currentSlide.image;
 
   return (
     <DashboardShell
@@ -194,395 +265,449 @@ export function DashboardClient({
       onSearchChange={setSearchQuery}
       activeType={selectedType}
     >
-      <div className="mx-auto max-w-[1200px] space-y-16 px-6 py-12 sm:py-16">
-        {/* Editorial Studio Featured Hero */}
-        <section className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <span className="inline-block rounded-full bg-[#F5F1E8] px-3 py-1 text-xs font-semibold tracking-[0.04em] text-[#5B4F40]">
-              SLUMFILMS · MEMBER SCREENING ROOM
-            </span>
-            <h1 className="mt-4 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[2.25rem] sm:text-[3.5rem] leading-[1.05] tracking-[-0.03em] font-semibold text-[#111111]">
-              {featured ? featured.title : 'SlumFilms Cinema & Archives'}
-            </h1>
-            <p className="mt-5 max-w-xl text-base sm:text-[1.125rem] leading-[1.7] text-[#5B4F40]">
-              {featured
-                ? featured.description
-                : 'Stories crafted with dignity and vision — exclusive documentaries, original films, and creative series from the Slum Art Foundation community.'}
-            </p>
-            <p className="mt-3 text-xs font-semibold tracking-[0.03em] text-[#7D6E58]">
-              {featured
-                ? `${featured.category?.name || featured.content_type.replace(/_/g, ' ')} · ${formatDuration(featured.duration_seconds)} · Premium Access`
-                : 'Documentaries · Original Films · Creative Education'}
-            </p>
+      <div className="bg-[#000000] text-white overflow-x-hidden">
+        {/* Full-Bleed Dark Showrunner-Inspired SlumFilms Cinema Hero */}
+        <section className="relative min-h-[460px] sm:min-h-[540px] w-full overflow-hidden border-b border-white/10 bg-black">
+          <img
+            src={heroBackdrop}
+            alt={heroTitle}
+            className="absolute inset-0 h-full w-full object-cover object-top md:object-right transition-opacity duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/45" />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {featured ? (
-                <>
-                  <Link
-                    href={`/dashboard/content/${featured.slug}`}
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#E7C86E] px-6 py-3 text-[13px] font-semibold tracking-[0.03em] text-[#111111] transition hover:bg-[#DFBE58]"
-                  >
-                    ▶ {featured.watchProgress && featured.watchProgress.progressSeconds > 0 ? 'Resume Film' : 'Watch Film'}
-                  </Link>
-                  <Link
-                    href={`/dashboard/content/${featured.slug}`}
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#CEC3AE] bg-transparent px-6 py-3 text-[13px] font-semibold tracking-[0.03em] text-[#111111] transition hover:border-[#8B7D66]"
-                  >
-                    View Notes
-                  </Link>
-                </>
-              ) : (
-                profile.role === 'admin' && (
-                  <Link
-                    href="/admin"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#E7C86E] px-6 py-3 text-[13px] font-semibold tracking-[0.03em] text-[#111111] transition hover:bg-[#DFBE58]"
-                  >
-                    Upload First Film in Admin →
-                  </Link>
-                )
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[12px] border border-[#E7DFD0] bg-white p-2.5 shadow-[0_10px_30px_rgba(17,17,17,0.08)]">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#F5F1E8]">
-                <img
-                  src={featuredBackdrop}
-                  alt={featured?.title || 'SlumFilms Featured Screening'}
-                  className="h-full w-full object-cover object-top"
-                />
+          <div className="relative mx-auto flex min-h-[460px] sm:min-h-[540px] max-w-[1400px] flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
+            <div className="my-auto max-w-xl">
+              <div className="inline-flex items-center gap-2 rounded border border-[#E50914]/60 bg-[#E50914]/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white">
+                <span>SLUMFILMS</span>
+                <span className="text-white/60">×</span>
+                <span className="text-[#F5A000]">SLUM ART</span>
               </div>
-              <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-[#5B4F40]">
-                <span className="font-semibold tracking-[0.04em] uppercase">SlumFilms Originals</span>
-                <span>{featured ? formatDuration(featured.duration_seconds) : 'Official Library'}</span>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Continue Watching Rail */}
-        {continueWatching.length > 0 && !searchQuery && !selectedType && (
-          <section>
-            <div className="mb-6 flex items-end justify-between border-b border-[#E7DFD0] pb-4">
-              <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[1.75rem] sm:text-[2.25rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
-                Continue Watching
-              </h2>
-              <button
-                type="button"
-                onClick={() => setSelectedType('')}
-                className="text-xs font-semibold underline text-[#111111] hover:text-[#8B7D66]"
-              >
-                All films
-              </button>
-            </div>
-            <div className="no-scrollbar flex gap-6 overflow-x-auto pb-4">
-              {continueWatching.map((item) => (
-                <MediaCard key={item.id} item={item} showProgress />
-              ))}
-            </div>
-          </section>
-        )}
+              <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.06] font-extrabold tracking-[-0.02em] text-white">
+                {heroTitle}
+              </h1>
 
-        {/* Restrained Single-Action Task Notice (only rendered if an open task is assigned) */}
-        {nextTask && (
-          <section className="rounded-[12px] border border-[#E7DFD0] bg-[#F5F1E8] p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.04em] uppercase text-[#8B7D66]">
-                  Member Task Assignment
-                </p>
-                <h3 className="mt-1 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-xl font-semibold text-[#111111]">
-                  {nextTask.title}
-                </h3>
-                {nextTask.deadline && (
-                  <p className="mt-1 text-xs text-[#5B4F40]">
-                    Due {new Date(nextTask.deadline).toLocaleDateString()}
-                  </p>
-                )}
-              </div>
-              <Link
-                href="/dashboard/tasks"
-                className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#E7C86E] px-6 text-xs font-semibold tracking-[0.03em] text-[#111111] transition hover:bg-[#DFBE58]"
-              >
-                Open Task →
-              </Link>
-            </div>
-          </section>
-        )}
+              <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#F5A000]">
+                {heroEyebrow}
+              </p>
 
-        {/* Mobile Search + Minimal Category Filter Strip */}
-        <section className="space-y-4">
-          <div className="md:hidden">
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search films..."
-              aria-label="Search streaming content mobile"
-              className="w-full rounded-full border border-[#CEC3AE] bg-white px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#7D6E58] outline-none focus:border-[#8B7D66]"
-            />
-          </div>
+              <p className="mt-3 text-sm sm:text-base leading-[1.6] text-white/80">
+                {heroDesc}
+              </p>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {[
-              { id: '', label: 'All Releases' },
-              { id: 'movie', label: 'Movies' },
-              { id: 'series', label: 'Series' },
-              { id: 'documentary', label: 'Documentaries' },
-              { id: 'education', label: 'Creative Education' },
-              { id: 'behind_the_scenes', label: 'Behind the Scenes' },
-              { id: 'exclusive', label: 'Exclusive' },
-            ].map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setSelectedType(chip.id)}
-                className={`rounded-full px-4 py-2 text-[12px] font-semibold tracking-[0.03em] transition ${
-                  selectedType === chip.id
-                    ? 'bg-[#E7C86E] text-[#111111]'
-                    : 'border border-[#CEC3AE] bg-transparent text-[#5B4F40] hover:border-[#8B7D66] hover:text-[#111111]'
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Loading / Empty / Filtered / Categorized Library */}
-        {loading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[1, 2, 3, 4].map((n) => (
-              <div
-                key={n}
-                className="h-56 animate-pulse rounded-[12px] border border-[#E7DFD0] bg-[#F5F1E8]"
-              />
-            ))}
-          </div>
-        ) : items.length === 0 ? (
-          <div className="rounded-[12px] border border-[#E7DFD0] bg-white p-12 text-center shadow-[0_10px_30px_rgba(17,17,17,0.08)]">
-            <span className="inline-block rounded-full bg-[#F5F1E8] px-3 py-1 text-xs font-semibold tracking-[0.04em] text-[#5B4F40]">
-              LIBRARY ARCHIVE
-            </span>
-            <h2 className="mt-4 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-2xl sm:text-3xl font-semibold text-[#111111]">
-              {searchQuery
-                ? `No titles match "${searchQuery}"`
-                : 'Your screening room is ready.'}
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-[1.6] text-[#5B4F40]">
-              {searchQuery
-                ? 'Try clearing your search or selecting another collection filter.'
-                : 'Published films, documentaries, and creative lessons uploaded by Slum Art administrators will appear here automatically.'}
-            </p>
-          </div>
-        ) : searchQuery || selectedType ? (
-          <section>
-            <div className="mb-6 border-b border-[#E7DFD0] pb-4">
-              <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[1.75rem] sm:text-[2.25rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
-                {searchQuery ? `Search Results (${items.length})` : `Selected Library (${items.length})`}
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-6">
-              {items.map((item) => (
-                <MediaCard key={item.id} item={item} />
-              ))}
-            </div>
-          </section>
-        ) : (
-          <>
-            {/* Trending Now */}
-            <section>
-              <div className="mb-6 flex items-end justify-between border-b border-[#E7DFD0] pb-4">
-                <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[1.75rem] sm:text-[2.25rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
-                  Featured Screening
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setSelectedType('movie')}
-                  className="text-xs font-semibold underline text-[#111111] hover:text-[#8B7D66]"
-                >
-                  Browse movies
-                </button>
-              </div>
-              <div className="no-scrollbar flex gap-6 overflow-x-auto pb-4">
-                {items.slice(0, 10).map((item) => (
-                  <MediaCard key={item.id} item={item} />
-                ))}
-              </div>
-            </section>
-
-            {/* Category Rails */}
-            {categories.map((cat) => {
-              const catItems = items.filter((m) => m.category_id === cat.id);
-              if (catItems.length === 0) return null;
-              return (
-                <section key={cat.id}>
-                  <div className="mb-6 flex items-end justify-between border-b border-[#E7DFD0] pb-4">
-                    <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[1.75rem] sm:text-[2.25rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
-                      {cat.name}
-                    </h2>
-                    <span className="text-xs text-[#5B4F40]">{catItems.length} films</span>
-                  </div>
-                  <div className="no-scrollbar flex gap-6 overflow-x-auto pb-4">
-                    {catItems.map((item) => (
-                      <MediaCard key={item.id} item={item} />
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-
-            {/* Curated Collections Editorial Cards */}
-            <section>
-              <div className="mb-6 flex items-end justify-between border-b border-[#E7DFD0] pb-4">
-                <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[1.75rem] sm:text-[2.25rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
-                  Curated Collections
-                </h2>
-                <span className="rounded-full bg-[#F5F1E8] px-3 py-1 text-xs font-semibold tracking-[0.04em] text-[#5B4F40]">
-                  STUDIO SELECTION
+              <div className="mt-4 flex items-center gap-2.5 text-xs text-white/70">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1F1F1F] font-bold text-[#F5A000] border border-white/15">
+                  S
+                </span>
+                <span>
+                  Presented by <strong className="text-white">{currentSlide.creator}</strong>
                 </span>
               </div>
-              <div className="grid gap-6 md:grid-cols-3">
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {featured ? (
+                  <>
+                    <Link
+                      href={`/dashboard/content/${featured.slug}`}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-bold text-black transition hover:bg-[#F5A000]"
+                    >
+                      <span>▶</span>
+                      <span>
+                        {featured.watchProgress && featured.watchProgress.progressSeconds > 0
+                          ? 'Resume Watching'
+                          : 'Watch Now'}
+                      </span>
+                    </Link>
+                    <Link
+                      href={`/dashboard/content/${featured.slug}`}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:border-white/50"
+                    >
+                      More Info
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <a
+                      href="#library"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-bold text-black transition hover:bg-[#F5A000]"
+                    >
+                      <span>▶</span>
+                      <span>Browse Cinema</span>
+                    </a>
+                    {profile.role === 'admin' && (
+                      <Link
+                        href="/admin"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white transition hover:border-[#F5A000]"
+                      >
+                        Upload Film in Admin →
+                      </Link>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+
+            {!featured && (
+              <div className="mt-6 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous spotlight"
+                  onClick={() =>
+                    setHeroIdx(
+                      (prev) => (prev - 1 + SLUMART_SPOTLIGHT_SLIDES.length) % SLUMART_SPOTLIGHT_SLIDES.length
+                    )
+                  }
+                  className="px-2 text-xs text-white/60 hover:text-white"
+                >
+                  ‹
+                </button>
+                {SLUMART_SPOTLIGHT_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.title}
+                    type="button"
+                    aria-label={`Spotlight ${idx + 1}`}
+                    onClick={() => setHeroIdx(idx)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      idx === heroIdx ? 'w-6 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/65'
+                    }`}
+                  />
+                ))}
+                <button
+                  type="button"
+                  aria-label="Next spotlight"
+                  onClick={() => setHeroIdx((prev) => (prev + 1) % SLUMART_SPOTLIGHT_SLIDES.length)}
+                  className="px-2 text-xs text-white/60 hover:text-white"
+                >
+                  ›
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <div id="library" className="mx-auto max-w-[1400px] space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+          {/* Continue Watching — Always dedicated so members can see & resume videos they paused */}
+          {!searchQuery && !selectedType && (
+            <section aria-labelledby="continue-watching-heading">
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <h2 id="continue-watching-heading" className="text-lg sm:text-xl font-bold text-white">
+                    Continue Watching
+                  </h2>
+                  <p className="text-xs text-white/55">
+                    Pick up right where you paused before you left.
+                  </p>
+                </div>
+                {continueWatching.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedType('')}
+                    className="text-xs font-semibold text-white/75 hover:text-[#F5A000]"
+                  >
+                    See all ›
+                  </button>
+                )}
+              </div>
+
+              {continueWatching.length > 0 ? (
+                <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2">
+                  {continueWatching.map((item, idx) => (
+                    <PosterCard key={item.id} item={item} index={idx} isResume />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0D0D0D] p-5">
+                  <div className="flex items-center gap-4">
+                    <img
+                      src="/slumart-ui/pet-school-kids.jpg"
+                      alt="Slum Art Cinema Preview"
+                      className="h-14 w-20 shrink-0 rounded-lg object-cover object-top"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-white">No paused videos yet</p>
+                      <p className="text-xs text-white/60">
+                        Start any SlumFilms release below — your progress saves automatically so you can resume anytime.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Next Task Notice (rendered only when an active task assignment exists) */}
+          {nextTask && (
+            <section className="rounded-xl border border-[#F5A000]/30 bg-[#121212] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold text-[#F5A000]">Your Next Task</p>
+                  <h3 className="mt-1 text-base font-bold text-white">{nextTask.title}</h3>
+                  {nextTask.deadline && (
+                    <p className="mt-0.5 text-xs text-white/55">
+                      Due {new Date(nextTask.deadline).toLocaleDateString()}
+                    </p>
+                  )}
+                </div>
+                <Link
+                  href="/dashboard/tasks"
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-xs font-bold text-[#111111] transition hover:bg-[#E09200]"
+                >
+                  Open Task ↗
+                </Link>
+              </div>
+            </section>
+          )}
+
+          {/* Mobile Search + Minimal Dark Category Filter Chips */}
+          <div className="space-y-4">
+            <div className="md:hidden">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search SlumFilms..."
+                aria-label="Search streaming content mobile"
+                className="w-full rounded-full border border-white/15 bg-[#121212] px-4 py-2.5 text-sm text-white placeholder:text-white/50 outline-none focus:border-[#F5A000]"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: '', label: 'All Releases' },
+                { id: 'movie', label: 'Movies' },
+                { id: 'series', label: 'Series' },
+                { id: 'documentary', label: 'Documentaries' },
+                { id: 'education', label: 'Creative Education' },
+                { id: 'behind_the_scenes', label: 'Behind the Scenes' },
+                { id: 'exclusive', label: 'Exclusive' },
+              ].map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => setSelectedType(chip.id)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                    selectedType === chip.id
+                      ? 'bg-[#E50914] text-white'
+                      : 'border border-white/15 bg-[#111111] text-white/75 hover:border-white/40 hover:text-white'
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Loading / Empty / Filtered / Poster Rails */}
+          {loading ? (
+            <div className="flex gap-5 overflow-hidden">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <div
+                  key={n}
+                  className="aspect-[2/3] w-[195px] shrink-0 animate-pulse rounded-xl border border-white/10 bg-[#121212]"
+                />
+              ))}
+            </div>
+          ) : items.length === 0 ? (
+            <section>
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg sm:text-xl font-bold text-white">
+                  {searchQuery ? `No titles match "${searchQuery}"` : 'Inside Slum Art'}
+                </h2>
+                <Link href="/projects" className="text-xs font-semibold text-white/70 hover:text-[#F5A000]">
+                  Explore projects ›
+                </Link>
+              </div>
+              <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2">
                 {[
                   {
-                    title: 'Creative Africa',
-                    type: 'documentary',
-                    img: '/slumart-ui/foundation/youth-collage-future.jpg',
-                    desc: 'Documentary portraits of art in underserved neighborhoods.',
+                    title: 'PET-Bottle Classrooms',
+                    sub: '36 States Campaign',
+                    img: '/slumart-ui/pet-glide/pet-1.jpg',
                   },
                   {
-                    title: 'Stories That Inspire',
-                    type: 'movie',
-                    img: '/slumart-ui/foundation/pet-bottle-school-founder.jpg',
-                    desc: 'Narrative films and creator spotlights from Lagos.',
+                    title: 'Slum Art Youth Voices',
+                    sub: 'Creative Empowerment',
+                    img: '/slumart-ui/story-children-art.jpg',
                   },
                   {
-                    title: 'The Art of Change',
-                    type: 'exclusive',
+                    title: 'Build With Me Wall',
+                    sub: 'Adetunwase Adenle',
+                    img: '/slumart-ui/pet-glide/pet-2.jpg',
+                  },
+                  {
+                    title: 'CNN #MyFreedomDay',
+                    sub: 'Recycled Portraits',
                     img: '/slumart-ui/foundation/lagos-freedom-collage.jpg',
-                    desc: 'Exclusive member retrospectives and festival releases.',
                   },
-                ].map((col) => (
-                  <button
-                    key={col.title}
-                    type="button"
-                    onClick={() => setSelectedType(col.type)}
-                    className="group overflow-hidden rounded-[12px] border border-[#E7DFD0] bg-white text-left shadow-[0_10px_30px_rgba(17,17,17,0.08)] transition hover:border-[#8B7D66]"
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#F5F1E8]">
+                  {
+                    title: 'Food Clinic & Care',
+                    sub: 'Community Impact',
+                    img: '/slumart-ui/pet-glide/pet-9.jpg',
+                  },
+                ].map((card) => (
+                  <div key={card.title} className="w-[184px] sm:w-[214px] shrink-0">
+                    <div className="aspect-[2/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#121212]">
                       <img
-                        src={col.img}
-                        alt={col.title}
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        src={card.img}
+                        alt={card.title}
+                        className="h-full w-full object-cover object-top"
                       />
                     </div>
-                    <div className="p-5">
-                      <span className="inline-block rounded-full bg-[#F5F1E8] px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-[#5B4F40]">
-                        Collection
-                      </span>
-                      <h3 className="mt-2.5 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-xl font-semibold leading-[1.2] text-[#111111]">
-                        {col.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-[1.5] text-[#5B4F40]">{col.desc}</p>
-                    </div>
-                  </button>
+                    <h3 className="mt-2.5 truncate text-sm font-bold text-white">{card.title}</h3>
+                    <p className="text-[11px] text-white/55">{card.sub}</p>
+                  </div>
                 ))}
               </div>
             </section>
-
-            {/* Editorial Index Lists: Popular This Week & Recently Added */}
-            <section className="grid gap-8 md:grid-cols-2">
-              <div className="rounded-[12px] border border-[#E7DFD0] bg-white p-6 shadow-[0_10px_30px_rgba(17,17,17,0.08)]">
-                <div className="mb-5 flex items-center justify-between border-b border-[#E7DFD0] pb-3">
-                  <h3 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-xl font-semibold text-[#111111]">
-                    Popular This Week
-                  </h3>
+          ) : searchQuery || selectedType ? (
+            <section>
+              <h2 className="mb-4 text-lg sm:text-xl font-bold text-white">
+                {searchQuery ? `Search Results (${items.length})` : `Filtered Releases (${items.length})`}
+              </h2>
+              <div className="flex flex-wrap gap-6">
+                {items.map((item, idx) => (
+                  <PosterCard key={item.id} item={item} index={idx} />
+                ))}
+              </div>
+            </section>
+          ) : (
+            <>
+              {/* Where to Start — Vertical Poster Row */}
+              <section>
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="text-lg sm:text-xl font-bold text-white">Where to Start</h2>
                   <button
                     type="button"
-                    onClick={() => setSelectedType('')}
-                    className="text-xs font-semibold underline text-[#111111] hover:text-[#8B7D66]"
+                    onClick={() => setSelectedType('movie')}
+                    className="text-xs font-semibold text-white/75 hover:text-[#F5A000]"
                   >
-                    View all
+                    See all ›
                   </button>
                 </div>
-                <div className="space-y-3">
-                  {items.slice(0, 3).map((item, idx) => (
-                    <Link
-                      key={item.id}
-                      href={`/dashboard/content/${item.slug}`}
-                      className="flex items-center gap-4 rounded-[8px] border border-[#E7DFD0] bg-[#FCFBF7] p-3 transition hover:border-[#8B7D66]"
-                    >
-                      <span className="w-5 text-center [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-sm font-semibold text-[#7D6E58]">
-                        0{idx + 1}
-                      </span>
-                      <img
-                        src={item.thumbnail_url || item.poster_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
-                        alt={item.title}
-                        className="h-12 w-12 shrink-0 rounded-[4px] object-cover"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#111111]">{item.title}</p>
-                        <p className="text-xs text-[#5B4F40]">
-                          {item.category?.name || item.content_type.replace(/_/g, ' ')} ·{' '}
-                          {formatDuration(item.duration_seconds)}
-                        </p>
-                      </div>
-                    </Link>
+                <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2">
+                  {items.slice(0, 12).map((item, idx) => (
+                    <PosterCard key={item.id} item={item} index={idx} />
                   ))}
                 </div>
-              </div>
+              </section>
 
-              <div className="rounded-[12px] border border-[#E7DFD0] bg-white p-6 shadow-[0_10px_30px_rgba(17,17,17,0.08)]">
-                <div className="mb-5 flex items-center justify-between border-b border-[#E7DFD0] pb-3">
-                  <h3 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-xl font-semibold text-[#111111]">
-                    Recently Added
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedType('')}
-                    className="text-xs font-semibold underline text-[#111111] hover:text-[#8B7D66]"
-                  >
-                    View all
-                  </button>
-                </div>
-                <div className="space-y-3">
-                  {[...items]
-                    .sort(
-                      (a, b) =>
-                        new Date(b.release_date || 0).getTime() -
-                        new Date(a.release_date || 0).getTime()
-                    )
-                    .slice(0, 3)
-                    .map((item) => (
+              {/* Category Rails */}
+              {categories.map((cat) => {
+                const catItems = items.filter((m) => m.category_id === cat.id);
+                if (catItems.length === 0) return null;
+                return (
+                  <section key={cat.id}>
+                    <div className="mb-4 flex items-center justify-between">
+                      <h2 className="text-lg sm:text-xl font-bold text-white">{cat.name}</h2>
+                      <span className="text-xs text-white/50">{catItems.length} releases</span>
+                    </div>
+                    <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2">
+                      {catItems.map((item, idx) => (
+                        <PosterCard key={item.id} item={item} index={idx} />
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+
+              {/* Top Watched & Recently Added */}
+              <section className="grid gap-6 md:grid-cols-2">
+                <div className="rounded-xl border border-white/10 bg-[#0D0D0D] p-5">
+                  <div className="mb-4 flex items-center justify-between">
+                    <h3 className="text-base font-bold text-white">Top Watched</h3>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedType('')}
+                      className="text-xs font-semibold text-[#F5A000] hover:underline"
+                    >
+                      See all ›
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {items.slice(0, 3).map((item, idx) => (
                       <Link
                         key={item.id}
                         href={`/dashboard/content/${item.slug}`}
-                        className="flex items-center gap-4 rounded-[8px] border border-[#E7DFD0] bg-[#FCFBF7] p-3 transition hover:border-[#8B7D66]"
+                        className="flex items-center gap-3.5 rounded-lg border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#E50914]"
                       >
+                        <span className="w-5 text-center text-xs font-bold text-white/40">
+                          #{idx + 1}
+                        </span>
                         <img
-                          src={item.thumbnail_url || item.poster_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
+                          src={
+                            item.thumbnail_url ||
+                            item.poster_url ||
+                            FALLBACK_POSTER_COVERS[idx % FALLBACK_POSTER_COVERS.length]!
+                          }
                           alt={item.title}
-                          className="h-12 w-12 shrink-0 rounded-[4px] object-cover"
+                          className="h-14 w-12 shrink-0 rounded object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-[#111111]">{item.title}</p>
-                          <div className="mt-0.5 flex items-center gap-2">
-                            <span className="text-xs text-[#5B4F40]">
-                              {item.category?.name || item.content_type.replace(/_/g, ' ')}
-                            </span>
-                            <span className="rounded-full bg-[#E7C86E] px-2 py-0.5 text-[10px] font-semibold text-[#111111]">
-                              New
-                            </span>
-                          </div>
+                          <p className="truncate text-sm font-semibold text-white">{item.title}</p>
+                          <p className="text-xs text-white/55">
+                            {item.category?.name || item.content_type.replace(/_/g, ' ')} ·{' '}
+                            {formatDuration(item.duration_seconds)}
+                          </p>
                         </div>
                       </Link>
                     ))}
+                  </div>
                 </div>
-              </div>
-            </section>
-          </>
-        )}
+
+                <div className="rounded-xl border border-white/10 bg-[#0D0D0D] p-5">
+                  <div className="mb-4 flex items-center justify-between">
+                    <h3 className="text-base font-bold text-white">Recently Added</h3>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedType('')}
+                      className="text-xs font-semibold text-[#F5A000] hover:underline"
+                    >
+                      See all ›
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {[...items]
+                      .sort(
+                        (a, b) =>
+                          new Date(b.release_date || 0).getTime() -
+                          new Date(a.release_date || 0).getTime()
+                      )
+                      .slice(0, 3)
+                      .map((item, idx) => (
+                        <Link
+                          key={item.id}
+                          href={`/dashboard/content/${item.slug}`}
+                          className="flex items-center gap-3.5 rounded-lg border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#E50914]"
+                        >
+                          <img
+                            src={
+                              item.thumbnail_url ||
+                              item.poster_url ||
+                              FALLBACK_POSTER_COVERS[idx % FALLBACK_POSTER_COVERS.length]!
+                            }
+                            alt={item.title}
+                            className="h-14 w-12 shrink-0 rounded object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-white">{item.title}</p>
+                            <div className="mt-0.5 flex items-center gap-2">
+                              <span className="text-xs text-white/55">
+                                {item.category?.name || item.content_type.replace(/_/g, ' ')}
+                              </span>
+                              <span className="rounded-full bg-[#E50914] px-2 py-0.5 text-[10px] font-bold text-white">
+                                New
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
+        </div>
       </div>
     </DashboardShell>
   );

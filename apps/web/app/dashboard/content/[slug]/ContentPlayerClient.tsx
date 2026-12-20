@@ -51,9 +51,9 @@ export function ContentPlayerClient({
     }
   }
 
-  async function saveProgress(seconds: number, completed = false) {
+  async function saveProgress(seconds: number, completed = false, force = false) {
     const rounded = Math.max(0, Math.floor(seconds));
-    if (!completed && Math.abs(rounded - lastSavedRef.current) < 5) return;
+    if (!completed && !force && Math.abs(rounded - lastSavedRef.current) < 5) return;
     lastSavedRef.current = rounded;
     await fetch('/api/dashboard/watch-history', {
       method: 'POST',
@@ -83,16 +83,16 @@ export function ContentPlayerClient({
 
   return (
     <DashboardShell theme="studio" profile={profile}>
-      <div className="mx-auto max-w-[1200px] px-6 py-10 sm:py-14">
+      <div className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8 text-white">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-xs font-semibold underline text-[#111111] transition hover:text-[#8B7D66]"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#F5A000] hover:underline"
         >
           ← Back to SlumFilms Library
         </Link>
 
-        {/* Screening Frame */}
-        <div className="mt-5 overflow-hidden rounded-[12px] border border-[#E7DFD0] bg-[#111111] shadow-[0_10px_30px_rgba(17,17,17,0.08)]">
+        {/* Dark Cinema Player Frame */}
+        <div className="mt-4 overflow-hidden rounded-xl border border-white/15 bg-black">
           {playbackUrl ? (
             <video
               ref={videoRef}
@@ -102,28 +102,29 @@ export function ContentPlayerClient({
               controlsList="nodownload"
               onContextMenu={(e) => e.preventDefault()}
               onTimeUpdate={(e) => saveProgress(e.currentTarget.currentTime, false)}
-              onEnded={(e) => saveProgress(e.currentTarget.duration || e.currentTarget.currentTime, true)}
+              onPause={(e) => saveProgress(e.currentTarget.currentTime, false, true)}
+              onEnded={(e) => saveProgress(e.currentTarget.duration || e.currentTarget.currentTime, true, true)}
               onError={() => setStreamError('Playback interrupted. Click retry to refresh your signed stream URL.')}
-              className="aspect-video w-full bg-[#111111]"
+              className="aspect-video w-full bg-black"
             />
           ) : (
             <div className="relative aspect-video w-full overflow-hidden">
-              <img src={cover} alt={item.title} className="h-full w-full object-cover opacity-65" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0E0C0A]/45 p-6 text-center">
+              <img src={cover} alt={item.title} className="h-full w-full object-cover opacity-60" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 p-6 text-center">
                 <button
                   type="button"
                   onClick={requestStream}
                   disabled={loadingStream}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#E7C86E] px-7 text-[13px] font-semibold tracking-[0.03em] text-[#111111] transition hover:bg-[#DFBE58] disabled:opacity-60"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#E50914] px-8 text-sm font-bold text-white transition hover:bg-[#C70812] disabled:opacity-60"
                 >
                   {loadingStream
                     ? 'Authorizing Protected Stream...'
                     : initialProgressSeconds > 10
                     ? `▶ Resume from ${Math.floor(initialProgressSeconds / 60)}m`
-                    : '▶ Watch Film'}
+                    : '▶ Watch Now'}
                 </button>
                 {streamError && (
-                  <p className="mt-4 rounded-[8px] border border-[#B42318]/40 bg-[#FCFBF7] px-4 py-2 text-xs font-medium text-[#B42318]">
+                  <p className="mt-4 rounded-lg border border-red-400/30 bg-red-950/90 px-4 py-2 text-xs text-red-200">
                     {streamError}
                   </p>
                 )}
@@ -133,12 +134,10 @@ export function ContentPlayerClient({
         </div>
 
         {/* Details & Related */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.03em] text-[#5B4F40]">
-              <span className="rounded-full bg-[#F5F1E8] px-3 py-1">
-                {item.category?.name || item.content_type}
-              </span>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#F5A000]">
+              <span>{item.category?.name || item.content_type}</span>
               <span>•</span>
               <span>{item.content_rating}</span>
               {item.duration_seconds > 0 && (
@@ -155,19 +154,19 @@ export function ContentPlayerClient({
               )}
             </div>
 
-            <h1 className="mt-4 [font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.02em] font-semibold text-[#111111]">
+            <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white">
               {item.title}
             </h1>
-            <p className="mt-4 text-base leading-[1.7] text-[#5B4F40]">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/80">
               {item.description}
             </p>
 
             {Array.isArray(item.tags) && item.tags.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-[#E7DFD0] bg-[#F5F1E8] px-3 py-1 text-xs font-medium text-[#5B4F40]"
+                    className="rounded-full border border-white/15 bg-[#121212] px-3 py-1 text-xs text-white/75"
                   >
                     #{tag}
                   </span>
@@ -176,28 +175,26 @@ export function ContentPlayerClient({
             )}
           </div>
 
-          <aside className="rounded-[12px] border border-[#E7DFD0] bg-white p-6 shadow-[0_10px_30px_rgba(17,17,17,0.08)] lg:col-span-4">
-            <h2 className="[font-family:'Iowan_Old_Style','Baskerville','Georgia',serif] text-xl font-semibold text-[#111111]">
-              Related Releases
-            </h2>
+          <aside className="rounded-xl border border-white/15 bg-[#0D0D0D] p-6 lg:col-span-4">
+            <h2 className="text-sm font-bold text-[#F5A000]">More from SlumFilms</h2>
             <div className="mt-4 space-y-3">
               {related.length === 0 ? (
-                <p className="text-xs text-[#5B4F40]">More releases coming soon.</p>
+                <p className="text-xs text-white/60">More releases coming soon.</p>
               ) : (
                 related.map((rel) => (
                   <Link
                     key={rel.id}
                     href={`/dashboard/content/${rel.slug}`}
-                    className="flex items-center gap-3 rounded-[8px] border border-[#E7DFD0] bg-[#FCFBF7] p-2.5 transition hover:border-[#8B7D66]"
+                    className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#E50914]"
                   >
                     <img
                       src={rel.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
                       alt={rel.title}
-                      className="h-14 w-24 shrink-0 rounded-[4px] object-cover"
+                      className="h-14 w-20 shrink-0 rounded object-cover"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#111111] truncate">{rel.title}</p>
-                      <p className="mt-0.5 text-[11px] font-medium text-[#8B7D66]">{rel.content_type}</p>
+                      <p className="text-sm font-semibold text-white truncate">{rel.title}</p>
+                      <p className="mt-0.5 text-[11px] text-[#F5A000]">{rel.content_type}</p>
                     </div>
                   </Link>
                 ))
