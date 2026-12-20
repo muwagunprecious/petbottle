@@ -186,18 +186,18 @@ export function LandingSections() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-start gap-5">
-            <img
-              src="/slumart-ui/gwr-official-attempt-white.png"
-              alt="Guinness World Records Official Attempt"
-              className="h-16 sm:h-20 w-auto object-contain"
-            />
-            <span aria-hidden="true" className="h-10 w-px bg-white/30" />
             <Link
               href="/donate"
               className="inline-flex min-w-[148px] min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-7 py-3 text-sm sm:text-base font-semibold tracking-[0.01em] text-[#111111] transition hover:bg-[#E09200]"
             >
               Donate
             </Link>
+            <span aria-hidden="true" className="h-12 w-px bg-white/30" />
+            <img
+              src="/slumart-ui/gwr-official-attempt-white.png"
+              alt="Guinness World Records Official Attempt"
+              className="h-24 sm:h-28 w-auto object-contain"
+            />
           </div>
         </div>
 
