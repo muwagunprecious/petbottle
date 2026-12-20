@@ -5,12 +5,12 @@ import { initializeArtworkCheckout, resolveAppUrl, serviceClient } from '@/lib/s
 
 const orderSchema = z.object({
   artworkId: z.string().trim().min(1).max(60),
-  buyerName: z.string().trim().min(2, 'Enter your full name.').max(120),
+  buyerName: z.string().trim().max(120).optional(),
   buyerEmail: z.email('Enter a valid email address.').trim().toLowerCase(),
   buyerPhone: z.string().trim().min(7, 'Enter a valid phone number.').max(24),
-  houseAddress: z.string().trim().min(5, 'Enter your house delivery address.').max(500),
-  city: z.string().trim().min(2, 'Enter your city.').max(120),
-  state: z.string().trim().min(2, 'Select your state.').max(60),
+  houseAddress: z.string().trim().min(5, 'Enter your delivery address.').max(500),
+  city: z.string().trim().max(120).optional(),
+  state: z.string().trim().max(60).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -26,6 +26,15 @@ export async function POST(request: NextRequest) {
     if (!artwork) return NextResponse.json({ error: 'Selected portrait not found.' }, { status: 404 });
 
     const priceKobo = artwork.priceNaira * 100;
+    const derivedNameRaw = input.buyerEmail.split('@')[0]?.replace(/[._-]+/g, ' ').trim() || '';
+    const buyerName =
+      input.buyerName && input.buyerName.length >= 2
+        ? input.buyerName
+        : derivedNameRaw.length >= 2
+        ? derivedNameRaw
+        : 'Slum Art Collector';
+    const city = input.city && input.city.length >= 2 ? input.city : 'Nigeria';
+    const state = input.state && input.state.length >= 2 ? input.state : 'Lagos';
 
     const { data: order, error } = await serviceClient()
       .from('artwork_orders')
@@ -35,12 +44,12 @@ export async function POST(request: NextRequest) {
         artwork_image: artwork.image,
         price_kobo: priceKobo,
         currency: 'NGN',
-        buyer_name: input.buyerName,
+        buyer_name: buyerName,
         buyer_email: input.buyerEmail,
         buyer_phone: input.buyerPhone,
         house_address: input.houseAddress,
-        city: input.city,
-        state: input.state,
+        city,
+        state,
         status: 'pending',
       })
       .select('id')
@@ -54,7 +63,7 @@ export async function POST(request: NextRequest) {
     const payment = await initializeArtworkCheckout({
       orderId: order.id,
       email: input.buyerEmail,
-      fullName: input.buyerName,
+      fullName: buyerName,
       artworkTitle: artwork.title,
       amountKobo: priceKobo,
       appUrl,

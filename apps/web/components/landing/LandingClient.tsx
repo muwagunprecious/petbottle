@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 import { CnnStoryVideoSection } from '@/components/landing/CnnStoryVideoSection';
+import { GetArtworksSection } from '@/components/landing/GetArtworksSection';
 
 const PET_SCHOOL_GLIDE_PHOTOS = [
   {
@@ -372,6 +373,9 @@ export function LandingSections() {
 
       {/* GLIDING COLLAGE PORTRAITS MARKETPLACE */}
       <CollageGlideSection />
+
+      {/* GET YOUR ARTWORKS HERE (₦500,000 COLLECTOR EDITIONS) */}
+      <GetArtworksSection />
 
       {/* SECTION 9: FINAL EMOTIONAL DONATION BANNER (HERO-INSPIRED) */}
       <section className="bg-[#F5A000] py-16 px-4 text-[#111111]">

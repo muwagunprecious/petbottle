@@ -27,6 +27,7 @@ export function BrandNav({
 
   const navLinks = [
     { href: '/about', label: 'About' },
+    { href: '/volunteers', label: 'Volunteers' },
     { href: '/guiness-world-record', label: 'Get Involved' },
     { href: '/#collages', label: 'Collages' },
   ];
