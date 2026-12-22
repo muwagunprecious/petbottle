@@ -136,7 +136,7 @@ export function SlumFilmPlayerClient({
     }
   }
 
-  const cover = item.poster_url || item.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg';
+  const cover = item.poster_url || item.thumbnail_url || '/slumart-ui/slumfilms/azikiwe-cover.webp';
 
   return (
     <DashboardShell theme="studio" profile={profile}>
@@ -332,7 +332,7 @@ export function SlumFilmPlayerClient({
                     className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#E50914]"
                   >
                     <img
-                      src={rel.thumbnail_url || '/slumart-ui/pet-school-unveiling-1600.jpg'}
+                      src={rel.thumbnail_url || '/slumart-ui/slumfilms/azikiwe-poster.webp'}
                       alt={rel.title}
                       className="h-14 w-20 shrink-0 rounded object-cover"
                     />

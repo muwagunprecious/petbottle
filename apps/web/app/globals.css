@@ -137,6 +137,23 @@ textarea {
   will-change: transform;
 }
 
+@keyframes slumfilms-cover-glide {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-2.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+.slumfilms-cover-glide {
+  animation: slumfilms-cover-glide 20s ease-in-out infinite;
+  will-change: transform;
+}
+
 @keyframes collage-glide {
   0% {
     transform: translate3d(0, 0, 0);
@@ -175,6 +192,7 @@ textarea {
     animation-duration: 0.01ms !important;
   }
   .hero-glide-slow,
+  .slumfilms-cover-glide,
   .collage-glide-track {
     animation: none !important;
     transform: none !important;
