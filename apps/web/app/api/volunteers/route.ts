@@ -5,6 +5,7 @@ import { serviceClient } from '@/lib/server-payments';
 const volunteerSchema = z.object({
   name: z.string().trim().min(2, 'Enter your full name.').max(120),
   email: z.email('Enter a valid email address.').trim().toLowerCase(),
+  newsletterOptIn: z.boolean().optional().default(false),
 });
 
 export async function POST(request: NextRequest) {
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, email } = parsed.data;
+    const { name, email, newsletterOptIn } = parsed.data;
     const db = serviceClient();
 
     await db
@@ -28,12 +29,13 @@ export async function POST(request: NextRequest) {
         metadata: {
           name,
           email,
+          newsletter_opt_in: newsletterOptIn,
           submitted_at: new Date().toISOString(),
         },
       })
       .throwOnError();
 
-    return NextResponse.json({ ok: true, name, email }, { status: 201 });
+    return NextResponse.json({ ok: true, name, email, newsletterOptIn }, { status: 201 });
   } catch (err) {
     console.error('Volunteer application error:', err);
     return NextResponse.json(

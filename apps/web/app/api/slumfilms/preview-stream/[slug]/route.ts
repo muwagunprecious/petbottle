@@ -1,16 +1,19 @@
 import { NextResponse } from 'next/server';
+import { requireActiveMember } from '@/lib/auth-membership';
 import { serviceClient } from '@/lib/server-payments';
 
 const MAX_PREVIEW_BYTES = 2_500_000;
 
 /**
- * Streams a strictly byte-capped initial preview segment for private member-videos
- * so unentitled visitors cannot fetch the full private asset via direct URL or Range requests.
+ * Streams a strictly byte-capped segment for entitled members.
  */
 export async function GET(
   request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
+  const auth = await requireActiveMember(request);
+  if (!auth.ok) return auth.response;
+
   const { slug } = await context.params;
   const db = serviceClient();
 

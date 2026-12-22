@@ -83,12 +83,6 @@ const OUR_PROJECTS: ProgramCard[] = [
     image: '/slumart-ui/about-pic/IMG_7471.jpeg',
     alt: 'Warm fitting and personal care moment inside the Slum Art PET-bottle school',
   },
-  {
-    name: '13. Slum Tech',
-    desc: 'Coding, artificial intelligence, robotics, digital literacy, software development, and electronics bridging the digital divide for children in underserved communities.',
-    image: '/slumart-ui/about-pic/IMG_7476.jpeg',
-    alt: 'Inside the Slum Art PET-bottle classroom with students and instructor at a tech table',
-  },
 ];
 
 const SLUM_FACULTY: ProgramCard[] = [
@@ -220,11 +214,11 @@ export default function AboutPage() {
         <div className="container mt-14 lg:mt-18 grid grid-cols-2 gap-6 border-t border-[#E5E7EB] pt-10 md:grid-cols-4">
           <div className="space-y-1.5">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF3C7] text-sm font-black text-[#111111]">
-              13
+              12
             </span>
             <h2 className="text-base font-bold text-[#111111]">Creative Projects</h2>
             <p className="text-xs leading-5 text-[#475569]">
-              Art, film, tech, music, fashion &amp; skate studios for underserved youth.
+              Art, film, music, fashion &amp; skate studios for underserved youth.
             </p>
           </div>
           <div className="space-y-1.5">

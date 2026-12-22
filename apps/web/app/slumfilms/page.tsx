@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { getAuthenticatedProfile, isMemberEntitled } from '@/lib/auth-membership';
 import { verifyAndConfirm } from '@/lib/server-payments';
 import { SlumFilmsClient } from '@/components/slumfilms/SlumFilmsClient';
@@ -27,7 +28,18 @@ export default async function SlumFilmsPage({
   }
 
   const profile = await getAuthenticatedProfile();
-  const entitled = profile ? isMemberEntitled(profile) : false;
+  if (!profile) {
+    redirect('/login?next=/slumfilms');
+  }
+
+  if (!isMemberEntitled(profile)) {
+    if (!profile.member_access.verified_initial_payment) {
+      redirect('/checkout');
+    }
+    redirect('/referral');
+  }
+
+  const entitled = true;
 
   const initialQuery = pickParam(params.q);
   const initialType = pickParam(params.type);

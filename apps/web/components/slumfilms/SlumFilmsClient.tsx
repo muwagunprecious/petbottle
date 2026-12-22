@@ -237,6 +237,10 @@ export function SlumFilmsClient({
     Promise.all([catalogPromise, tasksPromise])
       .then(([contentJson, taskJson]) => {
         if (!active) return;
+        if (contentJson?.redirectTo && !contentJson?.ok) {
+          window.location.assign(contentJson.redirectTo);
+          return;
+        }
         if (contentJson?.ok) {
           setIsEntitled(Boolean(contentJson.isEntitled));
           setFeatured(contentJson.featured || null);

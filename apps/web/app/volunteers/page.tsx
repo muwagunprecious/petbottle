@@ -112,6 +112,7 @@ export default function VolunteersPage() {
   const [formSubStep, setFormSubStep] = useState<'name' | 'email' | 'done'>('name');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -142,6 +143,7 @@ export default function VolunteersPage() {
         body: JSON.stringify({
           name: fullName.trim(),
           email: email.trim(),
+          newsletterOptIn,
         }),
       });
       const json = await res.json().catch(() => null);
@@ -171,31 +173,49 @@ export default function VolunteersPage() {
 
       {/* Near Full-Screen Frameless Stage Sized Comfortably Inside Viewport */}
       <main className="relative flex-1 w-full flex flex-col items-center justify-center py-4 sm:py-5 px-14 sm:px-20 lg:px-24 bg-white overflow-x-hidden">
-        {/* Top Floating Step Indicator */}
+        {/* Top Progress Bar for Volunteer Carousel */}
         {!(step === 6 && formSubStep === 'done') && (
-          <div className="mb-3 sm:mb-4 flex items-center justify-center shrink-0">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#F5A000]">
+          <div className="mb-3 sm:mb-4 w-full max-w-5xl mx-auto rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 sm:px-5 sm:py-2.5 shadow-sm shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[#111111]">
+              <span>
                 {step <= 4
                   ? VOLUNTEER_SLIDES[step - 1]?.badge
                   : step === 5
                   ? 'Slide 5 of 5 · First 3 Days'
-                  : 'Volunteer Sign-Up'}
+                  : 'Step 6 of 6 · Volunteer Sign-Up'}
               </span>
-              <div className="flex items-center gap-1.5" aria-label="Volunteer steps">
-                {[1, 2, 3, 4, 5, 6].map((idx) => (
-                  <span
-                    key={idx}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === step
-                        ? 'w-5 bg-[#F5A000]'
-                        : idx < step
-                        ? 'w-2 bg-[#F5A000]/55'
-                        : 'w-2 bg-white/35'
-                    }`}
-                  />
-                ))}
+              <div className="flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-1" aria-label="Volunteer steps">
+                  {[1, 2, 3, 4, 5, 6].map((idx) => (
+                    <span
+                      key={idx}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === step
+                          ? 'w-5 bg-[#F5A000]'
+                          : idx < step
+                          ? 'w-2 bg-[#111111]'
+                          : 'w-2 bg-[#CBD5E1]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[11px] font-extrabold text-[#F5A000]">
+                  {Math.round((step / 6) * 100)}%
+                </span>
               </div>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Volunteer onboarding progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round((step / 6) * 100)}
+              className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
+            >
+              <div
+                className="h-full rounded-full bg-[#F5A000] transition-all duration-300 ease-out"
+                style={{ width: `${Math.round((step / 6) * 100)}%` }}
+              />
             </div>
           </div>
         )}
@@ -402,6 +422,16 @@ export default function VolunteersPage() {
                       className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-[#CBD5E1] px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
                     />
                   </div>
+
+                  <label className="flex items-start gap-3 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-3.5 text-sm font-medium text-[#111111] cursor-pointer hover:border-[#111111]">
+                    <input
+                      type="checkbox"
+                      checked={newsletterOptIn}
+                      onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#F5A000]"
+                    />
+                    <span>Sign me up for newsletters and campaign updates from Slum Art Foundation</span>
+                  </label>
 
                   <button
                     type="submit"

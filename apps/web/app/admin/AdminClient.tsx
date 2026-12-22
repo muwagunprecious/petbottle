@@ -4,13 +4,16 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { SlumArtLogo } from '@/components/SlumArtLogo';
 
-type Tab = 'overview' | 'members' | 'referrals' | 'content' | 'tasks' | 'campaign';
+type Tab = 'overview' | 'members' | 'referrals' | 'artworks' | 'content' | 'tasks' | 'campaign';
 
 interface OverviewStats {
   totalUsers: number;
   paidMembers: number;
   awaitingReferrals: number;
+  paidAndCompleted: number;
   activeMembers: number;
+  noAccessYet: number;
+  referrersCount: number;
   referralConversionRate: number;
   totalReferrals: number;
   verifiedReferrals: number;
@@ -20,6 +23,19 @@ interface OverviewStats {
   publishedMedia: number;
   activeTasks: number;
   pendingSubmissions: number;
+  artworkOrdersTotal: number;
+  artworkOrdersPaid: number;
+  artworkRevenueNgn: number;
+}
+
+interface ReferredPersonSummary {
+  id: string;
+  referredUserId: string;
+  fullName: string;
+  email: string;
+  referralStatus: string;
+  fraudFlag: boolean;
+  verifiedAt: string | null;
 }
 
 interface MemberRow {
@@ -31,8 +47,54 @@ interface MemberRow {
   referralCode: string | null;
   verifiedInitialPayment: boolean;
   verifiedReferralCount: number;
+  totalReferralsCount: number;
+  pendingReferralsCount: number;
+  referredPeople: ReferredPersonSummary[];
+  referredBy: { id: string; fullName: string; email: string } | null;
+  manualAccessGranted: boolean;
+  grantInfo: { grantedAt: string; grantedBy: string; reason?: string | null } | null;
+  hasSlumFilmsAccess: boolean;
+  paidAndCompleted: boolean;
+  accessSegment: 'suspended' | 'completed' | 'granted' | 'paid_waiting' | 'no_access_unpaid';
   totalPaidNgn: number;
   created_at: string;
+}
+
+interface MemberCounts {
+  total: number;
+  paidAndCompleted: number;
+  hasReferrals: number;
+  paidWaiting: number;
+  noAccessYet: number;
+  hasAccess: number;
+  suspended: number;
+}
+
+interface ArtworkOrderRow {
+  id: string;
+  artwork_id: string;
+  artwork_title: string;
+  artwork_image: string;
+  price_kobo: number;
+  currency: string;
+  buyer_name: string;
+  buyer_email: string;
+  buyer_phone: string;
+  house_address: string;
+  city: string;
+  state: string;
+  payment_reference: string | null;
+  status: string;
+  paid_at: string | null;
+  created_at: string;
+}
+
+interface ArtworkSummary {
+  totalOrders: number;
+  paidOrders: number;
+  pendingOrders: number;
+  shippedOrDelivered: number;
+  totalRevenueNgn: number;
 }
 
 interface ReferralRow {
@@ -60,6 +122,8 @@ interface MediaRow {
   published: boolean;
   featured: boolean;
   thumbnail_url: string | null;
+  private_video_storage_path: string | null;
+  streaming_asset_id: string | null;
   streaming_provider: string;
   duration_seconds: number;
 }
@@ -97,9 +161,22 @@ export function AdminClient({
   const [stats, setStats] = useState<OverviewStats | null>(null);
   const [audits, setAudits] = useState<Array<{ id: string; action: string; entity_type: string; created_at: string }>>([]);
   const [members, setMembers] = useState<MemberRow[]>([]);
+  const [memberCounts, setMemberCounts] = useState<MemberCounts | null>(null);
   const [memberSearch, setMemberSearch] = useState('');
   const [memberStatusFilter, setMemberStatusFilter] = useState('');
+  const [memberSegment, setMemberSegment] = useState<string>('all');
+  const [expandedMemberIds, setExpandedMemberIds] = useState<Record<string, boolean>>({});
+  const [grantEmailInput, setGrantEmailInput] = useState('');
+  const [grantReasonInput, setGrantReasonInput] = useState('');
+  const [grantingEmail, setGrantingEmail] = useState(false);
+
   const [referrals, setReferrals] = useState<ReferralRow[]>([]);
+  const [referrerMembers, setReferrerMembers] = useState<MemberRow[]>([]);
+  const [artworkOrders, setArtworkOrders] = useState<ArtworkOrderRow[]>([]);
+  const [artworkSummary, setArtworkSummary] = useState<ArtworkSummary | null>(null);
+  const [artworkSearch, setArtworkSearch] = useState('');
+  const [artworkStatusFilter, setArtworkStatusFilter] = useState('');
+
   const [categories, setCategories] = useState<CategoryRow[]>([]);
   const [mediaList, setMediaList] = useState<MediaRow[]>([]);
   const [tasks, setTasks] = useState<TaskRow[]>([]);
@@ -152,15 +229,36 @@ export function AdminClient({
     const p = new URLSearchParams();
     if (memberSearch) p.set('q', memberSearch);
     if (memberStatusFilter) p.set('status', memberStatusFilter);
+    if (memberSegment && memberSegment !== 'all') p.set('segment', memberSegment);
     const res = await fetch(`/api/admin/members?${p.toString()}`, { cache: 'no-store' });
     const json = await res.json();
-    if (json?.ok) setMembers(json.members || []);
+    if (json?.ok) {
+      setMembers(json.members || []);
+      if (json.counts) setMemberCounts(json.counts);
+    }
   }
 
   async function refreshReferrals() {
-    const res = await fetch('/api/admin/referrals', { cache: 'no-store' });
+    const [refRes, memRes] = await Promise.all([
+      fetch('/api/admin/referrals', { cache: 'no-store' }),
+      fetch('/api/admin/members?segment=has_referrals', { cache: 'no-store' }),
+    ]);
+    const refJson = await refRes.json();
+    const memJson = await memRes.json();
+    if (refJson?.ok) setReferrals(refJson.referrals || []);
+    if (memJson?.ok) setReferrerMembers(memJson.members || []);
+  }
+
+  async function refreshArtworks() {
+    const p = new URLSearchParams();
+    if (artworkSearch) p.set('q', artworkSearch);
+    if (artworkStatusFilter) p.set('status', artworkStatusFilter);
+    const res = await fetch(`/api/admin/artworks?${p.toString()}`, { cache: 'no-store' });
     const json = await res.json();
-    if (json?.ok) setReferrals(json.referrals || []);
+    if (json?.ok) {
+      setArtworkOrders(json.orders || []);
+      if (json.summary) setArtworkSummary(json.summary);
+    }
   }
 
   async function refreshContent() {
@@ -197,14 +295,21 @@ export function AdminClient({
     refreshOverview();
     refreshMembers();
     refreshReferrals();
+    refreshArtworks();
     refreshContent();
     refreshTasks();
     refreshCampaign();
   }, []);
 
   useEffect(() => {
-    if (tab === 'members') refreshMembers();
-  }, [memberSearch, memberStatusFilter]);
+    refreshMembers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memberSearch, memberStatusFilter, memberSegment]);
+
+  useEffect(() => {
+    if (tab === 'artworks') refreshArtworks();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [artworkSearch, artworkStatusFilter]);
 
   async function handleFileUpload(kind: 'thumbnail' | 'video' | 'campaign', file: File) {
     setUploadingAsset(true);
@@ -237,6 +342,10 @@ export function AdminClient({
   async function createMedia(e: React.FormEvent) {
     e.preventDefault();
     setBanner(null);
+    if (!mediaVideoPath.trim() && !mediaStreamUrl.trim()) {
+      setBanner('Please upload a video file (≤50MB) or paste a video stream URL before publishing.');
+      return;
+    }
     const res = await fetch('/api/admin/content', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -346,13 +455,79 @@ export function AdminClient({
     }
   }
 
-  async function moderateMember(userId: string, action: 'suspend' | 'reinstate') {
-    await fetch('/api/admin/members', {
+  async function moderateMember(
+    userId: string,
+    action: 'suspend' | 'reinstate' | 'grant' | 'revoke_grant',
+    label?: string
+  ) {
+    setBanner(null);
+    const res = await fetch('/api/admin/members', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, action, reason: `Admin ${action} via console` }),
     });
+    const json = await res.json().catch(() => null);
+    if (!res.ok) {
+      setBanner(`Member update failed: ${json?.error || 'Error'}`);
+      return;
+    }
+    const actionLabels: Record<typeof action, string> = {
+      suspend: 'Suspended SlumFilms access for',
+      reinstate: 'Reinstated',
+      grant: 'Granted SlumFilms access to',
+      revoke_grant: 'Revoked manual SlumFilms grant for',
+    };
+    setBanner(`${actionLabels[action]} ${label || 'member'}.`);
     await Promise.all([refreshMembers(), refreshOverview()]);
+  }
+
+  async function grantAccessByEmail(e: React.FormEvent) {
+    e.preventDefault();
+    const targetEmail = grantEmailInput.trim();
+    if (!targetEmail) return;
+    setGrantingEmail(true);
+    setBanner(null);
+    try {
+      const res = await fetch('/api/admin/members', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: targetEmail,
+          action: 'grant',
+          reason: grantReasonInput.trim() || 'Granted SlumFilms access by admin',
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok) {
+        setBanner(`Grant failed: ${json?.error || 'Could not grant access'}`);
+        return;
+      }
+      setGrantEmailInput('');
+      setGrantReasonInput('');
+      setBanner(`Granted SlumFilms access to ${targetEmail}.`);
+      await Promise.all([refreshMembers(), refreshOverview()]);
+    } finally {
+      setGrantingEmail(false);
+    }
+  }
+
+  async function updateArtworkStatus(
+    orderId: string,
+    status: 'pending' | 'confirmed' | 'shipped' | 'delivered'
+  ) {
+    setBanner(null);
+    const res = await fetch('/api/admin/artworks', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, status }),
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok) {
+      setBanner(`Artwork update failed: ${json?.error || 'Error'}`);
+      return;
+    }
+    setBanner(`Artwork order marked as ${status}.`);
+    await Promise.all([refreshArtworks(), refreshOverview()]);
   }
 
   async function moderateReferral(referralId: string, action: 'reject' | 'restore' | 'flag_fraud' | 'clear_fraud') {
@@ -422,9 +597,10 @@ export function AdminClient({
           {(
             [
               ['overview', 'Overview'],
-              ['members', 'Members'],
-              ['referrals', 'Referrals & Fraud'],
-              ['content', 'Movies & Content'],
+              ['members', 'Members & Access'],
+              ['referrals', 'Referrals & Leaderboard'],
+              ['artworks', 'Artwork Purchases'],
+              ['content', 'Add Videos & Content'],
               ['tasks', 'Tasks & Reviews'],
               ['campaign', 'Landing & Media'],
             ] as [Tab, string][]
@@ -440,6 +616,7 @@ export function AdminClient({
               }`}
             >
               {label}
+              {id === 'artworks' && artworkSummary ? ` (${artworkSummary.paidOrders})` : ''}
             </button>
           ))}
         </div>
@@ -458,24 +635,73 @@ export function AdminClient({
         {/* OVERVIEW */}
         {tab === 'overview' && (
           <div className="space-y-8">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ['Registered Users', stats?.totalUsers ?? '—'],
-                ['Verified Paid Members', stats?.paidMembers ?? '—'],
-                ['Awaiting 3 Referrals', stats?.awaitingReferrals ?? '—'],
-                ['Active Unlocked Members', stats?.activeMembers ?? '—'],
-                ['Verified Funds (NGN)', stats ? `₦${stats.totalVerifiedFundsNgn.toLocaleString()}` : '—'],
-                ['Qualifying Payments', stats?.totalQualifyingPayments ?? '—'],
-                ['Referral Conversion', stats ? `${stats.referralConversionRate}%` : '—'],
-                ['Published Content', stats ? `${stats.publishedMedia} / ${stats.totalMedia}` : '—'],
-                ['Active Tasks', stats?.activeTasks ?? '—'],
-                ['Pending Reviews', stats?.pendingSubmissions ?? '—'],
+                ['Paid & 3/3 Referred Complete', stats?.paidAndCompleted ?? '—'],
+                ['People Who Have Referred', stats?.referrersCount ?? '—'],
+                ['No SlumFilms Access Yet', stats?.noAccessYet ?? '—'],
+                ['Active SlumFilms Access (Incl. Grants)', stats?.activeMembers ?? '—'],
+                ['Paid · Waiting Referrals', stats?.awaitingReferrals ?? '—'],
+                ['Total Referrals (Verified)', stats ? `${stats.totalReferrals} (${stats.verifiedReferrals} paid)` : '—'],
+                ['Membership Funds (NGN)', stats ? `₦${stats.totalVerifiedFundsNgn.toLocaleString()}` : '—'],
+                ['Artwork Purchases (Paid / Total)', stats ? `${stats.artworkOrdersPaid} / ${stats.artworkOrdersTotal}` : '—'],
+                ['Artwork Revenue (NGN)', stats ? `₦${stats.artworkRevenueNgn.toLocaleString()}` : '—'],
+                ['Published Videos', stats ? `${stats.publishedMedia} / ${stats.totalMedia}` : '—'],
+                ['Pending Task Reviews', stats?.pendingSubmissions ?? '—'],
               ].map(([label, val]) => (
                 <div key={label} className="rounded-[8px] border border-[#e5e7eb] bg-white p-5">
                   <p className="text-xs text-[#525252]">{label}</p>
-                  <p className="mt-2 text-3xl font-bold text-[#111111]">{val}</p>
+                  <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#111111]">{val}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMemberSegment('paid_completed');
+                  setTab('members');
+                }}
+                className="rounded-[6px] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#F5A000] hover:text-[#111111]"
+              >
+                View Paid &amp; 3/3 Referred →
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMemberSegment('no_access');
+                  setTab('members');
+                }}
+                className="rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] hover:border-[#111111]"
+              >
+                View People Without Access Yet →
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMemberSegment('has_referrals');
+                  setTab('members');
+                }}
+                className="rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] hover:border-[#111111]"
+              >
+                View Referrers &amp; Counts →
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('artworks')}
+                className="rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] hover:border-[#111111]"
+              >
+                View Artwork Purchases →
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('content')}
+                className="rounded-[6px] bg-[#F5A000] px-4 py-2.5 text-xs font-bold text-[#111111] hover:bg-[#E09200]"
+              >
+                + Add Video to SlumFilms
+              </button>
             </div>
 
             <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-6">
@@ -504,9 +730,74 @@ export function AdminClient({
           </div>
         )}
 
-        {/* MEMBERS */}
+        {/* MEMBERS & ACCESS */}
         {tab === 'members' && (
           <div className="space-y-5">
+            {/* Quick Grant SlumFilms Access to Anyone by Email */}
+            <form
+              onSubmit={grantAccessByEmail}
+              className="flex flex-wrap items-end gap-3 rounded-[8px] border border-[#F5A000]/60 bg-[#FFFDF5] p-4"
+            >
+              <div className="flex-1 min-w-[220px]">
+                <label className="block text-xs font-bold text-[#111111]">
+                  Grant SlumFilms Access to Anyone (Member Email)
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={grantEmailInput}
+                  onChange={(e) => setGrantEmailInput(e.target.value)}
+                  placeholder="member@example.com"
+                  className="mt-1 min-h-[40px] w-full rounded-[6px] border border-[#CBD5E1] bg-white px-3.5 text-sm outline-none focus:border-[#111111]"
+                />
+              </div>
+              <div className="flex-1 min-w-[180px]">
+                <label className="block text-xs font-semibold text-[#525252]">Reason (optional)</label>
+                <input
+                  type="text"
+                  value={grantReasonInput}
+                  onChange={(e) => setGrantReasonInput(e.target.value)}
+                  placeholder="Sponsor / partner / manual approval"
+                  className="mt-1 min-h-[40px] w-full rounded-[6px] border border-[#CBD5E1] bg-white px-3.5 text-sm outline-none focus:border-[#111111]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={grantingEmail}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[6px] bg-[#111111] px-5 text-xs font-bold text-[#F5A000] transition hover:bg-[#F5A000] hover:text-[#111111] disabled:opacity-60"
+              >
+                {grantingEmail ? 'Granting...' : 'Grant SlumFilms Access →'}
+              </button>
+            </form>
+
+            {/* Access & Referral Segment Pills */}
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  ['all', `All Users (${memberCounts?.total ?? members.length})`],
+                  ['paid_completed', `Paid & 3/3 Referred (${memberCounts?.paidAndCompleted ?? 0})`],
+                  ['has_referrals', `People Who Referred (${memberCounts?.hasReferrals ?? 0})`],
+                  ['paid_waiting', `Paid · Waiting Referrals (${memberCounts?.paidWaiting ?? 0})`],
+                  ['no_access', `No Access Yet (${memberCounts?.noAccessYet ?? 0})`],
+                  ['has_access', `Has SlumFilms Access (${memberCounts?.hasAccess ?? 0})`],
+                  ['suspended', `Suspended (${memberCounts?.suspended ?? 0})`],
+                ] as [string, string][]
+              ).map(([segId, segLabel]) => (
+                <button
+                  key={segId}
+                  type="button"
+                  onClick={() => setMemberSegment(segId)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    memberSegment === segId
+                      ? 'bg-[#111111] text-[#F5A000]'
+                      : 'border border-[#e5e7eb] bg-white text-[#111111] hover:border-[#111111]'
+                  }`}
+                >
+                  {segLabel}
+                </button>
+              ))}
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-3">
                 <input
@@ -543,45 +834,294 @@ export function AdminClient({
                 <thead>
                   <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
                     <th className="p-3.5 font-medium">Member</th>
-                    <th className="p-3.5 font-medium">Status</th>
-                    <th className="p-3.5 font-medium">Initial Pay</th>
-                    <th className="p-3.5 font-medium">Referrals</th>
+                    <th className="p-3.5 font-medium">Payment</th>
+                    <th className="p-3.5 font-medium">Referrals Made</th>
+                    <th className="p-3.5 font-medium">SlumFilms Access</th>
                     <th className="p-3.5 font-medium">Code</th>
-                    <th className="p-3.5 font-medium">Actions</th>
+                    <th className="p-3.5 font-medium">Access Controls</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {members.map((m) => (
-                    <tr key={m.id} className="border-b border-[#e5e7eb]">
-                      <td className="p-3.5">
-                        <p className="font-medium text-[#111111]">{m.full_name}</p>
-                        <p className="text-[#525252]">{m.email}</p>
+                  {members.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="p-8 text-center text-sm text-[#525252]">
+                        No members match the selected filter.
                       </td>
-                      <td className="p-3.5 font-mono">{m.membership_status}</td>
+                    </tr>
+                  ) : (
+                    members.map((m) => {
+                      const isExpanded = Boolean(expandedMemberIds[m.id]);
+                      return (
+                        <tr key={m.id} className="border-b border-[#e5e7eb] align-top">
+                          <td className="p-3.5">
+                            <p className="font-semibold text-[#111111]">{m.full_name}</p>
+                            <p className="text-[#525252]">{m.email}</p>
+                            {m.referredBy && (
+                              <p className="mt-1 text-[11px] text-[#64748B]">
+                                Referred by: <span className="font-medium text-[#111111]">{m.referredBy.fullName}</span>
+                              </p>
+                            )}
+                          </td>
+                          <td className="p-3.5">
+                            {m.verifiedInitialPayment ? (
+                              <span className="inline-block rounded bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                                Paid (₦{m.totalPaidNgn.toLocaleString()})
+                              </span>
+                            ) : (
+                              <span className="inline-block rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                                Unpaid
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3.5">
+                            <div className="font-semibold text-[#111111]">
+                              {m.totalReferralsCount} referred ·{' '}
+                              <span className="text-[#B45309]">{m.verifiedReferralCount}/3 paid</span>
+                            </div>
+                            {m.referredPeople.length > 0 && (
+                              <div className="mt-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedMemberIds((prev) => ({
+                                      ...prev,
+                                      [m.id]: !prev[m.id],
+                                    }))
+                                  }
+                                  className="text-[11px] font-semibold text-[#111111] underline"
+                                >
+                                  {isExpanded
+                                    ? 'Hide referred people ▲'
+                                    : `See ${m.referredPeople.length} referred ▼`}
+                                </button>
+                                {isExpanded && (
+                                  <ul className="mt-2 space-y-1 rounded bg-[#F8FAFC] p-2 border border-[#e5e7eb]">
+                                    {m.referredPeople.map((rp) => (
+                                      <li key={rp.id} className="flex items-center justify-between gap-2 text-[11px]">
+                                        <span className="truncate max-w-[170px]" title={rp.email}>
+                                          {rp.fullName} ({rp.email})
+                                        </span>
+                                        <span
+                                          className={`shrink-0 rounded px-1.5 py-0.5 font-semibold ${
+                                            rp.referralStatus === 'VERIFIED' && !rp.fraudFlag
+                                              ? 'bg-emerald-100 text-emerald-800'
+                                              : rp.referralStatus === 'REJECTED' || rp.fraudFlag
+                                              ? 'bg-red-100 text-red-800'
+                                              : 'bg-amber-100 text-amber-800'
+                                          }`}
+                                        >
+                                          {rp.referralStatus === 'VERIFIED' ? 'Paid ✓' : rp.referralStatus}
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            )}
+                          </td>
+                          <td className="p-3.5">
+                            {m.role === 'admin' ? (
+                              <span className="inline-block rounded-full bg-[#111111] px-2.5 py-0.5 font-semibold text-[#F5A000]">
+                                Admin Full Access
+                              </span>
+                            ) : m.accessSegment === 'suspended' ? (
+                              <span className="inline-block rounded-full bg-red-100 px-2.5 py-0.5 font-semibold text-red-800">
+                                Suspended (Locked)
+                              </span>
+                            ) : m.paidAndCompleted ? (
+                              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800">
+                                Unlocked · Paid &amp; 3/3 Paid
+                              </span>
+                            ) : m.manualAccessGranted ? (
+                              <span className="inline-block rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-semibold text-[#92400E]">
+                                Active · Admin Granted
+                              </span>
+                            ) : m.accessSegment === 'paid_waiting' ? (
+                              <span className="inline-block rounded-full bg-amber-50 border border-amber-300 px-2.5 py-0.5 font-semibold text-amber-900">
+                                No Access · Waiting ({m.verifiedReferralCount}/3)
+                              </span>
+                            ) : (
+                              <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-700">
+                                No Access Yet (Unpaid)
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3.5 font-mono">{m.referralCode || '—'}</td>
+                          <td className="p-3.5">
+                            {m.role !== 'admin' && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {m.hasSlumFilmsAccess ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => moderateMember(m.id, 'suspend', m.email)}
+                                      className="rounded-[4px] border border-red-300 px-2.5 py-1 font-semibold text-red-700 hover:bg-red-50"
+                                    >
+                                      Suspend SlumFilms
+                                    </button>
+                                    {m.manualAccessGranted && (
+                                      <button
+                                        type="button"
+                                        onClick={() => moderateMember(m.id, 'revoke_grant', m.email)}
+                                        className="rounded-[4px] border border-[#CBD5E1] px-2.5 py-1 font-medium text-[#111111] hover:bg-slate-100"
+                                      >
+                                        Revoke Grant
+                                      </button>
+                                    )}
+                                  </>
+                                ) : (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => moderateMember(m.id, 'grant', m.email)}
+                                      className="rounded-[4px] bg-[#F5A000] px-2.5 py-1 font-bold text-[#111111] hover:bg-[#E09200]"
+                                    >
+                                      Grant Access
+                                    </button>
+                                    {m.membership_status === 'SUSPENDED' && (
+                                      <button
+                                        type="button"
+                                        onClick={() => moderateMember(m.id, 'reinstate', m.email)}
+                                        className="rounded-[4px] border border-[#111111] px-2.5 py-1 font-semibold text-[#111111] hover:bg-slate-100"
+                                      >
+                                        Reinstate
+                                      </button>
+                                    )}
+                                  </>
+                                )}
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* REFERRALS & LEADERBOARD */}
+        {tab === 'referrals' && (
+          <div className="space-y-6">
+            {/* Referrer Leaderboard Summary */}
+            <div className="rounded-[8px] border border-[#e5e7eb] bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 className="text-lg font-bold text-[#111111]">
+                    People Who Have Referred ({referrerMembers.length})
+                  </h2>
+                  <p className="text-xs text-[#525252]">
+                    Shows total people referred by each member, how many have paid, and whether 3/3 is complete.
+                  </p>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
+                      <th className="p-3 font-medium">Referrer</th>
+                      <th className="p-3 font-medium">Code</th>
+                      <th className="p-3 font-medium">Total Referred</th>
+                      <th className="p-3 font-medium">Paid Referrals</th>
+                      <th className="p-3 font-medium">Completion Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {referrerMembers.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="p-6 text-center text-sm text-[#525252]">
+                          No members have referred anyone yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      referrerMembers.map((rm) => (
+                        <tr key={rm.id} className="border-b border-[#e5e7eb]">
+                          <td className="p-3">
+                            <p className="font-semibold text-[#111111]">{rm.full_name}</p>
+                            <p className="text-[#525252]">{rm.email}</p>
+                          </td>
+                          <td className="p-3 font-mono">{rm.referralCode || '—'}</td>
+                          <td className="p-3 font-bold text-[#111111]">{rm.totalReferralsCount}</td>
+                          <td className="p-3 font-bold text-[#B45309]">{rm.verifiedReferralCount} / 3</td>
+                          <td className="p-3">
+                            {rm.paidAndCompleted ? (
+                              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800">
+                                Paid &amp; 3/3 Complete ✓
+                              </span>
+                            ) : (
+                              <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
+                                {rm.verifiedInitialPayment
+                                  ? `In Progress (${rm.pendingReferralsCount} waiting payment)`
+                                  : 'Referrer Unpaid'}
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Individual Referral Ledger */}
+            <div className="overflow-x-auto rounded-[8px] border border-[#e5e7eb] bg-white">
+              <div className="border-b border-[#e5e7eb] px-5 py-3.5">
+                <h3 className="text-sm font-bold text-[#111111]">All Individual Referrals ({referrals.length})</h3>
+              </div>
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
+                    <th className="p-3.5 font-medium">Referrer</th>
+                    <th className="p-3.5 font-medium">Referred Account</th>
+                    <th className="p-3.5 font-medium">Code</th>
+                    <th className="p-3.5 font-medium">Status</th>
+                    <th className="p-3.5 font-medium">Fraud Check</th>
+                    <th className="p-3.5 font-medium">Audit Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {referrals.map((r) => (
+                    <tr key={r.id} className="border-b border-[#e5e7eb]">
                       <td className="p-3.5">
-                        {m.verifiedInitialPayment ? `Paid (₦${m.totalPaidNgn.toLocaleString()})` : 'Unpaid'}
+                        <p className="font-medium">{r.referrer?.full_name || '—'}</p>
+                        <p className="text-[#525252]">{r.referrer?.email}</p>
                       </td>
-                      <td className="p-3.5">{m.verifiedReferralCount} / 3</td>
-                      <td className="p-3.5 font-mono">{m.referralCode || '—'}</td>
                       <td className="p-3.5">
-                        {m.membership_status === 'SUSPENDED' ? (
+                        <p className="font-medium">{r.referred?.full_name || '—'}</p>
+                        <p className="text-[#525252]">{r.referred?.email}</p>
+                      </td>
+                      <td className="p-3.5 font-mono">{r.code}</td>
+                      <td className="p-3.5 font-mono font-medium">{r.referral_status}</td>
+                      <td className="p-3.5">
+                        {r.fraud_flag ? (
+                          <span className="rounded-[4px] bg-red-100 px-2 py-0.5 text-red-800">
+                            FLAGGED: {r.fraud_reason || 'Suspicious'}
+                          </span>
+                        ) : (
+                          <span className="text-emerald-700 font-medium">Clean</span>
+                        )}
+                      </td>
+                      <td className="p-3.5 space-x-2">
+                        {r.referral_status !== 'REJECTED' ? (
                           <button
                             type="button"
-                            onClick={() => moderateMember(m.id, 'reinstate')}
-                            className="rounded-[4px] bg-[#F5A000] px-3 py-1 font-medium text-[#111111]"
+                            onClick={() => moderateReferral(r.id, 'reject')}
+                            className="rounded-[4px] border border-red-300 px-2.5 py-1 text-red-700"
                           >
-                            Reinstate
+                            Reject
                           </button>
                         ) : (
-                          m.role !== 'admin' && (
-                            <button
-                              type="button"
-                              onClick={() => moderateMember(m.id, 'suspend')}
-                              className="rounded-[4px] border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"
-                            >
-                              Suspend
-                            </button>
-                          )
+                          <button
+                            type="button"
+                            onClick={() => moderateReferral(r.id, 'restore')}
+                            className="rounded-[4px] bg-[#F5A000] px-2.5 py-1 font-medium text-[#111111]"
+                          >
+                            Restore
+                          </button>
                         )}
                       </td>
                     </tr>
@@ -592,65 +1132,162 @@ export function AdminClient({
           </div>
         )}
 
-        {/* REFERRALS */}
-        {tab === 'referrals' && (
-          <div className="overflow-x-auto rounded-[8px] border border-[#e5e7eb] bg-white">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
-                  <th className="p-3.5 font-medium">Referrer</th>
-                  <th className="p-3.5 font-medium">Referred Account</th>
-                  <th className="p-3.5 font-medium">Code</th>
-                  <th className="p-3.5 font-medium">Status</th>
-                  <th className="p-3.5 font-medium">Fraud Check</th>
-                  <th className="p-3.5 font-medium">Audit Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {referrals.map((r) => (
-                  <tr key={r.id} className="border-b border-[#e5e7eb]">
-                    <td className="p-3.5">
-                      <p className="font-medium">{r.referrer?.full_name || '—'}</p>
-                      <p className="text-[#525252]">{r.referrer?.email}</p>
-                    </td>
-                    <td className="p-3.5">
-                      <p className="font-medium">{r.referred?.full_name || '—'}</p>
-                      <p className="text-[#525252]">{r.referred?.email}</p>
-                    </td>
-                    <td className="p-3.5 font-mono">{r.code}</td>
-                    <td className="p-3.5 font-mono font-medium">{r.referral_status}</td>
-                    <td className="p-3.5">
-                      {r.fraud_flag ? (
-                        <span className="rounded-[4px] bg-red-100 px-2 py-0.5 text-red-800">
-                          FLAGGED: {r.fraud_reason || 'Suspicious'}
-                        </span>
-                      ) : (
-                        <span className="text-emerald-700 font-medium">Clean</span>
-                      )}
-                    </td>
-                    <td className="p-3.5 space-x-2">
-                      {r.referral_status !== 'REJECTED' ? (
-                        <button
-                          type="button"
-                          onClick={() => moderateReferral(r.id, 'reject')}
-                          className="rounded-[4px] border border-red-300 px-2.5 py-1 text-red-700"
-                        >
-                          Reject
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => moderateReferral(r.id, 'restore')}
-                          className="rounded-[4px] bg-[#F5A000] px-2.5 py-1 font-medium text-[#111111]"
-                        >
-                          Restore
-                        </button>
-                      )}
-                    </td>
+        {/* ARTWORK PURCHASES */}
+        {tab === 'artworks' && (
+          <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['Total Artwork Orders', artworkSummary?.totalOrders ?? 0],
+                ['Paid Purchases', artworkSummary?.paidOrders ?? 0],
+                ['Shipped / Delivered', artworkSummary?.shippedOrDelivered ?? 0],
+                [
+                  'Artwork Revenue (NGN)',
+                  artworkSummary ? `₦${artworkSummary.totalRevenueNgn.toLocaleString()}` : '₦0',
+                ],
+              ].map(([label, val]) => (
+                <div key={label} className="rounded-[8px] border border-[#e5e7eb] bg-white p-5">
+                  <p className="text-xs text-[#525252]">{label}</p>
+                  <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#111111]">{val}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-3">
+                <input
+                  type="search"
+                  value={artworkSearch}
+                  onChange={(e) => setArtworkSearch(e.target.value)}
+                  placeholder="Search artwork, buyer email, phone, ref..."
+                  className="w-72 rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2 text-sm outline-none focus:border-[#111111]"
+                />
+                <select
+                  value={artworkStatusFilter}
+                  onChange={(e) => setArtworkStatusFilter(e.target.value)}
+                  className="rounded-[6px] border border-[#e5e7eb] bg-white px-3 py-2 text-sm"
+                >
+                  <option value="">All Orders</option>
+                  <option value="paid_all">Paid (Confirmed / Shipped / Delivered)</option>
+                  <option value="confirmed">Confirmed (Paid)</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="pending">Pending Payment</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                onClick={refreshArtworks}
+                className="rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-2 text-xs font-semibold text-[#111111] hover:border-[#111111]"
+              >
+                Refresh Orders ↻
+              </button>
+            </div>
+
+            <div className="overflow-x-auto rounded-[8px] border border-[#e5e7eb] bg-white">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#e5e7eb] bg-[#FAFAFA] text-[#525252]">
+                    <th className="p-3.5 font-medium">Artwork</th>
+                    <th className="p-3.5 font-medium">Price</th>
+                    <th className="p-3.5 font-medium">Buyer Contact</th>
+                    <th className="p-3.5 font-medium">Delivery Address</th>
+                    <th className="p-3.5 font-medium">Status &amp; Reference</th>
+                    <th className="p-3.5 font-medium">Update Delivery</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {artworkOrders.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="p-8 text-center text-sm text-[#525252]">
+                        No artwork purchase orders recorded yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    artworkOrders.map((o) => {
+                      const priceNgn = Math.round((o.price_kobo || 0) / 100);
+                      return (
+                        <tr key={o.id} className="border-b border-[#e5e7eb] align-top">
+                          <td className="p-3.5">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={o.artwork_image}
+                                alt={o.artwork_title}
+                                className="h-12 w-10 shrink-0 rounded border border-[#e5e7eb] object-cover object-top bg-black"
+                              />
+                              <div>
+                                <p className="font-bold text-[#111111]">{o.artwork_title}</p>
+                                <p className="text-[11px] text-[#525252]">
+                                  {new Date(o.created_at).toLocaleString()}
+                                </p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="p-3.5 font-bold text-[#111111]">
+                            ₦{priceNgn.toLocaleString()}
+                          </td>
+                          <td className="p-3.5">
+                            <p className="font-semibold text-[#111111]">{o.buyer_name}</p>
+                            <p className="text-[#525252]">{o.buyer_email}</p>
+                            <p className="text-[#525252]">{o.buyer_phone}</p>
+                          </td>
+                          <td className="p-3.5 max-w-[240px]">
+                            <p className="text-[#111111]">{o.house_address}</p>
+                            <p className="text-[11px] text-[#525252]">
+                              {o.city}, {o.state}
+                            </p>
+                          </td>
+                          <td className="p-3.5">
+                            <span
+                              className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                                o.status === 'delivered'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : o.status === 'shipped'
+                                  ? 'bg-blue-100 text-blue-800'
+                                  : o.status === 'confirmed'
+                                  ? 'bg-[#FEF3C7] text-[#92400E]'
+                                  : o.status === 'failed'
+                                  ? 'bg-red-100 text-red-800'
+                                  : 'bg-slate-100 text-slate-700'
+                              }`}
+                            >
+                              {o.status}
+                            </span>
+                            {o.payment_reference && (
+                              <p className="mt-1 font-mono text-[10px] text-[#64748B]">
+                                {o.payment_reference}
+                              </p>
+                            )}
+                          </td>
+                          <td className="p-3.5">
+                            <div className="flex flex-wrap gap-1.5">
+                              {o.status !== 'shipped' && o.status !== 'delivered' && (
+                                <button
+                                  type="button"
+                                  onClick={() => updateArtworkStatus(o.id, 'shipped')}
+                                  className="rounded-[4px] border border-[#111111] px-2.5 py-1 font-semibold text-[#111111] hover:bg-[#111111] hover:text-white"
+                                >
+                                  Mark Shipped
+                                </button>
+                              )}
+                              {o.status !== 'delivered' && (
+                                <button
+                                  type="button"
+                                  onClick={() => updateArtworkStatus(o.id, 'delivered')}
+                                  className="rounded-[4px] bg-[#F5A000] px-2.5 py-1 font-bold text-[#111111] hover:bg-[#E09200]"
+                                >
+                                  Mark Delivered
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
@@ -855,10 +1492,23 @@ export function AdminClient({
                           <p className="text-xs text-[#525252]">
                             {m.content_type} • {m.published ? 'Published' : 'Draft'}{' '}
                             {m.featured ? '• Featured Hero' : ''}
+                            {m.private_video_storage_path
+                              ? ' • Private Video Bucket'
+                              : m.streaming_asset_id
+                              ? ' • External Video URL'
+                              : ' • No Video Attached'}
                           </p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2 text-xs">
+                        {m.published && (
+                          <Link
+                            href={`/slumfilms/content/${m.slug}`}
+                            className="rounded-[4px] bg-[#111111] px-3 py-1.5 font-semibold text-[#F5A000]"
+                          >
+                            Watch ↗
+                          </Link>
+                        )}
                         <button
                           type="button"
                           onClick={() => toggleMedia(m.id, { published: !m.published })}

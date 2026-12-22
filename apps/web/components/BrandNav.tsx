@@ -29,7 +29,7 @@ export function BrandNav({
     { href: '/about', label: 'About' },
     { href: '/volunteers', label: 'Volunteers' },
     { href: '/guiness-world-record', label: 'Get Involved' },
-    { href: '/#collages', label: 'Collages' },
+    { href: '/collage', label: 'Collages' },
   ];
 
   const resolvedPrimaryHref = primaryHref === '/register' ? '/guiness-world-record' : primaryHref;

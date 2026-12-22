@@ -1,28 +1,20 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { GALLERY_ARTWORKS, type ArtworkItem } from '@/components/slumart/artworks';
+import { GALLERY_ARTWORKS } from '@/components/slumart/artworks';
 import { cnnReporters, type CnnReporter } from '@/components/slumart/cnnReporters';
-
-const STATES = [
-  'Lagos', 'Abuja (FCT)', 'Ogun', 'Oyo', 'Rivers', 'Enugu', 'Anambra', 'Delta',
-  'Edo', 'Kaduna', 'Kano', 'Kwara', 'Ondo', 'Osun', 'Akwa Ibom', 'Cross River',
-  'Abia', 'Imo', 'Plateau', 'Benue', 'Other / International',
-];
 
 export function CollageGlideSection() {
   const [paused, setPaused] = useState(false);
   const [selectedLetter, setSelectedLetter] = useState<CnnReporter | null>(null);
   const [purchaseOpen, setPurchaseOpen] = useState(false);
-  const [selectedEdition, setSelectedEdition] = useState<ArtworkItem>(GALLERY_ARTWORKS[0]!);
-  const [inspiredBy, setInspiredBy] = useState<string | null>(null);
+  const selectedEdition = GALLERY_ARTWORKS[0]!;
+  const [inspiredBy, setInspiredBy] = useState<CnnReporter | null>(null);
 
-  const [buyerName, setBuyerName] = useState('');
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [buyerEmail, setBuyerEmail] = useState('');
   const [buyerPhone, setBuyerPhone] = useState('');
   const [houseAddress, setHouseAddress] = useState('');
-  const [city, setCity] = useState('');
-  const [stateName, setStateName] = useState('Lagos');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -35,9 +27,17 @@ export function CollageGlideSection() {
 
   function openPurchase(reporter?: CnnReporter | null) {
     setSelectedLetter(null);
-    setInspiredBy(reporter ? reporter.name : null);
+    setInspiredBy(reporter ?? null);
+    setStep(1);
     setError('');
+    setSubmitting(false);
     setPurchaseOpen(true);
+  }
+
+  function closePurchaseModal() {
+    if (submitting) return;
+    setPurchaseOpen(false);
+    setError('');
   }
 
   useEffect(() => {
@@ -46,16 +46,35 @@ export function CollageGlideSection() {
     return () => window.removeEventListener('slumart:open-portrait-purchase', handler);
   }, []);
 
-  async function handleSubmit(e: FormEvent) {
+  function handleEmailNext(e: FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (!buyerEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setStep(2);
+  }
+
+  function handlePhoneNext(e: FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (buyerPhone.trim().length < 7) {
+      setError('Please enter a valid phone number.');
+      return;
+    }
+    setStep(3);
+  }
+
+  async function handleAddressSubmit(e: FormEvent) {
     e.preventDefault();
     if (!selectedEdition || submitting) return;
     setError('');
 
-    if (buyerName.trim().length < 2) return setError('Enter your full name.');
-    if (!buyerEmail.trim()) return setError('Enter your email address.');
-    if (buyerPhone.trim().length < 7) return setError('Enter a valid phone number.');
-    if (houseAddress.trim().length < 5) return setError('Enter your house delivery address.');
-    if (city.trim().length < 2) return setError('Enter your city.');
+    if (houseAddress.trim().length < 5) {
+      setError('Please enter your complete delivery address.');
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -64,12 +83,9 @@ export function CollageGlideSection() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           artworkId: selectedEdition.id,
-          buyerName: buyerName.trim(),
           buyerEmail: buyerEmail.trim(),
           buyerPhone: buyerPhone.trim(),
           houseAddress: houseAddress.trim(),
-          city: city.trim(),
-          state: stateName,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -239,169 +255,164 @@ export function CollageGlideSection() {
         </div>
       )}
 
-      {/* Portrait Purchase & House Delivery Modal */}
+      {/* Progressive 3-Step Portrait Order Modal matching Get Your Artworks Here */}
       {purchaseOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="portrait-buy-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/75 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={closePurchaseModal}
         >
-          <div className="my-8 max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white text-[#111111]">
-            <div className="grid sm:grid-cols-12">
-              <div className="bg-[#111111] text-white sm:col-span-5">
-                <img
-                  src={selectedEdition.image}
-                  alt={selectedEdition.title}
-                  className="aspect-[4/5] w-full object-cover"
-                />
-                <div className="p-5">
-                  <p className="text-xs font-semibold text-[#F5A000]">{selectedEdition.medium}</p>
-                  <h3 id="portrait-buy-title" className="mt-1 text-xl font-bold text-white">
-                    {selectedEdition.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-white/75">{selectedEdition.dimensions}</p>
-                  {inspiredBy && (
-                    <p className="mt-2 text-[11px] text-white/70">
-                      CNN Tribute Style · {inspiredBy}
-                    </p>
-                  )}
-                  <p className="mt-3 text-2xl font-bold text-[#F5A000]">
-                    ₦{selectedEdition.priceNaira.toLocaleString()}
-                  </p>
-                </div>
+          <div
+            className="w-full max-w-md overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-[#111111] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header Strip */}
+            <div className="flex items-center justify-between bg-[#111111] px-6 py-4 text-white">
+              <span className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#F5A000]">
+                Step {step} of 3 · ₦{selectedEdition.priceNaira.toLocaleString()}
+              </span>
+              <button
+                type="button"
+                onClick={closePurchaseModal}
+                aria-label="Close portrait purchase modal"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-xs font-bold text-white hover:border-[#F5A000] hover:text-[#F5A000]"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Selected Portrait Preview */}
+            <div className="flex items-center gap-4 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4">
+              <img
+                src={inspiredBy?.portraitImage || selectedEdition.image}
+                alt={inspiredBy?.name || selectedEdition.title}
+                className="h-16 w-14 shrink-0 rounded-lg border border-[#111111] object-cover object-top"
+              />
+              <div className="min-w-0">
+                <h3 id="portrait-buy-title" className="truncate text-base font-extrabold text-[#111111]">
+                  {inspiredBy ? `${inspiredBy.name} · ${selectedEdition.title}` : selectedEdition.title}
+                </h3>
+                <p className="text-xs font-bold text-[#B45309]">
+                  ₦{selectedEdition.priceNaira.toLocaleString()} · {selectedEdition.dimensions}
+                </p>
               </div>
+            </div>
 
-              <form onSubmit={handleSubmit} className="p-6 sm:col-span-7 space-y-3.5">
-                <div className="flex items-start justify-between gap-2">
+            <div className="p-6">
+              {error && (
+                <div className="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-800">
+                  {error}
+                </div>
+              )}
+
+              {/* STEP 1: Email -> Next */}
+              {step === 1 && (
+                <form onSubmit={handleEmailNext} className="space-y-4">
                   <div>
-                    <h4 className="text-lg font-bold text-[#111111]">Get Your Own Portrait</h4>
-                    <p className="text-xs text-[#475569]">
-                      Delivered to your door with an official Slum Art receipt.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setPurchaseOpen(false)}
-                    aria-label="Close portrait purchase modal"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-sm hover:border-[#111111]"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                {error && (
-                  <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800">
-                    {error}
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#111111]">
-                    Portrait Edition &amp; Price
-                  </label>
-                  <select
-                    value={selectedEdition.id}
-                    onChange={(e) => {
-                      const found = GALLERY_ARTWORKS.find((a) => a.id === e.target.value);
-                      if (found) setSelectedEdition(found);
-                    }}
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
-                  >
-                    {GALLERY_ARTWORKS.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.title} — ₦{item.priceNaira.toLocaleString()} ({item.dimensions})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#111111]">Full Name</label>
-                  <input
-                    required
-                    value={buyerName}
-                    onChange={(e) => setBuyerName(e.target.value)}
-                    placeholder="Adaobi Okafor"
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
-                  />
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#111111]">Email</label>
+                    <label htmlFor="collage-email" className="block text-sm font-bold text-[#111111]">
+                      Your Email Address
+                    </label>
                     <input
+                      id="collage-email"
                       type="email"
                       required
                       value={buyerEmail}
                       onChange={(e) => setBuyerEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
+                      placeholder="collector@example.com"
+                      className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-[#CBD5E1] px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
                     />
                   </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Next →
+                  </button>
+                </form>
+              )}
+
+              {/* STEP 2: Phone Number -> Next */}
+              {step === 2 && (
+                <form onSubmit={handlePhoneNext} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#111111]">Phone Number</label>
+                    <label htmlFor="collage-phone" className="block text-sm font-bold text-[#111111]">
+                      Your Phone Number
+                    </label>
                     <input
+                      id="collage-phone"
                       type="tel"
                       required
                       value={buyerPhone}
                       onChange={(e) => setBuyerPhone(e.target.value)}
                       placeholder="+234 800 000 0000"
-                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
+                      className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-[#CBD5E1] px-4 text-base text-[#111111] outline-none focus:border-[#111111]"
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#111111]">
-                    House Delivery Address
-                  </label>
-                  <input
-                    required
-                    value={houseAddress}
-                    onChange={(e) => setHouseAddress(e.target.value)}
-                    placeholder="Street number & house address"
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
-                  />
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#111111]">City</label>
-                    <input
-                      required
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="Lagos"
-                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#111111]">State</label>
-                    <select
-                      value={stateName}
-                      onChange={(e) => setStateName(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm focus:border-[#F5A000] focus:outline-none focus:ring-2 focus:ring-[#F5A000]/25"
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError('');
+                        setStep(1);
+                      }}
+                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
                     >
-                      {STATES.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
+                      ← Back
+                    </button>
+                    <button
+                      type="submit"
+                      className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-sm font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                    >
+                      Next →
+                    </button>
                   </div>
-                </div>
+                </form>
+              )}
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="mt-2 inline-flex w-full min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-5 text-sm font-semibold text-[#111111] transition hover:bg-[#E09200] disabled:opacity-60"
-                >
-                  {submitting
-                    ? 'Connecting to Paystack...'
-                    : `Pay ₦${selectedEdition.priceNaira.toLocaleString()} & Get Receipt →`}
-                </button>
-              </form>
+              {/* STEP 3: Delivery Address -> Pay */}
+              {step === 3 && (
+                <form onSubmit={handleAddressSubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="collage-address" className="block text-sm font-bold text-[#111111]">
+                      Delivery Address
+                    </label>
+                    <textarea
+                      id="collage-address"
+                      rows={3}
+                      required
+                      value={houseAddress}
+                      onChange={(e) => setHouseAddress(e.target.value)}
+                      placeholder="House number, street, city, and state"
+                      className="mt-2 w-full rounded-xl border-2 border-[#CBD5E1] px-4 py-3 text-base text-[#111111] outline-none focus:border-[#111111]"
+                    />
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => {
+                        setError('');
+                        setStep(2);
+                      }}
+                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border-2 border-[#CBD5E1] px-5 text-sm font-bold text-[#111111] hover:border-[#111111]"
+                    >
+                      ← Back
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-extrabold text-white transition hover:bg-[#F5A000] hover:text-[#111111] disabled:opacity-60"
+                    >
+                      {submitting
+                        ? 'Opening Checkout...'
+                        : `Pay ₦${selectedEdition.priceNaira.toLocaleString()} →`}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>

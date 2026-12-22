@@ -13,7 +13,7 @@ export function serviceClient(): SupabaseClient {
   return cachedServiceClient;
 }
 
-const DEFAULT_PRODUCTION_URL = 'https://petbottle-4kn7.vercel.app';
+const DEFAULT_PRODUCTION_URL = 'https://slumart.org';
 
 /**
  * Resolves the canonical public app URL without a trailing slash.

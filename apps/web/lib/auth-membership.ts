@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import type { User } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
+import { getAdminGrantMap } from './admin-grants';
 import { checkRateLimit, type SimpleRateRule } from './fast-cache';
 import { serviceClient } from './server-payments';
 import { createSupabaseServerClient } from './supabase-server';
@@ -35,6 +36,7 @@ export interface AuthenticatedProfile {
   membership_status: MembershipStatus;
   member_access: MemberAccessSummary;
   referral_code: string | null;
+  manual_access_granted?: boolean;
 }
 
 export function clientIp(request?: Request): string {
@@ -194,13 +196,14 @@ export async function getAuthenticatedProfile(request?: Request): Promise<Authen
   const profile = await ensureProfileForAuthUser(authUser);
   const db = serviceClient();
 
-  const [{ data: accessRow }, { data: refRow }] = await Promise.all([
+  const [{ data: accessRow }, { data: refRow }, grantMap] = await Promise.all([
     db
       .from('member_access')
       .select('access_status, verified_initial_payment, verified_referral_count, activated_at, suspended_at, updated_at')
       .eq('user_id', profile.id)
       .maybeSingle(),
     db.from('referral_codes').select('code').eq('user_id', profile.id).maybeSingle(),
+    getAdminGrantMap(db),
   ]);
 
   const access: MemberAccessSummary = accessRow
@@ -218,11 +221,18 @@ export async function getAuthenticatedProfile(request?: Request): Promise<Authen
     ...profile,
     member_access: access,
     referral_code: refRow?.code || null,
+    manual_access_granted: Boolean(grantMap[profile.id]),
   };
 }
 
 export function isMemberEntitled(profile: AuthenticatedProfile): boolean {
   if (profile.role === 'admin') return true;
+  if (profile.membership_status === 'SUSPENDED' || profile.member_access.access_status === 'SUSPENDED') {
+    return false;
+  }
+  if (profile.manual_access_granted) {
+    return true;
+  }
   return (
     profile.membership_status === 'ACTIVE' &&
     profile.member_access.access_status === 'ACTIVE' &&

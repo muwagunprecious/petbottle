@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAuthenticatedProfile, isMemberEntitled } from '@/lib/auth-membership';
+import { requireActiveMember } from '@/lib/auth-membership';
 import { cachedPublic } from '@/lib/fast-cache';
 import { serviceClient } from '@/lib/server-payments';
 import { SLUMFILMS_PUBLIC_SHOWCASE } from '@/lib/slumfilms-showcase';
@@ -28,36 +28,37 @@ interface CatalogItem {
 }
 
 export async function GET(request: Request) {
+  const auth = await requireActiveMember(request);
+  if (!auth.ok) return auth.response;
+
+  const profile = auth.profile;
+  const entitled = true;
+
   const url = new URL(request.url);
   const q = (url.searchParams.get('q') || '').trim().toLowerCase();
   const contentType = (url.searchParams.get('type') || '').trim();
   const categorySlug = (url.searchParams.get('category') || '').trim();
 
-  const [profile, catalog] = await Promise.all([
-    getAuthenticatedProfile(request).catch(() => null),
-    cachedPublic('dashboard-published-catalog', 60, async () => {
-      try {
-        const db = serviceClient();
-        const [{ data: categories }, { data: items }] = await Promise.all([
-          db.from('content_categories').select('id, name, slug, description, sort_order').order('sort_order'),
-          db
-            .from('media_content')
-            .select(PUBLIC_MEDIA_COLS)
-            .eq('published', true)
-            .order('featured', { ascending: false })
-            .order('created_at', { ascending: false }),
-        ]);
-        return {
-          categories: categories ?? [],
-          items: items ?? [],
-        };
-      } catch {
-        return { categories: [], items: [] };
-      }
-    }),
-  ]);
-
-  const entitled = Boolean(profile && isMemberEntitled(profile));
+  const catalog = await cachedPublic('dashboard-published-catalog', 60, async () => {
+    try {
+      const db = serviceClient();
+      const [{ data: categories }, { data: items }] = await Promise.all([
+        db.from('content_categories').select('id, name, slug, description, sort_order').order('sort_order'),
+        db
+          .from('media_content')
+          .select(PUBLIC_MEDIA_COLS)
+          .eq('published', true)
+          .order('featured', { ascending: false })
+          .order('created_at', { ascending: false }),
+      ]);
+      return {
+        categories: categories ?? [],
+        items: items ?? [],
+      };
+    } catch {
+      return { categories: [], items: [] };
+    }
+  });
 
   // If no DB releases are published yet, expose built-in public Slum Art showcase films for preview.
   const baseItems: CatalogItem[] =

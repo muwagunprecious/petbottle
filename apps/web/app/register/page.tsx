@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
+import { MovementProgressBar } from '@/components/MovementProgressBar';
 
 declare global {
   interface Window {
@@ -67,6 +68,8 @@ function RegisterForm() {
   // Post-payment success-only state
   const [paidSuccess, setPaidSuccess] = useState(paidParam);
   const [referralLink, setReferralLink] = useState<string | null>(null);
+  const [verifiedReferrals, setVerifiedReferrals] = useState(0);
+  const [isActivated, setIsActivated] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const checkedCount = [agreeDonate, agreeInvite, agreeCampaign].filter(Boolean).length;
@@ -90,11 +93,14 @@ function RegisterForm() {
     try {
       const refRes = await fetch('/api/referrals/me', { cache: 'no-store' });
       const refJson = await refRes.json().catch(() => null);
-      const code = refJson?.summary?.referralCode || directCode;
+      const summary = refJson?.summary;
+      const code = summary?.referralCode || directCode;
       const link =
-        refJson?.summary?.referralLink ||
+        summary?.referralLink ||
         (code && typeof window !== 'undefined' ? `${window.location.origin}/register?ref=${code}` : null);
       setReferralLink(link);
+      setVerifiedReferrals(typeof summary?.verifiedCount === 'number' ? summary.verifiedCount : 0);
+      setIsActivated(Boolean(summary?.isActivated));
     } catch {
       if (directCode && typeof window !== 'undefined') {
         setReferralLink(`${window.location.origin}/register?ref=${directCode}`);
@@ -105,6 +111,26 @@ function RegisterForm() {
     setStatusNote('');
     setPaidSuccess(true);
   }
+
+  // Poll referral status on post-payment screen so Enter SlumFilms unlocks live once 3 friends pay
+  useEffect(() => {
+    if (!paidSuccess || isActivated) return;
+    const timer = setInterval(async () => {
+      try {
+        const res = await fetch('/api/referrals/me', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json().catch(() => null);
+        if (json?.summary) {
+          setVerifiedReferrals(json.summary.verifiedCount ?? 0);
+          setIsActivated(Boolean(json.summary.isActivated));
+          if (json.summary.referralLink) setReferralLink(json.summary.referralLink);
+        }
+      } catch {
+        // ignore transient poll error
+      }
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [paidSuccess, isActivated]);
 
   // Handle hosted Paystack redirect returning to /register?paid=1&reference=...
   useEffect(() => {
@@ -165,8 +191,8 @@ function RegisterForm() {
   function handlePledgeNext(e: React.FormEvent) {
     e.preventDefault();
     setError('');
-    if (checkedCount < 2) {
-      setError('Please check at least 2 of the agreements above to continue.');
+    if (checkedCount < 3) {
+      setError('Please tick all three agreements above to continue.');
       return;
     }
     setStep(4);
@@ -176,8 +202,8 @@ function RegisterForm() {
     e.preventDefault();
     setError('');
 
-    if (checkedCount < 2) {
-      setError('Please check at least 2 of the agreements above before donating.');
+    if (checkedCount < 3) {
+      setError('Please tick all three agreements above before donating.');
       return;
     }
     if (phone.trim().length < 7) {
@@ -289,29 +315,68 @@ function RegisterForm() {
     }
   }
 
-  // Post-Payment: Clean Success Message ONLY + Referral Link + Enter SlumFilms button
+  // Post-Payment: Success Message + Referral Link + 3-Paid-Referral Gate before entering SlumFilms
   if (paidSuccess) {
+    const refPct = Math.min(100, Math.round((verifiedReferrals / 3) * 100));
+    const waShareUrl = referralLink
+      ? `https://wa.me/?text=${encodeURIComponent(
+          `Join me in the Slum Art Foundation Guinness World Records movement to build 36 PET-bottle schools across Nigeria! Register & donate ₦1,000 using my link: ${referralLink}`
+        )}`
+      : null;
+
     return (
       <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
-        <BrandNav primaryHref="/slumfilms" primaryLabel="Enter SlumFilms" />
+        <BrandNav
+          primaryHref={isActivated ? '/slumfilms' : '/referral'}
+          primaryLabel={isActivated ? 'Enter SlumFilms' : `${verifiedReferrals}/3 Paid`}
+        />
 
-        <main className="container py-14 md:py-24">
-          <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#111111] bg-white p-8 sm:p-10 text-center shadow-[0_14px_40px_rgba(17,17,17,0.08)]">
+        <main className="container py-6 md:py-14">
+          <div className="mb-5">
+            <MovementProgressBar
+              currentStage="referral"
+              percent={isActivated ? 100 : verifiedReferrals === 2 ? 97 : verifiedReferrals === 1 ? 95 : 92}
+              stepLabel={
+                isActivated
+                  ? 'Unlocked · 3 of 3 Paid Referrals Completed'
+                  : `Referral Step · ${verifiedReferrals} of 3 Friends Paid`
+              }
+              compact
+            />
+          </div>
+
+          <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#111111] bg-white p-6 sm:p-10 text-center shadow-[0_14px_40px_rgba(17,17,17,0.08)]">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FEF3C7] text-3xl font-black text-[#111111]">
               ✓
             </div>
 
-            <h1 className="mt-5 text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
+            <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
               Payment Successful!
             </h1>
-            <p className="mt-2.5 text-base font-medium leading-relaxed text-[#1E293B]">
-              Thank you for joining the movement to build 36 PET-bottle schools across Nigeria.
+            <p className="mt-2 text-sm sm:text-base font-medium leading-relaxed text-[#1E293B]">
+              {isActivated
+                ? 'All 3 referrals have paid! Your SlumFilms cinema access is now open.'
+                : 'Share your link below — SlumFilms unlocks as soon as 3 friends register with your link and complete their payment.'}
             </p>
 
-            {/* Unique Referral Link */}
-            <div className="mt-7 rounded-xl border-2 border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left">
+            {/* 3-Referral Unlock Progress */}
+            <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#FFFDF5] p-4 text-left">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#111111]">
+                <span>SlumFilms Unlock Progress</span>
+                <span className="text-[#92400E]">{verifiedReferrals} of 3 paid referrals ({refPct}%)</span>
+              </div>
+              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                <div
+                  className="h-full rounded-full bg-[#F5A000] transition-all duration-500"
+                  style={{ width: `${refPct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Step 2 Referral Code & Link */}
+            <div className="mt-4 rounded-xl border-2 border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left">
               <p className="text-xs font-extrabold uppercase tracking-[0.04em] text-[#92400E]">
-                Your Referral Link
+                Step 2 · Invite 3 Friends via Referral Code
               </p>
               <div className="mt-2 flex items-center gap-2">
                 <input
@@ -331,15 +396,44 @@ function RegisterForm() {
                   </button>
                 )}
               </div>
+              {waShareUrl && (
+                <a
+                  href={waShareUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#16A34A] px-4 text-sm font-bold text-white transition hover:bg-[#15803D]"
+                >
+                  Invite Friends on WhatsApp ↗
+                </a>
+              )}
             </div>
 
-            <div className="mt-7">
-              <Link
-                href="/slumfilms?welcome=1"
-                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-[#111111] transition hover:bg-[#E09200]"
-              >
-                Enter SlumFilms →
-              </Link>
+            <div className="mt-6 space-y-3">
+              {isActivated ? (
+                <Link
+                  href="/slumfilms?welcome=1"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                >
+                  Enter SlumFilms →
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/referral"
+                    className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-[#111111] transition hover:bg-[#E09200]"
+                  >
+                    Track My 3 Referrals →
+                  </Link>
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="inline-flex min-h-[46px] w-full cursor-not-allowed items-center justify-center rounded-full border border-[#CBD5E1] bg-[#F1F5F9] px-5 text-sm font-bold text-[#64748B]"
+                  >
+                    SlumFilms Locked ({verifiedReferrals}/3 Paid Referrals)
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </main>
@@ -347,36 +441,30 @@ function RegisterForm() {
     );
   }
 
+  const registerStepMeta: Record<1 | 2 | 3 | 4, { label: string; percent: number }> = {
+    1: { label: 'Step 1 of 4 · Your Email', percent: 58 },
+    2: { label: 'Step 2 of 4 · Create Password', percent: 68 },
+    3: { label: 'Step 3 of 4 · Confirm Pledge', percent: 78 },
+    4: { label: 'Step 4 of 4 · Complete Donation', percent: 88 },
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
       <BrandNav primaryHref="/login" primaryLabel="Login" />
 
-      <main className="container py-4 md:py-14">
-        <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] lg:grid-cols-12">
-          {/* Campaign Showcase (below form on mobile so form shows without scrolling) */}
-          <div className="order-2 lg:order-1 flex flex-col justify-between bg-[#111111] text-white lg:col-span-5">
-            <div className="aspect-[16/11] w-full bg-black">
-              <img
-                src="/slumart-ui/pet-glide/pet-1.jpg"
-                alt="Slum Art sustainable PET bottle school"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-            <div className="p-6 sm:p-7 space-y-3">
-              <span className="inline-block rounded-full bg-[#F5A000]/20 border border-[#F5A000]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#F5A000]">
-                Step {step} of 4
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold leading-tight text-white">
-                Help build 36 PET bottle schools across Nigeria.
-              </h2>
-              <p className="text-sm leading-6 text-white/75">
-                Every ₦1,000 commitment puts crayons, classrooms, and creative dignity into a child&apos;s hands — and opens SlumFilms cinema.
-              </p>
-            </div>
-          </div>
+      <main className="container py-3 sm:py-6">
+        <div className="mb-3 sm:mb-4">
+          <MovementProgressBar
+            currentStage="register"
+            percent={registerStepMeta[step].percent}
+            stepLabel={registerStepMeta[step].label}
+            compact
+          />
+        </div>
 
-          {/* Progressive 4-Step Form (first on mobile, zero scroll needed) */}
-          <div className="order-1 lg:order-2 p-5 sm:p-10 lg:col-span-7 flex flex-col justify-center">
+        <div className="mx-auto max-w-lg overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)]">
+          {/* Clean Aligned Single-Column Form (No Scrolling Needed) */}
+          <div className="p-5 sm:p-8 flex flex-col justify-center">
             {referrerBanner && (
               <div className="mb-5 rounded-xl border border-[#F5A000]/40 bg-[#FEF3C7]/40 px-4 py-2.5 text-xs font-semibold text-[#92400E]">
                 {referrerBanner}
@@ -490,7 +578,7 @@ function RegisterForm() {
               </form>
             )}
 
-            {/* STEP 3: 2 Mandatory + 1 Optional Checkboxes + Next */}
+            {/* STEP 3: All 3 Checkboxes Mandatory + Next */}
             {step === 3 && (
               <form key="reg-step-3" onSubmit={handlePledgeNext} className="space-y-4">
                 <div>
@@ -498,7 +586,7 @@ function RegisterForm() {
                     Confirm Your Pledge
                   </h1>
                   <p className="mt-1 text-sm sm:text-[15px] font-medium text-[#111111]">
-                    Tick at least two agreements below (any one is optional).
+                    Tick all three agreements below to continue.
                   </p>
                 </div>
 
@@ -599,7 +687,7 @@ function RegisterForm() {
                   </button>
                   <button
                     type="submit"
-                    disabled={checkedCount < 2}
+                    disabled={checkedCount < 3}
                     className="inline-flex flex-1 min-h-[48px] items-center justify-center rounded-full bg-[#F5A000] px-6 text-base font-extrabold text-black transition hover:bg-[#E09200] disabled:opacity-50"
                   >
                     Next →

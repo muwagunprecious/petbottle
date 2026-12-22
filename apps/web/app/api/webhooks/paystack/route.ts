@@ -2,6 +2,17 @@ import { NextResponse } from 'next/server';
 import { handleMembershipRefund, serviceClient, verifyAndConfirm, verifyPaystackSignature } from '@/lib/server-payments';
 
 /**
+ * Safe health-check for browser visits (Paystack delivers events via POST).
+ */
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    endpoint: '/api/webhooks/paystack',
+    method: 'POST required for Paystack webhook events',
+  });
+}
+
+/**
  * Paystack server-to-server webhook.
  * HMAC-SHA512 signed, persisted in payment_webhook_events for idempotency,
  * and handles charge.success plus refund/dispute events.

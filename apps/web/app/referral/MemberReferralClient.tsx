@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BrandNav } from '@/components/BrandNav';
-import { OnboardingSteps } from '@/components/OnboardingSteps';
+import { MovementProgressBar } from '@/components/MovementProgressBar';
 import { SpeakButton } from '@/components/SpeakButton';
 import type { ReferralDashboardSummary } from '@/lib/referrals';
 
@@ -67,9 +67,27 @@ export function MemberReferralClient({
         primaryLabel={summary.isActivated ? 'Enter SlumFilms' : `${summary.verifiedCount}/3 Paid`}
       />
 
-      <main className="container py-10 md:py-14">
+      <main className="container py-8 md:py-12">
         <div className="mx-auto max-w-5xl">
-          <OnboardingSteps currentStep={3} />
+          <div className="mb-7">
+            <MovementProgressBar
+              currentStage="referral"
+              percent={
+                summary.isActivated
+                  ? 100
+                  : summary.verifiedCount === 2
+                  ? 97
+                  : summary.verifiedCount === 1
+                  ? 95
+                  : 92
+              }
+              stepLabel={
+                summary.isActivated
+                  ? 'Unlocked · 3 of 3 Friends Paid'
+                  : `Referral Step · ${summary.verifiedCount} of ${summary.requiredCount} Friends Paid`
+              }
+            />
+          </div>
 
           {verificationNotice && (
             <div className="mb-6 rounded-[8px] border border-[#F5A000] bg-[#FAFAFA] px-5 py-4 text-sm font-medium text-[#111111]">

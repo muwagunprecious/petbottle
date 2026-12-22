@@ -44,6 +44,10 @@ export function SlumFilmPlayerClient({
         method: 'POST',
       });
       const json = await res.json().catch(() => null);
+      if ((res.status === 401 || res.status === 403) && json?.redirectTo) {
+        window.location.assign(json.redirectTo);
+        return;
+      }
       if (!res.ok || !json?.playbackUrl) {
         setStreamError(json?.error || 'Could not start video playback.');
         return;

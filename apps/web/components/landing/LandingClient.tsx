@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { CollageGlideSection } from '@/components/landing/CollageGlideSection';
 import { CnnStoryVideoSection } from '@/components/landing/CnnStoryVideoSection';
 import { GetArtworksSection } from '@/components/landing/GetArtworksSection';
 
@@ -370,9 +369,6 @@ export function LandingSections() {
           </div>
         </div>
       </section>
-
-      {/* GLIDING COLLAGE PORTRAITS MARKETPLACE */}
-      <CollageGlideSection />
 
       {/* GET YOUR ARTWORKS HERE (₦500,000 COLLECTOR EDITIONS) */}
       <GetArtworksSection />

@@ -31,6 +31,14 @@ export async function POST(request: Request) {
 
   const path = `${kind}/${crypto.randomUUID()}-${safeName}`;
   const db = serviceClient();
+
+  const { data: existingBucket } = await db.storage.getBucket(bucket);
+  if (!existingBucket) {
+    await db.storage.createBucket(bucket, {
+      public: bucket === 'campaign-media',
+    });
+  }
+
   const buffer = Buffer.from(await file.arrayBuffer());
 
   const { error } = await db.storage.from(bucket).upload(path, buffer, {
