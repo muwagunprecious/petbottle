@@ -130,7 +130,7 @@ export default function GuinnessWorldRecordPage() {
             type="button"
             onClick={goPrev}
             aria-label="Previous slide"
-            className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+            className="fixed bottom-3 left-3 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-xl font-black text-[#F5A000] shadow-xl transition active:scale-95 md:bottom-auto md:left-5 md:top-1/2 md:h-14 md:w-14 md:-translate-y-1/2 md:text-2xl md:hover:scale-105 md:hover:bg-[#F5A000] md:hover:text-[#111111]"
           >
             ←
           </button>
@@ -141,14 +141,14 @@ export default function GuinnessWorldRecordPage() {
           type="button"
           onClick={goNext}
           aria-label={slide === 4 ? 'Continue' : 'Next slide'}
-          className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-lg sm:text-2xl font-black text-[#F5A000] shadow-xl transition hover:scale-105 hover:bg-[#F5A000] hover:text-[#111111]"
+          className="fixed bottom-3 right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#F5A000] bg-[#111111] text-xl font-black text-[#F5A000] shadow-xl transition active:scale-95 md:bottom-auto md:right-5 md:top-1/2 md:h-14 md:w-14 md:-translate-y-1/2 md:text-2xl md:hover:scale-105 md:hover:bg-[#F5A000] md:hover:text-[#111111]"
         >
           →
         </button>
 
         {/* SLIDE 1: Unstretched Full-Screen Stage (image-matched backdrop + crisp 4:3 cover, zero scroll) */}
         {slide === 1 && (
-          <div className="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#111111]">
+          <div className="relative h-[62dvh] w-full min-h-[390px] flex items-center justify-center overflow-hidden bg-[#111111] md:flex-1 md:h-auto md:min-h-0">
             <img
               src="/slumart-ui/gwr/slide-1-cover.jpg"
               alt=""
@@ -168,11 +168,11 @@ export default function GuinnessWorldRecordPage() {
 
         {/* SLIDE 2: Meet Adetunwase (Heading directly above bio text) */}
         {slide === 2 && (
-          <div className="flex-1 min-h-0 w-full flex flex-col justify-between bg-white overflow-hidden">
-            <div className="flex-1 min-h-0 mx-auto w-full max-w-7xl px-14 sm:px-20 py-4 sm:py-6 flex items-center">
-              <div className="w-full grid items-center gap-6 sm:gap-10 md:grid-cols-12">
+          <div className="w-full flex flex-col justify-between bg-white md:flex-1 md:min-h-0 md:overflow-hidden">
+            <div className="mx-auto w-full max-w-7xl px-5 py-5 sm:px-14 sm:py-6 lg:px-20 flex items-center md:flex-1 md:min-h-0">
+              <div className="w-full grid items-center gap-6 pb-16 sm:gap-10 sm:pb-10 md:grid-cols-12 md:pb-0">
                 <div className="md:col-span-5 flex justify-center">
-                  <div className="relative h-[220px] w-[210px] sm:h-[310px] sm:w-[295px] lg:h-[360px] lg:w-[335px] bg-[#FFA800] pt-4 px-3 flex items-end justify-center shadow-[12px_12px_0_#8B0000]">
+                  <div className="relative h-[210px] w-[200px] sm:h-[310px] sm:w-[295px] lg:h-[360px] lg:w-[335px] bg-[#FFA800] pt-4 px-3 flex items-end justify-center shadow-[8px_8px_0_#8B0000] sm:shadow-[12px_12px_0_#8B0000]">
                     <span
                       aria-hidden="true"
                       className="absolute -left-5 top-3 h-7 w-18 -rotate-[34deg] border border-[#D4C7A9] bg-[#EAE0C8]/90 shadow-sm"
@@ -224,10 +224,10 @@ export default function GuinnessWorldRecordPage() {
 
         {/* SLIDE 3: Why are we doing this? (Full-Screen Edge-to-Edge Split, Zero Scroll) */}
         {slide === 3 && (
-          <div className="flex-1 min-h-0 grid w-full md:grid-cols-12 overflow-hidden">
-            <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] px-14 sm:px-16 lg:px-20 py-6 sm:py-8 text-[#111111] overflow-y-auto md:overflow-hidden">
+          <div className="grid w-full md:flex-1 md:min-h-0 md:grid-cols-12 md:overflow-hidden">
+            <div className="md:col-span-6 flex flex-col justify-between bg-[#FFA800] px-5 py-7 sm:px-16 lg:px-20 sm:py-8 text-[#111111] md:overflow-hidden">
               <div>
-                <h1 className="text-[1.85rem] sm:text-[2.7rem] lg:text-[3.2rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-white">
+                <h1 className="text-[1.75rem] sm:text-[2.7rem] lg:text-[3.2rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-white">
                   Why are we
                   <br />
                   doing this?
@@ -236,14 +236,14 @@ export default function GuinnessWorldRecordPage() {
                   <path d="M2 7 C40 2, 85 2, 118 6 C85 8, 40 9, 2 7 Z" fill="#FFFFFF" />
                 </svg>
 
-                <div className="mt-4 sm:mt-5 relative pl-6 pr-2">
+                <div className="mt-4 sm:mt-5 relative pl-5 pr-1 sm:pl-6 sm:pr-2">
                   <span
                     aria-hidden="true"
                     className="absolute left-0 -top-2 font-serif text-4xl font-black leading-none text-[#111111]"
                   >
                     “
                   </span>
-                  <p className="text-sm sm:text-base lg:text-[1.16rem] leading-[1.6] font-medium text-[#111111]">
+                  <p className="text-sm sm:text-base lg:text-[1.16rem] leading-[1.55] font-medium text-[#111111]">
                     As a fine art and animation teacher for over two decades, I realised that many
                     children in underserved communities, villages, and low-income families lack
                     access to quality education. This inspired us to build affordable,{' '}
@@ -265,7 +265,7 @@ export default function GuinnessWorldRecordPage() {
               </div>
             </div>
 
-            <div className="md:col-span-6 min-h-[240px] md:h-full bg-[#111111]">
+            <div className="md:col-span-6 h-[220px] sm:h-[280px] md:h-full bg-[#111111]">
               <img
                 src="/slumart-ui/gwr/slide-3-pet-school.jpg"
                 alt="Slum Art sustainable PET bottle school"
@@ -277,8 +277,8 @@ export default function GuinnessWorldRecordPage() {
 
         {/* SLIDE 4: Why Should You Join Us? (Full-Screen Edge-to-Edge Split, Zero Scroll) */}
         {slide === 4 && (
-          <div className="flex-1 min-h-0 grid w-full md:grid-cols-12 overflow-hidden">
-            <div className="relative md:col-span-6 flex min-h-[260px] md:h-full items-end justify-center overflow-hidden bg-[#FFA800] px-6 pt-12">
+          <div className="grid w-full pb-16 md:flex-1 md:min-h-0 md:grid-cols-12 md:overflow-hidden md:pb-0">
+            <div className="relative md:col-span-6 flex h-[280px] sm:h-[350px] md:h-full items-end justify-center overflow-hidden bg-[#FFA800] px-6 pt-12">
               <svg
                 viewBox="0 0 380 320"
                 className="pointer-events-none absolute inset-x-0 top-4 sm:top-8 mx-auto w-[280px] sm:w-[360px] lg:w-[400px]"
@@ -307,7 +307,7 @@ export default function GuinnessWorldRecordPage() {
               </div>
             </div>
 
-            <div className="md:col-span-6 flex flex-col justify-center bg-white px-14 sm:px-16 lg:px-20 py-6 text-[#111111]">
+            <div className="md:col-span-6 flex flex-col justify-center bg-white px-5 sm:px-16 lg:px-20 py-7 text-[#111111]">
               <h1 className="text-[1.95rem] sm:text-[2.85rem] lg:text-[3.2rem] leading-[1.05] font-extrabold tracking-[-0.02em] text-[#111111]">
                 Why Should{' '}
                 <br />
