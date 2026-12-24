@@ -8,6 +8,7 @@ import {
   resolvePostAuthRedirect,
   writeAuditLog,
 } from '@/lib/auth-membership';
+import { serviceClient } from '@/lib/server-payments';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 
 const loginSchema = z.object({
@@ -38,6 +39,19 @@ export async function POST(request: Request) {
   });
 
   if (error || !data.user) {
+    const { data: existingProfile } = await serviceClient()
+      .from('profiles')
+      .select('id')
+      .eq('email', parsed.data.email.toLowerCase())
+      .maybeSingle();
+
+    if (existingProfile) {
+      return NextResponse.json(
+        { error: 'This email already exists. Please use the correct password or reset it.' },
+        { status: 401 }
+      );
+    }
+
     return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
   }
 

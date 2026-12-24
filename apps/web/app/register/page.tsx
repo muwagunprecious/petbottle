@@ -238,9 +238,8 @@ function RegisterForm() {
           body: JSON.stringify({ email: email.trim(), password }),
         });
         if (!loginRes.ok) {
-          const lj = await loginRes.json().catch(() => null);
           throw new Error(
-            lj?.error || 'Account already exists. Please use your correct password or log in.'
+            'This email already exists. Please use the correct password or reset it.'
           );
         }
       } else if (!regRes.ok) {
