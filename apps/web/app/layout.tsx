@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SlowPageReveal } from '@/components/SlowPageReveal';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -19,7 +20,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body className="bg-white text-[#111111] font-sans antialiased">{children}</body>
+      <body className="bg-white text-[#111111] font-sans antialiased">
+        <SlowPageReveal />
+        {children}
+      </body>
     </html>
   );
 }
