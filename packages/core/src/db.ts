@@ -32,9 +32,6 @@ holder.__bbPool ??= {};
 export function getPool(): pg.Pool {
   if (holder.__bbPool!.pool) return holder.__bbPool!.pool;
   const e = env();
-  if (!e.DATABASE_URL) {
-    throw new Error('DATABASE_URL is required to open a direct PostgreSQL pool.');
-  }
   const ssl =
     e.DB_SSL === 'disable' ? false : e.DB_SSL === 'no-verify' ? { rejectUnauthorized: false } : { rejectUnauthorized: true };
   const pool = new pg.Pool({

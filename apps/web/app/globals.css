@@ -186,22 +186,25 @@ textarea {
 .sa-bird-a { animation: sa-bird-soar-a var(--dur, 11s) linear infinite; animation-delay: var(--d, 0s); }
 .sa-bird-b { animation: sa-bird-soar-b var(--dur, 12s) linear infinite; animation-delay: var(--d, 0s); }
 
-@keyframes color-veil-drift {
+@keyframes skeleton-shimmer {
   0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+    background-position: 200% 0;
   }
   100% {
-    background-position: 0% 50%;
+    background-position: -200% 0;
   }
 }
 
-.color-veil-surface {
-  background: linear-gradient(125deg, #111111 0%, #f5a000 32%, #ffffff 55%, #111111 80%, #e09200 100%);
-  background-size: 360% 360%;
-  animation: color-veil-drift 18s ease-in-out infinite;
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(90deg, #1b1f29 25%, #262b38 50%, #1b1f29 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,7 +215,8 @@ textarea {
   .hero-glide-slow,
   .slumfilms-cover-glide,
   .collage-glide-track,
-  .color-veil-surface {
+  .skeleton-shimmer,
+  .skeleton-shimmer-dark {
     animation: none !important;
     transform: none !important;
   }
