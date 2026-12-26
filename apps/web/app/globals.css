@@ -186,27 +186,6 @@ textarea {
 .sa-bird-a { animation: sa-bird-soar-a var(--dur, 11s) linear infinite; animation-delay: var(--d, 0s); }
 .sa-bird-b { animation: sa-bird-soar-b var(--dur, 12s) linear infinite; animation-delay: var(--d, 0s); }
 
-@keyframes skeleton-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.skeleton-shimmer {
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-
-.skeleton-shimmer-dark {
-  background: linear-gradient(90deg, #1b1f29 25%, #262b38 50%, #1b1f29 75%);
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
@@ -214,9 +193,7 @@ textarea {
   }
   .hero-glide-slow,
   .slumfilms-cover-glide,
-  .collage-glide-track,
-  .skeleton-shimmer,
-  .skeleton-shimmer-dark {
+  .collage-glide-track {
     animation: none !important;
     transform: none !important;
   }
